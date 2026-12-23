@@ -116,6 +116,9 @@ function SP_PlaceGreatRivers()
 		if not p or p:IsWater() or p:IsMountain() or p:IsImpassable() then
 			return false;
 		end
+		if p:IsHills() then
+			return false;
+		end
 		if p:IsCity() or p:GetOwner() ~= -1 then
 			return false;
 		end
@@ -199,11 +202,15 @@ function SP_PlaceGreatRivers()
 					end
 				end
 				local anyNew = false;
-				for _, p in ipairs(chain) do
-					if not converted[key(p)] then
-						converted[key(p)] = true;
-						chosen[#chosen + 1] = p;
-						anyNew = true;
+				-- A single mouth tile or a two-tile stub looks like a pond; require
+				-- a short chain so the centre channel reads as a river.
+				if #chain >= 3 then
+					for _, p in ipairs(chain) do
+						if not converted[key(p)] then
+							converted[key(p)] = true;
+							chosen[#chosen + 1] = p;
+							anyNew = true;
+						end
 					end
 				end
 				if anyNew then
@@ -11891,4 +11898,3 @@ feedback and general support throughout my design and programming effort.
 - Robert B. Thomas	(Sirian)		April 26, 2010
 ]]--
 ------------------------------------------------------------------------------
-
