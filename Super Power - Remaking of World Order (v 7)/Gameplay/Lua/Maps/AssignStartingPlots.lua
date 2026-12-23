@@ -205,11 +205,32 @@ function SP_PlaceGreatRivers()
 				-- A single mouth tile or a two-tile stub looks like a pond; require
 				-- a short chain so the centre channel reads as a river.
 				if #chain >= 3 then
+					-- The renderer's smooth ribbon path assumes an unbranched chain.
+					-- Do not add this chain if it would make any cell touch more
+					-- than two Great River cells (a junction or an extra contact).
+					local inChain = {};
+					for _, p in ipairs(chain) do inChain[key(p)] = true; end
+					local simple = true;
 					for _, p in ipairs(chain) do
-						if not converted[key(p)] then
-							converted[key(p)] = true;
-							chosen[#chosen + 1] = p;
-							anyNew = true;
+						local degree = 0;
+						for _, d in ipairs(dirs) do
+							local a = Map.PlotDirection(p:GetX(), p:GetY(), d);
+							if a and (inChain[key(a)] or converted[key(a)]) then
+								degree = degree + 1;
+							end
+						end
+						if degree > 2 then
+							simple = false;
+							break;
+						end
+					end
+					if simple then
+						for _, p in ipairs(chain) do
+							if not converted[key(p)] then
+								converted[key(p)] = true;
+								chosen[#chosen + 1] = p;
+								anyNew = true;
+							end
 						end
 					end
 				end
