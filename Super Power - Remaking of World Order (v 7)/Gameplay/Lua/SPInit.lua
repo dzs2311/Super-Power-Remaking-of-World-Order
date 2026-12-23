@@ -28,5 +28,6 @@ include("NewBuildingRule");
 include("TerrainTransform");
 include("UnitSpecialButtons");
 include("UnitSpecialButtons_SP8");
+include("GreatRiverLocator");
 -- CSD
 include("NewCityStateDiplomaticRule");
