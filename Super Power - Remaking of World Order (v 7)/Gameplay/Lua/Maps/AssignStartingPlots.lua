@@ -64,8 +64,10 @@ AssignStartingPlots = {};
 -- Great River generation at map-build time (before starts/resources are chosen).
 -- Uses the vanilla river data: river-side land plots and their adjacency to water.
 -- Mouths (river-side land next to sea/lake) and the first few upstream plots
--- become Great River tiles; where several river-side plots meet, the widened
--- stretch continues upstream. Deterministic (no random), same on every client.
+-- become Great River tiles. The tiles stay land, like the plots a vanilla river
+-- runs along; their original edge-river flags are removed and the SP64 renderer
+-- draws a narrow river channel through the tile centre with land banks.
+-- Deterministic (no random), same on every client.
 SP_GreatRiversPlaced = SP_GreatRiversPlaced or false;
 function SP_PlaceGreatRivers()
 	print("SP_GR: enter");
@@ -211,13 +213,44 @@ function SP_PlaceGreatRivers()
 		end
 	end
 	print("SP_GR: chosen=" .. #chosen);
+	local chosenSet = {};
 	for _, p in ipairs(chosen) do
+		chosenSet[key(p)] = true;
+		-- The original river ran along this tile's edges. Remove those edge bits;
+		-- the Great River channel is drawn through the tile centre instead.
+		p:SetWOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION);
+		p:SetNWOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION);
+		p:SetNEOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION);
 		p:SetFeatureType(-1, -1);
 		p:SetImprovementType(-1);
 		p:SetRouteType(-1);
-		p:SetPlotType(PlotTypes.PLOT_OCEAN, true, true);
-		p:SetTerrainType(TerrainTypes.TERRAIN_COAST, false, false);
 		p:SetFeatureType(featureID, -1);
+	end
+	-- Clear the opposite-side edge bits owned by neighbouring plots.
+	for y = 0, iH - 1 do
+		for x = 0, iW - 1 do
+			local q = Map.GetPlot(x, y);
+			if q then
+				if q:IsWOfRiver() then
+					local a = Map.PlotDirection(x, y, DirectionTypes.DIRECTION_EAST);
+					if a and chosenSet[key(a)] then
+						q:SetWOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION);
+					end
+				end
+				if q:IsNWOfRiver() then
+					local a = Map.PlotDirection(x, y, DirectionTypes.DIRECTION_SOUTHEAST);
+					if a and chosenSet[key(a)] then
+						q:SetNWOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION);
+					end
+				end
+				if q:IsNEOfRiver() then
+					local a = Map.PlotDirection(x, y, DirectionTypes.DIRECTION_SOUTHWEST);
+					if a and chosenSet[key(a)] then
+						q:SetNEOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION);
+					end
+				end
+			end
+		end
 	end
 end
 
@@ -11858,5 +11891,4 @@ feedback and general support throughout my design and programming effort.
 - Robert B. Thomas	(Sirian)		April 26, 2010
 ]]--
 ------------------------------------------------------------------------------
-
 
