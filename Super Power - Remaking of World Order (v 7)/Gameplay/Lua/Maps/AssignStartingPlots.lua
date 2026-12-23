@@ -182,11 +182,9 @@ function SP_PlaceGreatRivers()
 	local cc = 0; for _ in pairs(candidates) do cc = cc + 1 end;
 	print("SP_GR: candidates=" .. cc .. " components=" .. compCount);
 	local chosen = {};
-	local converted = {};
-	local chains = 0;
 	-- Long rivers get long Great River stretches: aim at about two thirds of
 	-- the river system, capped by the map size, minimum 3 plots.
-	local lengthCap = math.max(6, math.min(16, math.floor(math.min(iW, iH) / 6)));
+	local lengthCap = math.max(6, math.min(16, math.floor(math.min(iW, iH) / 5)));
 	local function sharesRiverEdge(p, d, a)
 		if d == DirectionTypes.DIRECTION_EAST and p:IsWOfRiver() then return true end
 		if d == DirectionTypes.DIRECTION_SOUTHEAST and p:IsNWOfRiver() then return true end
@@ -196,25 +194,19 @@ function SP_PlaceGreatRivers()
 		if d == DirectionTypes.DIRECTION_NORTHEAST and a:IsNEOfRiver() then return true end
 		return false;
 	end
-	local function touchesConverted(p)
-		for _, d in ipairs(dirs) do
-			local a = Map.PlotDirection(p:GetX(), p:GetY(), d);
-			if a and converted[key(a)] then
-				return true;
-			end
-		end
-		return false;
-	end
 	-- From one mouth, search upstream for the longest simple chain (up to
-	-- maxLen) of river-side plots on ONE bank. Only the mouth may touch water,
-	-- and the chain may not touch another chosen chain; this avoids
-	-- multi-tile mouths and chains that zig-zag across the original river.
-	local function buildChain(mouth, maxLen)
+	-- maxLen). allowCrossing=false stays on one bank; true is the fallback
+	-- when the same-bank search cannot find a long enough chain.
+	local function buildChain(mouth, maxLen, allowCrossing)
 		local path = { mouth };
 		local used = {};
 		used[key(mouth)] = true;
 		local best;
+		local nodes = 0;
+		local nodeLimit = 30000;
 		local function dfs(cur)
+			if nodes >= nodeLimit then return end
+			nodes = nodes + 1;
 			if #path >= 3 and (not best or #path > #best) then
 				best = {};
 				for i = 1, #path do best[i] = path[i]; end
@@ -225,29 +217,28 @@ function SP_PlaceGreatRivers()
 			for _, d in ipairs(dirs) do
 				local a = Map.PlotDirection(cur:GetX(), cur:GetY(), d);
 				local ka = a and key(a);
-				if a and candidates[ka] and not used[ka] and not converted[ka] and
-				   not sharesRiverEdge(cur, d, a) then
-					if not isWaterNeighbor(a) and not touchesConverted(a) then
-						-- A simple path: the next plot may touch only the
-						-- current plot among those already in the path.
-						local simple = true;
-						for _, d2 in ipairs(dirs) do
-							local b = Map.PlotDirection(a:GetX(), a:GetY(), d2);
-							if b and used[key(b)] and key(b) ~= key(cur) then
-								simple = false;
-								break;
-							end
+				if a and candidates[ka] and not used[ka] then
+					if allowCrossing or not sharesRiverEdge(cur, d, a) then
+					-- A simple path: the next plot may touch only the
+					-- current plot among those already in the path.
+					local simple = true;
+					for _, d2 in ipairs(dirs) do
+						local b = Map.PlotDirection(a:GetX(), a:GetY(), d2);
+						if b and used[key(b)] and key(b) ~= key(cur) then
+							simple = false;
+							break;
 						end
-						if simple then
-							used[ka] = true;
-							path[#path + 1] = a;
-							dfs(a);
-							path[#path] = nil;
-							used[ka] = nil;
-							if best and #best >= maxLen then
-								return;
-							end
+					end
+					if simple then
+						used[ka] = true;
+						path[#path + 1] = a;
+						dfs(a);
+						path[#path] = nil;
+						used[ka] = nil;
+						if best and #best >= maxLen then
+							return;
 						end
+					end
 					end
 				end
 			end
@@ -255,8 +246,9 @@ function SP_PlaceGreatRivers()
 		dfs(mouth);
 		return best;
 	end
-	-- Pick the largest river systems first rather than the first three in map
-	-- scan order, so short coastal rivers cannot crowd out long rivers.
+	-- Rank river systems by component size for the log, then evaluate every
+	-- system's best chain and rank by actual chain length. This keeps short
+	-- rivers from becoming Great Rivers while letting more long rivers get it.
 	local compOrder = {};
 	for cid = 1, compCount do compOrder[#compOrder + 1] = cid; end
 	table.sort(compOrder, function(a, b)
@@ -273,16 +265,23 @@ function SP_PlaceGreatRivers()
 		topSizes[#topSizes + 1] = cid .. ":" .. (compSize[cid] or 0);
 	end
 	print("SP_GR: top components=" .. table.concat(topSizes, ","));
-	for _, cid in ipairs(compOrder) do
-		if chains >= 3 then break end
+	local minChain = 6;
+	local maxChains = 8;
+	local chainCands = {};
+	for cid = 1, compCount do
 		local maxLen = math.max(3, math.min(lengthCap, math.floor((compSize[cid] or 0) / 3)));
 		local bestChain;
 		local bestMouth;
 		for _, mouth in ipairs(compPlots[cid] or {}) do
 			local km = key(mouth);
-			if candidates[km] and isWaterNeighbor(mouth) and not converted[km] and
-			   not touchesConverted(mouth) then
-				local chain = buildChain(mouth, maxLen);
+			if candidates[km] and isWaterNeighbor(mouth) then
+				local chain = buildChain(mouth, maxLen, false);
+				if chain and #chain < maxLen then
+					local alt = buildChain(mouth, maxLen, true);
+					if alt and (not chain or #alt > #chain) then
+						chain = alt;
+					end
+				end
 				if chain and #chain >= 3 and (not bestChain or #chain > #bestChain) then
 					bestChain = chain;
 					bestMouth = mouth;
@@ -290,17 +289,42 @@ function SP_PlaceGreatRivers()
 			end
 		end
 		if bestChain then
-			for _, p in ipairs(bestChain) do
-				converted[key(p)] = true;
+			chainCands[#chainCands + 1] = {
+				cid = cid, chain = bestChain, mouth = bestMouth, maxLen = maxLen,
+			};
+		end
+	end
+	table.sort(chainCands, function(a, b)
+		if #a.chain ~= #b.chain then
+			return #a.chain > #b.chain;
+		end
+		local sa = compSize[a.cid] or 0;
+		local sb = compSize[b.cid] or 0;
+		if sa ~= sb then
+			return sa > sb;
+		end
+		return a.cid < b.cid;
+	end);
+	local topChains = {};
+	for i = 1, math.min(10, #chainCands) do
+		local c = chainCands[i];
+		topChains[#topChains + 1] = c.cid .. ":" .. #c.chain .. "/" .. (compSize[c.cid] or 0);
+	end
+	print("SP_GR: best chains=" .. table.concat(topChains, ","));
+	local chains = 0;
+	for _, c in ipairs(chainCands) do
+		if chains >= maxChains then break end
+		if #c.chain >= minChain then
+			for _, p in ipairs(c.chain) do
 				chosen[#chosen + 1] = p;
 			end
 			chains = chains + 1;
-			print("SP_GR: chain=" .. chains .. " mouth=(" .. bestMouth:GetX() .. "," .. bestMouth:GetY() ..
-			      ") len=" .. #bestChain .. " target=" .. maxLen .. " component=" .. cid ..
-			      " size=" .. (compSize[cid] or 0));
+			print("SP_GR: chain=" .. chains .. " mouth=(" .. c.mouth:GetX() .. "," .. c.mouth:GetY() ..
+			      ") len=" .. #c.chain .. " target=" .. c.maxLen .. " component=" .. c.cid ..
+			      " size=" .. (compSize[c.cid] or 0));
 		end
 	end
-	print("SP_GR: chosen=" .. #chosen);
+	print("SP_GR: chosen=" .. #chosen .. " grounds=" .. chains .. " min=" .. minChain);
 	local chosenSet = {};
 	for _, p in ipairs(chosen) do
 		chosenSet[key(p)] = true;
