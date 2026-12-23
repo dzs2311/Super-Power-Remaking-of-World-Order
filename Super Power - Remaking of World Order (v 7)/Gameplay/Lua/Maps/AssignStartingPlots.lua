@@ -135,7 +135,6 @@ function SP_PlaceGreatRivers()
 		return p:IsRiverSide();
 	end
 	local candidates = {};
-	local candidateCount = {};
 	for y = 0, iH - 1 do
 		for x = 0, iW - 1 do
 			local p = Map.GetPlot(x, y);
@@ -144,98 +143,112 @@ function SP_PlaceGreatRivers()
 			end
 		end
 	end
-	for k, p in pairs(candidates) do
-		local n = 0;
-		for _, d in ipairs(dirs) do
-			local a = Map.PlotDirection(p:GetX(), p:GetY(), d);
-			if a and candidates[key(a)] then
-				n = n + 1;
+	-- One Great River per connected river-side system: label the candidate
+	-- components so a wide estuary cannot contribute several adjacent mouths.
+	local compOf = {};
+	local compCount = 0;
+	for y = 0, iH - 1 do
+		for x = 0, iW - 1 do
+			local p = Map.GetPlot(x, y);
+			if p and candidates[key(p)] and not compOf[key(p)] then
+				compCount = compCount + 1;
+				compOf[key(p)] = compCount;
+				local stack = { p };
+				while #stack > 0 do
+					local cur = table.remove(stack);
+					for _, d in ipairs(dirs) do
+						local a = Map.PlotDirection(cur:GetX(), cur:GetY(), d);
+						if a and candidates[key(a)] and not compOf[key(a)] then
+							compOf[key(a)] = compCount;
+							stack[#stack + 1] = a;
+						end
+					end
+				end
 			end
 		end
-		candidateCount[k] = n;
 	end
-	local cc = 0; for _ in pairs(candidates) do cc = cc + 1 end; print("SP_GR: candidates=" .. cc);
+	local cc = 0; for _ in pairs(candidates) do cc = cc + 1 end;
+	print("SP_GR: candidates=" .. cc .. " components=" .. compCount);
 	local chosen = {};
 	local converted = {};
 	local chains = 0;
-	-- River mouths: river-side land next to open water; take the first few upstream tiles.
+	local compUsed = {};
+	local maxLen = 3 + math.floor(math.min(iW, iH) / 40);
+	local function touchesConverted(p)
+		for _, d in ipairs(dirs) do
+			local a = Map.PlotDirection(p:GetX(), p:GetY(), d);
+			if a and converted[key(a)] then
+				return true;
+			end
+		end
+		return false;
+	end
+	-- From one mouth, search upstream for the longest simple chain (up to
+	-- maxLen) of river-side plots. Only the mouth may touch water, and the
+	-- chain may not touch another chosen chain; this avoids multi-tile mouths.
+	local function buildChain(mouth)
+		local path = { mouth };
+		local used = {};
+		used[key(mouth)] = true;
+		local best;
+		local function dfs(cur)
+			if #path >= 3 and (not best or #path > #best) then
+				best = {};
+				for i = 1, #path do best[i] = path[i]; end
+			end
+			if #path >= maxLen or (best and #best >= maxLen) then
+				return;
+			end
+			for _, d in ipairs(dirs) do
+				local a = Map.PlotDirection(cur:GetX(), cur:GetY(), d);
+				local ka = a and key(a);
+				if a and candidates[ka] and not used[ka] and not converted[ka] then
+					if not isWaterNeighbor(a) and not touchesConverted(a) then
+						-- A simple path: the next plot may touch only the
+						-- current plot among those already in the path.
+						local simple = true;
+						for _, d2 in ipairs(dirs) do
+							local b = Map.PlotDirection(a:GetX(), a:GetY(), d2);
+							if b and used[key(b)] and key(b) ~= key(cur) then
+								simple = false;
+								break;
+							end
+						end
+						if simple then
+							used[ka] = true;
+							path[#path + 1] = a;
+							dfs(a);
+							path[#path] = nil;
+							used[ka] = nil;
+							if best and #best >= maxLen then
+								return;
+							end
+						end
+					end
+				end
+			end
+		end
+		dfs(mouth);
+		return best;
+	end
 	for y = 0, iH - 1 do
 		for x = 0, iW - 1 do
 			if chains >= 3 then break end
 			local mouth = Map.GetPlot(x, y);
-			if mouth and candidates[key(mouth)] and isWaterNeighbor(mouth) then
-				local chain = { mouth };
-				local used = {};
-				used[key(mouth)] = true;
-				local cur = mouth;
-				local maxLen = 3 + math.floor(math.min(iW, iH) / 40);
-				while #chain < maxLen do
-					local nextPlot;
-					for _, d in ipairs(dirs) do
-						local a = Map.PlotDirection(cur:GetX(), cur:GetY(), d);
-						if a and candidates[key(a)] and not used[key(a)] and not converted[key(a)] then
-							nextPlot = a;
-							break;
-						end
-					end
-					if not nextPlot then break end
-					chain[#chain + 1] = nextPlot;
-					used[key(nextPlot)] = true;
-					cur = nextPlot;
-				end
-				-- Confluence: where several river-side plots meet, extend the wide stretch upstream.
-				local last = chain[#chain];
-				if last and (candidateCount[key(last)] or 0) >= 3 then
-					for extra = 1, 2 do
-						local nextPlot;
-						for _, d in ipairs(dirs) do
-							local a = Map.PlotDirection(cur:GetX(), cur:GetY(), d);
-							if a and candidates[key(a)] and not used[key(a)] and not converted[key(a)] then
-								nextPlot = a;
-								break;
-							end
-						end
-						if not nextPlot then break end
-						chain[#chain + 1] = nextPlot;
-						used[key(nextPlot)] = true;
-						cur = nextPlot;
-					end
-				end
-				local anyNew = false;
-				-- A single mouth tile or a two-tile stub looks like a pond; require
-				-- a short chain so the centre channel reads as a river.
-				if #chain >= 3 then
-					-- The renderer's smooth ribbon path assumes an unbranched chain.
-					-- Do not add this chain if it would make any cell touch more
-					-- than two Great River cells (a junction or an extra contact).
-					local inChain = {};
-					for _, p in ipairs(chain) do inChain[key(p)] = true; end
-					local simple = true;
+			local km = mouth and key(mouth);
+			if mouth and candidates[km] and isWaterNeighbor(mouth) and
+			   not converted[km] and not touchesConverted(mouth) and
+			   not compUsed[compOf[km]] then
+				local chain = buildChain(mouth);
+				if chain and #chain >= 3 then
 					for _, p in ipairs(chain) do
-						local degree = 0;
-						for _, d in ipairs(dirs) do
-							local a = Map.PlotDirection(p:GetX(), p:GetY(), d);
-							if a and (inChain[key(a)] or converted[key(a)]) then
-								degree = degree + 1;
-							end
-						end
-						if degree > 2 then
-							simple = false;
-							break;
-						end
+						converted[key(p)] = true;
+						chosen[#chosen + 1] = p;
 					end
-					if simple then
-						for _, p in ipairs(chain) do
-							if not converted[key(p)] then
-								converted[key(p)] = true;
-								chosen[#chosen + 1] = p;
-								anyNew = true;
-							end
-						end
-					end
-				end
-				if anyNew then
+					compUsed[compOf[km]] = true;
 					chains = chains + 1;
+					print("SP_GR: chain=" .. chains .. " mouth=(" .. mouth:GetX() .. "," .. mouth:GetY() ..
+					      ") len=" .. #chain .. " component=" .. compOf[km]);
 				end
 			end
 		end
