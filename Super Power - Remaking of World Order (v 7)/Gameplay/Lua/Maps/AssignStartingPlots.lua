@@ -122,7 +122,11 @@ function SP_PlaceGreatRivers()
 		if p:IsCity() or p:GetOwner() ~= -1 then
 			return false;
 		end
-		if p:GetFeatureType() ~= -1 or p:GetResourceType() ~= -1 then
+		-- Forests, jungles, marshes and flood plains are added before this pass
+		-- and are common along rivers. Excluding them split long rivers into
+		-- many tiny candidate systems. They are cleared when the plot becomes a
+		-- Great River; natural wonders and resource plots stay protected.
+		if p:IsNaturalWonder() or p:GetResourceType() ~= -1 then
 			return false;
 		end
 		if p.GetImprovementType and p:GetImprovementType() ~= -1 then
