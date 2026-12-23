@@ -1,7 +1,9 @@
 -- Great River feature (renderer-side prototype; gameplay rules are added separately).
--- The server renderer finds the feature by its ArtDefineTag:
+-- The server renderer derives the feature type from Features.ArtDefineTag:
 --   ART_DEF_FEATURE_SP_GREAT_RIVER -> FEATURE_SP_GREAT_RIVER
--- and builds the procedural river ribbon for every connected group of these plots.
+-- and uses that to draw the land banks and procedural river ribbon.
+-- The ArtDefine_Landmarks model row is intentionally omitted: the EXE must not draw
+-- the old overlay mesh on these plots; the SP64 server owns their rendering.
 
 INSERT INTO Language_en_US (Tag, Text) VALUES
 	('TXT_KEY_FEATURE_SP_GREAT_RIVER', 'Great River'),
@@ -32,16 +34,10 @@ INSERT INTO Features
 VALUES
 	('FEATURE_SP_GREAT_RIVER', 'TXT_KEY_FEATURE_SP_GREAT_RIVER', 'TXT_KEY_FEATURE_SP_GREAT_RIVER_TEXT',
 	 'TXT_KEY_FEATURE_SP_GREAT_RIVER_HELP', 1, 0, 1, 0, 0, 0,
-	 NULL, 14, 'TERRAIN_ATLAS', 'WATER');
+	 'ART_DEF_FEATURE_SP_GREAT_RIVER', 14, 'TERRAIN_ATLAS', 'WATER');
 
 INSERT INTO ArtDefine_LandmarkTypes (Type, LandmarkType, FriendlyName)
 VALUES ('ART_DEF_FEATURE_SP_GREAT_RIVER', 'Resource', 'SP_GREAT_RIVER');
-
-INSERT INTO ArtDefine_Landmarks
-	(Era, State, Scale, ImprovementType, LayoutHandler, ResourceType, Model, TerrainContour)
-VALUES
-	('Any', 'Any', 1.0, 'ART_DEF_IMPROVEMENT_NONE', 'SNAPSHOT', 'ART_DEF_FEATURE_SP_GREAT_RIVER',
-	 'SPGreatRiver.fxsxml', 0);
 
 INSERT INTO Language_en_US (Tag, Text) VALUES
 	('TXT_KEY_IMPROVEMENT_SP_FERRY', 'Ferry'),
@@ -84,4 +80,3 @@ INSERT INTO Unit_Builds (UnitType, BuildType)
 SELECT Type, 'BUILD_SP_FERRY' FROM Units WHERE Class = 'UNITCLASS_WORKER'
 UNION ALL
 SELECT Type, 'BUILD_SP_BRIDGE' FROM Units WHERE Class = 'UNITCLASS_WORKER';
-
