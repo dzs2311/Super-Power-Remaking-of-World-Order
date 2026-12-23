@@ -61,6 +61,167 @@ include("NaturalWondersCustomMethods");
 AssignStartingPlots = {};
 ------------------------------------------------------------------------------
 
+-- Great River generation at map-build time (before starts/resources are chosen).
+-- Uses the vanilla river data: river-side land plots and their adjacency to water.
+-- Mouths (river-side land next to sea/lake) and the first few upstream plots
+-- become Great River tiles; where several river-side plots meet, the widened
+-- stretch continues upstream. Deterministic (no random), same on every client.
+SP_GreatRiversPlaced = SP_GreatRiversPlaced or false;
+function SP_PlaceGreatRivers()
+	print("SP_GR: enter");
+	if SP_GreatRiversPlaced then
+		return;
+	end
+	SP_GreatRiversPlaced = true;
+	print("SP_GR: start");
+	local featureID;
+	for f in GameInfo.Features() do
+		if f.Type == "FEATURE_SP_GREAT_RIVER" then
+			featureID = f.ID;
+		end
+	end
+	print("SP_GR: feature=" .. tostring(featureID));
+	if not featureID then
+		return;
+	end
+	local terGrass, terPlains, terDesert;
+	for t in GameInfo.Terrains() do
+		if t.Type == "TERRAIN_GRASS" then terGrass = t.ID
+		elseif t.Type == "TERRAIN_PLAINS" then terPlains = t.ID
+		elseif t.Type == "TERRAIN_DESERT" then terDesert = t.ID
+		end
+	end
+	if not terGrass then
+		return;
+	end
+	local iW, iH = Map.GetGridSize();
+	local dirs = {
+		DirectionTypes.DIRECTION_NORTHEAST, DirectionTypes.DIRECTION_EAST,
+		DirectionTypes.DIRECTION_SOUTHEAST, DirectionTypes.DIRECTION_SOUTHWEST,
+		DirectionTypes.DIRECTION_WEST, DirectionTypes.DIRECTION_NORTHWEST,
+	};
+	local function key(p) return p:GetX() + p:GetY() * iW; end
+	local function isWaterNeighbor(p)
+		for _, d in ipairs(dirs) do
+			local a = Map.PlotDirection(p:GetX(), p:GetY(), d);
+			if a and a:IsWater() then
+				return true;
+			end
+		end
+		return false;
+	end
+	local function isRiverCandidate(p)
+		if not p or p:IsWater() or p:IsMountain() or p:IsImpassable() then
+			return false;
+		end
+		if p:IsCity() or p:GetOwner() ~= -1 then
+			return false;
+		end
+		if p:GetFeatureType() ~= -1 or p:GetResourceType() ~= -1 then
+			return false;
+		end
+		if p.GetImprovementType and p:GetImprovementType() ~= -1 then
+			return false;
+		end
+		local terrain = p:GetTerrainType();
+		if terrain ~= terGrass and terrain ~= terPlains and terrain ~= terDesert then
+			return false;
+		end
+		return p:IsRiverSide();
+	end
+	local candidates = {};
+	local candidateCount = {};
+	for y = 0, iH - 1 do
+		for x = 0, iW - 1 do
+			local p = Map.GetPlot(x, y);
+			if isRiverCandidate(p) then
+				candidates[key(p)] = p;
+			end
+		end
+	end
+	for k, p in pairs(candidates) do
+		local n = 0;
+		for _, d in ipairs(dirs) do
+			local a = Map.PlotDirection(p:GetX(), p:GetY(), d);
+			if a and candidates[key(a)] then
+				n = n + 1;
+			end
+		end
+		candidateCount[k] = n;
+	end
+	local cc = 0; for _ in pairs(candidates) do cc = cc + 1 end; print("SP_GR: candidates=" .. cc);
+	local chosen = {};
+	local converted = {};
+	local chains = 0;
+	-- River mouths: river-side land next to open water; take the first few upstream tiles.
+	for y = 0, iH - 1 do
+		for x = 0, iW - 1 do
+			if chains >= 3 then break end
+			local mouth = Map.GetPlot(x, y);
+			if mouth and candidates[key(mouth)] and isWaterNeighbor(mouth) then
+				local chain = { mouth };
+				local used = {};
+				used[key(mouth)] = true;
+				local cur = mouth;
+				local maxLen = 3 + math.floor(math.min(iW, iH) / 40);
+				while #chain < maxLen do
+					local nextPlot;
+					for _, d in ipairs(dirs) do
+						local a = Map.PlotDirection(cur:GetX(), cur:GetY(), d);
+						if a and candidates[key(a)] and not used[key(a)] and not converted[key(a)] then
+							nextPlot = a;
+							break;
+						end
+					end
+					if not nextPlot then break end
+					chain[#chain + 1] = nextPlot;
+					used[key(nextPlot)] = true;
+					cur = nextPlot;
+				end
+				-- Confluence: where several river-side plots meet, extend the wide stretch upstream.
+				local last = chain[#chain];
+				if last and (candidateCount[key(last)] or 0) >= 3 then
+					for extra = 1, 2 do
+						local nextPlot;
+						for _, d in ipairs(dirs) do
+							local a = Map.PlotDirection(cur:GetX(), cur:GetY(), d);
+							if a and candidates[key(a)] and not used[key(a)] and not converted[key(a)] then
+								nextPlot = a;
+								break;
+							end
+						end
+						if not nextPlot then break end
+						chain[#chain + 1] = nextPlot;
+						used[key(nextPlot)] = true;
+						cur = nextPlot;
+					end
+				end
+				local anyNew = false;
+				for _, p in ipairs(chain) do
+					if not converted[key(p)] then
+						converted[key(p)] = true;
+						chosen[#chosen + 1] = p;
+						anyNew = true;
+					end
+				end
+				if anyNew then
+					chains = chains + 1;
+				end
+			end
+		end
+	end
+	print("SP_GR: chosen=" .. #chosen);
+	for _, p in ipairs(chosen) do
+		p:SetFeatureType(-1, -1);
+		p:SetImprovementType(-1);
+		p:SetRouteType(-1);
+		p:SetPlotType(PlotTypes.PLOT_OCEAN, true, true);
+		p:SetTerrainType(TerrainTypes.TERRAIN_COAST, false, false);
+		p:SetFeatureType(featureID, -1);
+	end
+end
+
+------------------------------------------------------------------------------
 -- WARNING: There must not be any recalculation of AreaIDs at any time during
 -- the execution of any operations in or attached to this table. Recalculating
 -- will invalidate all data based on AreaID relationships with plots, which
@@ -84,6 +245,7 @@ function AssignStartingPlots.Create()
 	--
 	-- Note that this operation relies on inclusion of the Mapmaker Utilities.
 	local iW, iH = Map.GetGridSize();
+	SP_PlaceGreatRivers();
 	local feature_atoll;
 	for thisFeature in GameInfo.Features() do
 		if thisFeature.Type == "FEATURE_ATOLL" then
@@ -11696,3 +11858,5 @@ feedback and general support throughout my design and programming effort.
 - Robert B. Thomas	(Sirian)		April 26, 2010
 ]]--
 ------------------------------------------------------------------------------
+
+
