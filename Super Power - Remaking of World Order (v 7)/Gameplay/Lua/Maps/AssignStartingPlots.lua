@@ -147,6 +147,7 @@ function SP_PlaceGreatRivers()
 	-- components so a wide estuary cannot contribute several adjacent mouths.
 	local compOf = {};
 	local compCount = 0;
+	local compSize = {};
 	for y = 0, iH - 1 do
 		for x = 0, iW - 1 do
 			local p = Map.GetPlot(x, y);
@@ -154,8 +155,10 @@ function SP_PlaceGreatRivers()
 				compCount = compCount + 1;
 				compOf[key(p)] = compCount;
 				local stack = { p };
+				local size = 0;
 				while #stack > 0 do
 					local cur = table.remove(stack);
+					size = size + 1;
 					for _, d in ipairs(dirs) do
 						local a = Map.PlotDirection(cur:GetX(), cur:GetY(), d);
 						if a and candidates[key(a)] and not compOf[key(a)] then
@@ -164,6 +167,7 @@ function SP_PlaceGreatRivers()
 						end
 					end
 				end
+				compSize[compCount] = size;
 			end
 		end
 	end
@@ -173,7 +177,18 @@ function SP_PlaceGreatRivers()
 	local converted = {};
 	local chains = 0;
 	local compUsed = {};
-	local maxLen = 3 + math.floor(math.min(iW, iH) / 40);
+	-- Long rivers get long Great River stretches: aim at about two thirds of
+	-- the river system, capped by the map size, minimum 3 plots.
+	local lengthCap = math.max(6, math.min(16, math.floor(math.min(iW, iH) / 6)));
+	local function sharesRiverEdge(p, d, a)
+		if d == DirectionTypes.DIRECTION_EAST and p:IsWOfRiver() then return true end
+		if d == DirectionTypes.DIRECTION_SOUTHEAST and p:IsNWOfRiver() then return true end
+		if d == DirectionTypes.DIRECTION_SOUTHWEST and p:IsNEOfRiver() then return true end
+		if d == DirectionTypes.DIRECTION_WEST and a:IsWOfRiver() then return true end
+		if d == DirectionTypes.DIRECTION_NORTHWEST and a:IsNWOfRiver() then return true end
+		if d == DirectionTypes.DIRECTION_NORTHEAST and a:IsNEOfRiver() then return true end
+		return false;
+	end
 	local function touchesConverted(p)
 		for _, d in ipairs(dirs) do
 			local a = Map.PlotDirection(p:GetX(), p:GetY(), d);
@@ -184,9 +199,10 @@ function SP_PlaceGreatRivers()
 		return false;
 	end
 	-- From one mouth, search upstream for the longest simple chain (up to
-	-- maxLen) of river-side plots. Only the mouth may touch water, and the
-	-- chain may not touch another chosen chain; this avoids multi-tile mouths.
-	local function buildChain(mouth)
+	-- maxLen) of river-side plots on ONE bank. Only the mouth may touch water,
+	-- and the chain may not touch another chosen chain; this avoids
+	-- multi-tile mouths and chains that zig-zag across the original river.
+	local function buildChain(mouth, maxLen)
 		local path = { mouth };
 		local used = {};
 		used[key(mouth)] = true;
@@ -202,7 +218,8 @@ function SP_PlaceGreatRivers()
 			for _, d in ipairs(dirs) do
 				local a = Map.PlotDirection(cur:GetX(), cur:GetY(), d);
 				local ka = a and key(a);
-				if a and candidates[ka] and not used[ka] and not converted[ka] then
+				if a and candidates[ka] and not used[ka] and not converted[ka] and
+				   not sharesRiverEdge(cur, d, a) then
 					if not isWaterNeighbor(a) and not touchesConverted(a) then
 						-- A simple path: the next plot may touch only the
 						-- current plot among those already in the path.
@@ -239,7 +256,8 @@ function SP_PlaceGreatRivers()
 			if mouth and candidates[km] and isWaterNeighbor(mouth) and
 			   not converted[km] and not touchesConverted(mouth) and
 			   not compUsed[compOf[km]] then
-				local chain = buildChain(mouth);
+				local maxLen = math.max(3, math.min(lengthCap, math.floor((compSize[compOf[km]] or 0) / 3)));
+				local chain = buildChain(mouth, maxLen);
 				if chain and #chain >= 3 then
 					for _, p in ipairs(chain) do
 						converted[key(p)] = true;
@@ -248,7 +266,8 @@ function SP_PlaceGreatRivers()
 					compUsed[compOf[km]] = true;
 					chains = chains + 1;
 					print("SP_GR: chain=" .. chains .. " mouth=(" .. mouth:GetX() .. "," .. mouth:GetY() ..
-					      ") len=" .. #chain .. " component=" .. compOf[km]);
+					      ") len=" .. #chain .. " target=" .. maxLen .. " component=" .. compOf[km] ..
+					      " size=" .. (compSize[compOf[km]] or 0));
 				end
 			end
 		end
