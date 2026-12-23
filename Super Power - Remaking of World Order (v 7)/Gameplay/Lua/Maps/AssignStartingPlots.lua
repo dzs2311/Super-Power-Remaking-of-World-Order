@@ -148,6 +148,7 @@ function SP_PlaceGreatRivers()
 	local compOf = {};
 	local compCount = 0;
 	local compSize = {};
+	local compPlots = {};
 	for y = 0, iH - 1 do
 		for x = 0, iW - 1 do
 			local p = Map.GetPlot(x, y);
@@ -156,9 +157,11 @@ function SP_PlaceGreatRivers()
 				compOf[key(p)] = compCount;
 				local stack = { p };
 				local size = 0;
+				local plots = {};
 				while #stack > 0 do
 					local cur = table.remove(stack);
 					size = size + 1;
+					plots[#plots + 1] = cur;
 					for _, d in ipairs(dirs) do
 						local a = Map.PlotDirection(cur:GetX(), cur:GetY(), d);
 						if a and candidates[key(a)] and not compOf[key(a)] then
@@ -168,6 +171,7 @@ function SP_PlaceGreatRivers()
 					end
 				end
 				compSize[compCount] = size;
+				compPlots[compCount] = plots;
 			end
 		end
 	end
@@ -176,7 +180,6 @@ function SP_PlaceGreatRivers()
 	local chosen = {};
 	local converted = {};
 	local chains = 0;
-	local compUsed = {};
 	-- Long rivers get long Great River stretches: aim at about two thirds of
 	-- the river system, capped by the map size, minimum 3 plots.
 	local lengthCap = math.max(6, math.min(16, math.floor(math.min(iW, iH) / 6)));
@@ -248,28 +251,49 @@ function SP_PlaceGreatRivers()
 		dfs(mouth);
 		return best;
 	end
-	for y = 0, iH - 1 do
-		for x = 0, iW - 1 do
-			if chains >= 3 then break end
-			local mouth = Map.GetPlot(x, y);
-			local km = mouth and key(mouth);
-			if mouth and candidates[km] and isWaterNeighbor(mouth) and
-			   not converted[km] and not touchesConverted(mouth) and
-			   not compUsed[compOf[km]] then
-				local maxLen = math.max(3, math.min(lengthCap, math.floor((compSize[compOf[km]] or 0) / 3)));
+	-- Pick the largest river systems first rather than the first three in map
+	-- scan order, so short coastal rivers cannot crowd out long rivers.
+	local compOrder = {};
+	for cid = 1, compCount do compOrder[#compOrder + 1] = cid; end
+	table.sort(compOrder, function(a, b)
+		local sa = compSize[a] or 0;
+		local sb = compSize[b] or 0;
+		if sa ~= sb then
+			return sa > sb;
+		end
+		return a < b;
+	end);
+	local topSizes = {};
+	for i = 1, math.min(6, #compOrder) do
+		local cid = compOrder[i];
+		topSizes[#topSizes + 1] = cid .. ":" .. (compSize[cid] or 0);
+	end
+	print("SP_GR: top components=" .. table.concat(topSizes, ","));
+	for _, cid in ipairs(compOrder) do
+		if chains >= 3 then break end
+		local maxLen = math.max(3, math.min(lengthCap, math.floor((compSize[cid] or 0) / 3)));
+		local bestChain;
+		local bestMouth;
+		for _, mouth in ipairs(compPlots[cid] or {}) do
+			local km = key(mouth);
+			if candidates[km] and isWaterNeighbor(mouth) and not converted[km] and
+			   not touchesConverted(mouth) then
 				local chain = buildChain(mouth, maxLen);
-				if chain and #chain >= 3 then
-					for _, p in ipairs(chain) do
-						converted[key(p)] = true;
-						chosen[#chosen + 1] = p;
-					end
-					compUsed[compOf[km]] = true;
-					chains = chains + 1;
-					print("SP_GR: chain=" .. chains .. " mouth=(" .. mouth:GetX() .. "," .. mouth:GetY() ..
-					      ") len=" .. #chain .. " target=" .. maxLen .. " component=" .. compOf[km] ..
-					      " size=" .. (compSize[compOf[km]] or 0));
+				if chain and #chain >= 3 and (not bestChain or #chain > #bestChain) then
+					bestChain = chain;
+					bestMouth = mouth;
 				end
 			end
+		end
+		if bestChain then
+			for _, p in ipairs(bestChain) do
+				converted[key(p)] = true;
+				chosen[#chosen + 1] = p;
+			end
+			chains = chains + 1;
+			print("SP_GR: chain=" .. chains .. " mouth=(" .. bestMouth:GetX() .. "," .. bestMouth:GetY() ..
+			      ") len=" .. #bestChain .. " target=" .. maxLen .. " component=" .. cid ..
+			      " size=" .. (compSize[cid] or 0));
 		end
 	end
 	print("SP_GR: chosen=" .. #chosen);
