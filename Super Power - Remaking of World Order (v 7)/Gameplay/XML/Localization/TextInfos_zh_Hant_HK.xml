@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <GameData>
 	<Language_zh_Hant_HK>
 		<!--Civilopedias-->
@@ -1555,38 +1555,38 @@
 			<Set Text="需要開啟美學政策樹。獲得一位免費的大藝術家。" />
 		</Update>
 
-		<Row Tag="TXT_KEY_BUILDING_MAUSOLEUM_HALICARNASSUS">
+		<Replace Tag="TXT_KEY_BUILDING_MAUSOLEUM_HALICARNASSUS">
 			<Text>摩索拉斯基陵墓</Text>
-		</Row>
+		</Replace>
 		<!-- Help tags -->
-		<Row Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_HELP">
+		<Replace Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_HELP">
 			<Text>建造建築所需[ICON_PRODUCTION]產能-10%（同造紙坊疊加上限為-30%）。所在城市開發的每處[ICON_RES_MARBLE]大理石和[ICON_RES_STONE]花崗岩資源額外+2[ICON_GOLD]金幣和+1[ICON_PRODUCTION]生產力。[NEWLINE][NEWLINE]城市必須至少擁有一處已修建採石場的上述資源。</Text>
-		</Row>
+		</Replace>
 		<!-- Quote tags -->
-		<Row Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_QUOTE">
+		<Replace Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_QUOTE">
 			<Text>[NEWLINE]“英雄人物是以整個大地作為自己的陵墓的，他們的英名不僅在鑿刻在有形的石碑上，也在千萬世人的心中留下了無形的印記。”[NEWLINE] —— 伯裡克利[NEWLINE]</Text>
-		</Row>
+		</Replace>
 		<!-- Pedia tags -->
-		<Row Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_DESC">
+		<Replace Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_DESC">
 			<Text>哈利卡納蘇斯城的摩索拉斯陵墓約建於公元前350年，摩索拉斯是卡裡亞的統治者（在今土爾其境內）。據說這座陵墓是由當時最優秀的雕塑家和工匠所設計和建造的，以精細的雕像和巨大的規模而聞名於世，其高度將近有150英尺（47米）。這座陵墓因公元後第一個千年間該地的多次地震而被損毀，其遺址在19世紀中期由英國考古學進行了發掘。摩索拉斯陵墓作為古代世界七大奇跡之一而永載史冊，西方語言中“陵墓”（Mousoleum）一詞就是源自“摩索拉斯”（Maussollos）這個名字。</Text>
-		</Row>
+		</Replace>
 
 		<!-- Description tags -->
-		<Row Tag="TXT_KEY_BUILDING_TEMPLE_ARTEMIS">
+		<Replace Tag="TXT_KEY_BUILDING_TEMPLE_ARTEMIS">
 			<Text>阿爾忒彌斯神廟</Text>
-		</Row>
+		</Replace>
 		<!-- Help tags -->
-		<Row Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_HELP">
+		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_HELP">
 			<Text>所有城市獲得免費紀念碑。研究考古學後+4[ICON_TOURISM]旅遊業績產出。</Text>
-		</Row>
+		</Replace>
 		<!-- Quote tags -->
-		<Row Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_QUOTE">
+		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_QUOTE">
 			<Text>[NEWLINE]“森林在世人心中享有崇高的地位，並非僅僅因為為它的美麗，還有一些微妙的東西，例如古老樹木所散發出來的獨特氣息，能夠如此奇妙地讓疲憊的精神重新振奮起來。”[NEWLINE] —— 羅伯特•路易斯•斯蒂文森[NEWLINE]</Text>
-		</Row>
+		</Replace>
 		<!-- Pedia tags -->
-		<Row Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_DESC">
+		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_DESC">
 			<Text>古希臘的阿爾忒彌斯神廟始建於公元前880年，這座神廟供奉的是司掌森林、原野、狩獵與月亮的女神阿爾忒彌斯。阿爾忒彌斯神廟坐落於愛琴海東岸的以弗所城，據說曾不少於七次因天災或人禍而遭到損毀又再度重建。這座神廟位列古代世界七大奇跡之一，其遺址在19世紀晚期被英國考古學家重新發現，如今那裡只有一根從地下挖出的石柱作為標識。</Text>
-		</Row>
+		</Replace>
 
 		<!-- Help tags -->
 		<Replace Tag="TXT_KEY_WONDER_STATUE_ZEUS_HELP">
@@ -7953,15 +7953,15 @@
 			<Text>“黑鳥”是美國SR-71超音速偵察機的外號，它是由美國洛克希德公司研製的M3高空戰略偵察機，於1963年2月開始研製，1964年12月開始試飛，1966年1月交付使用，1990年全部退役。SR-71機體重量的93%為鈦合金，其氣動外形為三角翼、雙垂尾，發動機佈置在機翼上。此飛機創造紐約飛往倫敦1小時54分56.4的記錄，飛行速度超過3馬赫，最高時速可達3529公里，飛行高度是珠穆朗瑪峰高度的三倍，比波音737還大。[NEWLINE][NEWLINE]以下是一段著名的SR-71與洛杉磯塔臺的對話：“請求60000英尺高度的空域使用權，over。”沉默了片刻，傳來了塔臺調度員略帶驚奇和嘲諷的聲音：“你打算怎麼爬升到那個高度？”沉默。飛行員回復：“我們不打算爬升到那個高度。我們要下降到那個高度。over。”</Text>
 		</Row>
 
-		<!--<Row Tag="TXT_KEY_PROJECT_SR71_BLACKBIRD">
+		<!--<Replace Tag="TXT_KEY_PROJECT_SR71_BLACKBIRD">
 			<Text>重型高射炮項目</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROJECT_SR71_BLACKBIRD_HELP">
+		</Replace>
+		<Replace Tag="TXT_KEY_PROJECT_SR71_BLACKBIRD_HELP">
 			<Text>只有[COLOR_POSITIVE_TEXT]首個[ENDCOLOR]完成此項目的文明可以建造重型防空反坦克單位：[COLOR_YIELD_GOLD]88毫米高炮[ENDCOLOR]。</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROJECT_SR71_BLACKBIRD_PEDIA">
+		</Replace>
+		<Replace Tag="TXT_KEY_PROJECT_SR71_BLACKBIRD_PEDIA">
 			<Text>要論在第二次世界大戰中使用得最成功的火炮系統，非德軍裝備的88毫米高炮莫屬。雖然它是一型非常成功的中口徑高炮，但最為人津津樂道的卻是它無與倫比的反坦克能力。在實戰應用中反坦克的成功，使這種炮衍生出了一些其他的改型，例如PaK43反坦克炮，以及虎式坦克的88毫米口徑主炮。作為二戰名炮，88高炮體現了精明的德國人對武器有著天生的設計、製造與使用的天賦。</Text>
-		</Row>-->
+		</Replace>-->
 
 		<Row Tag="TXT_KEY_PROJECT_SUPER_HEAVY_TANK">
 			<Text>超重型坦克工程</Text>
@@ -9074,15 +9074,15 @@
 			<Text>[NEWLINE]“噢！我終於溜出了大地那死板的牢籠，伸手碰到了上帝的面容。”[NEWLINE] —— 約翰•葛拉斯彼•馬吉[NEWLINE]</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_TECH_ARMOR_TITLE">
+		<Replace Tag="TXT_KEY_TECH_ARMOR_TITLE">
 			<Text>偵查監視技術</Text>
-		</Row>
-		<Row Tag="TXT_KEY_TECH_ARMOR_DESC">
+		</Replace>
+		<Replace Tag="TXT_KEY_TECH_ARMOR_DESC">
 			<Text>現代偵察技術可以分為四個系統：[NEWLINE][NEWLINE]一、地（水）面偵察監視技術。它是指在陸地（水）上進行的偵察與監視。其主要手段除傳統的光學偵察外，還有無線電通信偵察、雷達偵察、地面傳達偵察等。[NEWLINE][NEWLINE]二、水下偵察監視技術。它是指利用水下偵察設備探測水下各種目標。水下偵察設備分為水聲探測設備和非聲探測設備。目前，水下激光探測處於探索階段。[NEWLINE][NEWLINE]三、空中偵察監視技術。它是指利用航空器在環繞地球的大氣空間時對敵方軍隊及其活動、陣地、地形等情況進行的偵察與監視，具有靈活、機動、淮確和針對性強的特點。[NEWLINE][NEWLINE]四、空間偵察監視技術。它是指利用航天器的光電遙感器和無線電接收機等偵察設備獲取情報的技術。它的特點是軌道高、發現目標快、偵察範圍廣。可以長期反復地監視全球，也可定期或連續地監視某一區域。它不受國界和地理條件的限制。</Text>
-		</Row>
-		<Row Tag="TXT_KEY_TECH_ARMOR_QUOTE">
+		</Replace>
+		<Replace Tag="TXT_KEY_TECH_ARMOR_QUOTE">
 			<Text>“有好消息從遠方來，就如拿涼水給口渴的人喝。”[NEWLINE] —— 舊約•箴言25:25</Text>
-		</Row>
+		</Replace>
 
 		<Row Tag="TXT_KEY_TECH_ARTIFICIAL_INTELLIGENCE_TITLE">
 			<Text>人工智能</Text>
@@ -10922,9 +10922,9 @@
 			<Text>維托裏奧·維內托級戰列艦（Vittorio Veneto class battleship，簡稱維內托級）是義大利皇家海軍在第二次世界大戰前夕建造的主力戰列艦。本級艦是充分體現義大利海軍在地中海作戰意圖的主力艦，其特點是航速較高，最大航速達到30節，以及相對有限的續航力，續航力14節/4700海裏。滿載排水量45000噸，採用適航性較高的長艏樓、球鼻艏、巡洋艦艉構型，裝備三座三聯裝安莎爾多1934型381毫米口徑主炮（前二後一）、四座三聯裝152毫米副炮和十二座90毫米單管高炮。裝甲為帶延伸結構的的盒型裝甲艙和普列賽防魚雷系統，裝甲防禦和水下防禦體系完全獨立，在設計上前衛且符合義大利海軍特點需求。與同期其他國家的戰列艦相比，維內托級的防空能力較弱。維內托級戰列艦在尾部裝備一部彈射器，設計配備三架水上飛機。</Text>
 		</Row>
 
-		<!--<Row Tag="TXT_KEY_UNIT_ROMAN_LITTORIO_PEDIA">
+		<!--<Replace Tag="TXT_KEY_UNIT_ROMAN_LITTORIO_PEDIA">
 			<Text>在國王級設計之初海軍內部便存在諸多爭議。爭論的改進焦點是，到底是提高艦炮的口徑還是數量，或是改變炮塔的位置，以及是否將有望拿到的柴油發動機安裝到中軸上來改善動力性能。首先要指出的是，任何一種改進都必須慎重考慮成本問題。1909年底，針對新型戰列艦的第一次會議召開。提爾皮茨傾向於保留上一級戰列艦-凱撒級，確切的說是“路易特波爾德攝政王”號的設計（該艦計劃安裝12000馬力的柴油發動機，驅動中央推進軸），以避免建造拖延，保證不超出預算。海軍部的首腦則希望能拿到使用新型MAN柴油發動機的測試結果再做決定，他反對照搬凱撒級，並堅持認為將主炮布置在中心線上是最合理的選擇。</Text>
-		</Row>-->
+		</Replace>-->
 		<Row Tag="TXT_KEY_UNIT_OTTOMAN_PRIVATEER">
 			<Text>奧斯曼私掠艦</Text>
 			<Plurality>2</Plurality>
@@ -11192,16 +11192,16 @@
 			<Text>驅逐艦主要執行的是反潛任務，而導彈巡洋艦則更加注重多任務能力（反潛、防空和反艦），其作戰核心為奪取制海權。</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_UNIT_CHINESE_052D">
+		<Replace Tag="TXT_KEY_UNIT_CHINESE_052D">
 			<Text>052D型驅逐艦</Text>
 			<Plurality>2</Plurality>
-		</Row>
-		<Row Tag="TXT_KEY_UNIT_CHINESE_052D_HEADING">
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_CHINESE_052D_HEADING">
 			<Text>052D型驅逐艦</Text>
-		</Row>
-		<Row Tag="TXT_KEY_UNIT_CHINESE_052D_PEDIA">
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_CHINESE_052D_PEDIA">
 			<Text>052D型驅逐艦（英文：Type 052D destroyer，北約代號： Luhu III-class destroyer，中文：旅洋III級驅逐艦）是中國人民解放軍海軍隸下的多用途導彈驅逐艦，具備較強的具有反潛、反艦、防空綜合能力。為052C型驅逐艦的最新改良型，也是中國繼052C型驅逐艦後又一種配備相控陣雷達與垂直發射區域防空導彈系統的現代化防空驅逐艦。電子、武器和動力設備較多來自歐美等西方國家。052D是世界上第六種配備四面主動相控陣雷達和通用垂直發射裝置的軍艦，這標誌著中國從此擁有躋身世界先進行列的新銳防空艦，而第九艘在建052D的曝光，使得中國成為擁有此型艦數量最多的國家。[</Text>
-		</Row>
+		</Replace>
 
 		<Row Tag="TXT_KEY_UNIT_KOREAN_SEJONG_CLASS">
 			<Text>世宗大王級驅逐艦</Text>
@@ -12778,9 +12778,9 @@
 		<Row Tag="TXT_KEY_PROMOTION_FLANK_GUN_1_HELP">
 			<Text>被敵機遊獵時受到的傷害減少50%。</Text>
 		</Row>
-		<!--<Row Tag="TXT_KEY_PROMOTION_FLANK_GUN_1_HELP">
+		<!--<Replace Tag="TXT_KEY_PROMOTION_FLANK_GUN_1_HELP">
 			<Text>攔截敵方飛機時+50%[ICON_STRENGTH]戰鬥力。對[COLOR_POSITIVE_TEXT]直升機單位[ENDCOLOR]+50%[ICON_STRENGTH]戰鬥力。</Text>
-		</Row>-->
+		</Replace>-->
 		<Row Tag="TXT_KEY_PROMOTION_FLANK_GUN_2">
 			<Text>速射二級</Text>
 		</Row>
@@ -19216,27 +19216,27 @@
 		<Row Tag="TXT_KEY_AID_CHOICE_PEACE_TITLE">
 			<Text>選擇協議停戰對象</Text>
 		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED">
+		<Replace Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED">
 			<Text>{1}對你進行了譴責，你的國際影響力大幅下降了。</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED">
+		</Replace>
+		<Replace Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED">
 			<Text>被城邦譴責</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_ACTOR">
+		</Replace>
+		<Replace Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_ACTOR">
 			<Text>你讓{1}譴責了{2}，{2}對所有城邦的影響力下降了5%。</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_ACTOR">
+		</Replace>
+		<Replace Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_ACTOR">
 			<Text>城邦譴責</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_THIRD">
+		</Replace>
+		<Replace Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_THIRD">
 			<Text>{1}譴責了{2}，{2}對所有城邦的影響力下降了5%。</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_THIRD">
+		</Replace>
+		<Replace Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_THIRD">
 			<Text>城邦譴責</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_SPY">
+		</Replace>
+		<Replace Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_SPY">
 			<Text>[NEWLINE]根據情報分析，此次譴責是受了{1}的脅迫。</Text>
-		</Row>
+		</Replace>
 		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_PERMANENT_VOTE">
 			<Text>你在{1}購買了一個永久世界議會席位，聯合國投票永久 +1。</Text>
 		</Row>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <GameData>
 	<Language_en_US>
 <!--Civilopedias-->
@@ -4155,38 +4155,38 @@
 
 
 
-		<Row Tag="TXT_KEY_BUILDING_MAUSOLEUM_HALICARNASSUS">
+		<Replace Tag="TXT_KEY_BUILDING_MAUSOLEUM_HALICARNASSUS">
 			<Text>Mausoleum of Halicarnassus</Text>
-		</Row>
+		</Replace>
 		<!-- Help tags -->
-		<Row Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_HELP">
+		<Replace Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_HELP">
 			<Text>The [ICON_PRODUCTION] production required to build buildings -10% (the upper limit of stacking with the Chinese paper maker is -30%). Each source of [ICON_RES_MARBLE] Marble and [ICON_RES_STONE] Stone worked for this city produces +2 [ICON_GOLD] Gold and +1[ICON_PRODUCTION] Production.[NEWLINE][NEWLINE]City must have at least one of these resources improved with a Quarry.</Text>
-		</Row>
+		</Replace>
 		<!-- Quote tags -->
-		<Row Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_QUOTE">
+		<Replace Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_QUOTE">
 			<Text>[NEWLINE]"The whole earth is the tomb of heroic men and their story is not given only on stone over their clay but abides everywhere without visible symbol woven into the stuff of other men's lives."[NEWLINE] - Pericles[NEWLINE]</Text>
-		</Row>
+		</Replace>
 		<!-- Pedia tags -->
-		<Row Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_DESC">
+		<Replace Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_DESC">
 			<Text>The Mausoleum of Halicarnassus was constructed c. 350 BC as a tomb for Mausolus, the ruler of Caria (an area of modern Turkey). Said to have been designed and constructed by the greatest sculptors and craftsmen of the time, the temple was known for its detailed sculptural reliefs and impressive scale, towering nearly 150 feet high (47m). Destroyed by a series of earthquakes that struck the region during the 1st millennium AD, portions of the tomb were excavated by British archaeologists in the mid 19th century. One of the Seven Wonders of the Ancient World, the term "Mausoleum" as it is used today traces its origins to this tomb.</Text>
-		</Row>
+		</Replace>
 
 		<!-- Description tags -->
-		<Row Tag="TXT_KEY_BUILDING_TEMPLE_ARTEMIS">
+		<Replace Tag="TXT_KEY_BUILDING_TEMPLE_ARTEMIS">
 			<Text>Temple of Artemis</Text>
-		</Row>
+		</Replace>
 		<!-- Help tags -->
-		<Row Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_HELP">
+		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_HELP">
 			<Text>Provides a free Monument in all cities.[NEWLINE][NEWLINE]+4 [ICON_TOURISM] Tourism after discovering Archaeology.</Text>
-		</Row>
+		</Replace>
 		<!-- Quote tags -->
-		<Row Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_QUOTE">
+		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_QUOTE">
 			<Text>[NEWLINE]"It is not so much for its beauty that the forest makes a claim upon men's hearts, as for that subtle something, that quality of the air, that emanation from the old trees,that so wonderfully changes and renews a weary spirit."[NEWLINE] – Robert Louis Stevenson[NEWLINE]</Text>
-		</Row>
+		</Replace>
 		<!-- Pedia tags -->
-		<Row Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_DESC">
+		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_DESC">
 			<Text>The Temple of Artemis (Greek: Ἀρτεμίσιον, or Artemision), also known less precisely as the Temple of Diana, was a Greek temple dedicated to a goddess Greeks identified as Artemis and was one of the Seven Wonders of the Ancient World.</Text>
-		</Row>
+		</Replace>
 
 		<!-- Help tags -->
 		<Replace Tag="TXT_KEY_WONDER_STATUE_ZEUS_HELP">
@@ -20945,27 +20945,27 @@
 		<Row Tag="TXT_KEY_AID_CHOICE_PEACE_TITLE">
 			<Text>Choose a Ceasefire Target</Text>
 		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED">
+		<Replace Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED">
 			<Text>{1} has denounced you. Your international influence has fallen sharply.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED">
+		</Replace>
+		<Replace Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED">
 			<Text>Denounced by a City-State</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_ACTOR">
+		</Replace>
+		<Replace Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_ACTOR">
 			<Text>You had {1} denounce {2}. {2}'s influence with every city-state has fallen by 5%.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_ACTOR">
+		</Replace>
+		<Replace Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_ACTOR">
 			<Text>City-State Denouncement</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_THIRD">
+		</Replace>
+		<Replace Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_THIRD">
 			<Text>{1} has denounced {2}. {2}'s influence with every city-state has fallen by 5%.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_THIRD">
+		</Replace>
+		<Replace Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_THIRD">
 			<Text>City-State Denouncement</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_SPY">
+		</Replace>
+		<Replace Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_SPY">
 			<Text>[NEWLINE]Intelligence analysis indicates that {1} forced this denouncement.</Text>
-		</Row>
+		</Replace>
 		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_PERMANENT_VOTE">
 			<Text>You bought a permanent World Congress seat at {1}; your United Nations vote is permanently +1.</Text>
 		</Row>
