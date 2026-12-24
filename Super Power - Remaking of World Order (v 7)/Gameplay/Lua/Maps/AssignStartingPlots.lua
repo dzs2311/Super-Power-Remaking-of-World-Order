@@ -222,7 +222,10 @@ function SP_PlaceGreatRivers()
 		if not first or not last or p:IsWater() or b:IsWater() then return end
 		local toward = c;
 		if flow == reverse then first, last, toward = last, first, a end
-		local edge = {from = first, to = last};
+		local edge = {
+			from = first, to = last, owner = p, other = b,
+			riverBit = slot == 2 and 1 or (slot == 3 and 2 or 4),
+		};
 		incoming[last] = incoming[last] or {};
 		incoming[last][#incoming[last] + 1] = edge;
 		for _, q in ipairs({p, b}) do
@@ -233,6 +236,7 @@ function SP_PlaceGreatRivers()
 				-- A mouth must be a downstream stock vertex on a real shoreline.
 				-- Water components of fewer than eight tiles are not a destination.
 				if toward:IsWater() and waterBodySize(toward) >= 8 then
+					edge.water = toward;
 					outlets[k] = outlets[k] or {};
 					outlets[k][#outlets[k] + 1] = edge;
 				end
@@ -260,6 +264,21 @@ function SP_PlaceGreatRivers()
 		if d == DirectionTypes.DIRECTION_NORTHEAST and a:IsNEOfRiver() then return true end
 		return false;
 	end
+	-- A valid Great River must still have a stock river upstream. If that edge
+	-- touches this chain we can preserve just it while removing converted edges;
+	-- if both its plots stay outside the chain it survives on its own.
+	local function stockSourceAt(edge, used, usedEdge)
+		for _, up in ipairs(incoming[edge.from] or {}) do
+			if not usedEdge[up] then
+				local usedOwner = used[key(up.owner)];
+				local usedOther = used[key(up.other)];
+				if not (usedOwner and usedOther) then
+					return up;
+				end
+			end
+		end
+		return nil;
+	end
 	-- From one mouth, search upstream for the longest simple chain (up to
 	-- maxLen). allowCrossing=false stays on one bank; true is the fallback
 	-- when the same-bank search cannot find a long enough chain.
@@ -272,10 +291,12 @@ function SP_PlaceGreatRivers()
 		local nodes = 0;
 		local nodeLimit = 30000;
 		local usedEdge = {};
+		local outletWater;
 		local function dfs(cur, edge)
 			if nodes >= nodeLimit then return end
 			nodes = nodes + 1;
-			if #path >= 3 and (not best or #path > #best) then
+			local source = stockSourceAt(edge, used, usedEdge);
+			if #path >= 3 and source and (not best or #path > #best) then
 				best = {};
 				for i = 1, #path do best[i] = path[i]; end
 				bestTrace = {edges = {}, at = {}};
@@ -285,6 +306,8 @@ function SP_PlaceGreatRivers()
 					bestTrace.at[k] = bestTrace.at[k] or {};
 					bestTrace.at[k][#bestTrace.at[k] + 1] = item.edge;
 				end
+				bestTrace.source = source;
+				bestTrace.outlet = outletWater;
 			end
 			if #path >= maxLen or (best and #best >= maxLen) then
 				return;
@@ -332,6 +355,7 @@ function SP_PlaceGreatRivers()
 			end
 		end
 		for _, edge in ipairs(outlets[key(mouth)] or {}) do
+			outletWater = edge.water;
 			usedEdge[edge] = true;
 			trace[1] = {plot = mouth, edge = edge};
 			dfs(mouth, edge);
@@ -407,7 +431,7 @@ function SP_PlaceGreatRivers()
 	print("SP_GR: best chains=" .. table.concat(topChains, ","));
 	local chains = 0;
 	local chosenKey = {};
-	local chainLists = {};
+	local preservedRiver = {};
 	for _, c in ipairs(chainCands) do
 		if chains >= maxChains then break end
 		local fits = true;
@@ -415,6 +439,12 @@ function SP_PlaceGreatRivers()
 			if chosenKey[key(p)] then
 				fits = false;
 				break;
+			end
+		end
+		if fits then
+			local source = c.trace and c.trace.source;
+			if not source or chosenKey[key(source.owner)] or chosenKey[key(source.other)] then
+				fits = false;
 			end
 		end
 		if fits then
@@ -434,165 +464,30 @@ function SP_PlaceGreatRivers()
 				chosenKey[key(p)] = true;
 				chosen[#chosen + 1] = p;
 			end
-			chainLists[#chainLists + 1] = c;
+			local source = c.trace.source;
+			preservedRiver[key(source.owner) .. ":" .. source.riverBit] = true;
 			chains = chains + 1;
+			local up = c.chain[#c.chain];
+			local water = c.trace.outlet;
 			print("SP_GR: chain=" .. chains .. " mouth=(" .. c.mouth:GetX() .. "," .. c.mouth:GetY() ..
 			      ") len=" .. #c.chain .. " target=" .. c.maxLen .. " component=" .. c.cid ..
-			      " size=" .. (compSize[c.cid] or 0));
+			      " size=" .. (compSize[c.cid] or 0) .. " upstream=(" .. up:GetX() .. "," .. up:GetY() ..
+			      ") outlet=(" .. water:GetX() .. "," .. water:GetY() .. ")");
 		end
 	end
-	print("SP_GR: chosen=" .. #chosen .. " grounds=" .. chains .. " min=" .. minChain);
-	-- Y confluences: grow short tributaries (2+ tiles) that attach to an
-	-- already chosen chain at one tile only. Branches never touch water (one
-	-- mouth per system) and never touch each other or other chains.
-	local branchUsed = {};
-	local branchCount = 0;
-	local maxBranches = 4;
-	local function buildBranch(start, attach, partner, maxLen, trace)
-		if isWaterNeighbor(start) then return nil end
-		local startEdges = edgesAt[key(start)];
-		if not startEdges then return nil end
-		local path = { start };
-		local used = {};
-		used[key(start)] = true;
-		local best;
-		local nodes = 0;
-		local usedEdge = {};
-		local function dfs(cur, edge)
-			if nodes >= 4000 then return end
-			nodes = nodes + 1;
-			if #path >= 3 and (not best or #path > #best) then
-				best = {};
-				for i = 1, #path do best[i] = path[i]; end
-			end
-			if #path >= maxLen or (best and #best >= maxLen) then return end
-			for _, d in ipairs(dirs) do
-				local a = Map.PlotDirection(cur:GetX(), cur:GetY(), d);
-				local ka = a and key(a);
-				if a and candidates[ka] and not used[ka] and not chosenKey[ka] and
-				   not branchUsed[ka] and not isWaterNeighbor(a) then
-					local ok = true;
-					for _, d2 in ipairs(dirs) do
-						local b = Map.PlotDirection(a:GetX(), a:GetY(), d2);
-						local kb = b and key(b);
-						if b then
-							if kb ~= key(cur) and used[kb] then
-								ok = false;
-								break;
-							end
-							if kb ~= key(attach) and kb ~= key(partner) and (chosenKey[kb] or branchUsed[kb]) then
-								ok = false;
-								break;
-							end
-						end
-					end
-					if ok then
-						for _, up in ipairs(incoming[edge.from] or {}) do
-							if edgesAt[ka] and edgesAt[ka][up] and not trace.edges[up] and not usedEdge[up] then
-								used[ka], usedEdge[up] = true, true;
-								path[#path + 1] = a;
-								dfs(a, up);
-								path[#path], used[ka], usedEdge[up] = nil, nil, nil;
-								if best and #best >= maxLen then return end
-							end
-						end
-					end
-				end
-			end
-			for _, up in ipairs(incoming[edge.from] or {}) do
-				if edgesAt[key(cur)][up] and not trace.edges[up] and not usedEdge[up] then
-					usedEdge[up] = true;
-					dfs(cur, up);
-					usedEdge[up] = nil;
-				end
-			end
-		end
-		for _, stem in ipairs(trace.at[key(attach)] or {}) do
-			local arms = incoming[stem.from] or {};
-			if #arms > 1 then
-				for _, up in ipairs(arms) do
-					if startEdges[up] and not trace.edges[up] then
-						usedEdge[up] = true;
-						dfs(start, up);
-						usedEdge[up] = nil;
-					end
-				end
-			end
-		end
-		return best;
-	end
-	for _, system in ipairs(chainLists) do
-		local chain = system.chain;
-		local addedHere = 0;
-		-- Attach only at interior tiles: attaching at an end would merely extend
-		-- the chain; a Y confluence needs three arms meeting at one tile.
-		for ci = 2, #chain - 1 do
-			local p = chain[ci];
-			if branchCount >= maxBranches or addedHere >= 2 then break end
-			for _, d in ipairs(dirs) do
-				if branchCount >= maxBranches or addedHere >= 2 then break end
-				local a = Map.PlotDirection(p:GetX(), p:GetY(), d);
-				local ka = a and key(a);
-				if a and candidates[ka] and not chosenKey[ka] and not branchUsed[ka] and
-				   not isWaterNeighbor(a) then
-					-- In a hex grid a side branch's first tile lies between two
-					-- consecutive chain tiles; allow those two (and only those).
-					local chosenN = {};
-					for _, d2 in ipairs(dirs) do
-						local b = Map.PlotDirection(a:GetX(), a:GetY(), d2);
-						local kb = b and key(b);
-						if b and chosenKey[kb] then chosenN[#chosenN + 1] = b end
-						if b and branchUsed[kb] then chosenN[#chosenN + 1] = false end
-					end
-					local startOk = true;
-					local partner = p;
-					local nChosen = 0;
-					for _, b in ipairs(chosenN) do
-						if b == false then
-							startOk = false;
-						else
-							nChosen = nChosen + 1;
-							if key(b) ~= key(p) then partner = b end
-						end
-					end
-					if nChosen > 2 then startOk = false end
-					if startOk and nChosen == 2 then
-						-- the two chain tiles must be neighbours (same Y vertex)
-						local adjacent = false;
-						for _, d2 in ipairs(dirs) do
-							local b = Map.PlotDirection(p:GetX(), p:GetY(), d2);
-							if b and key(b) == key(partner) then adjacent = true; break end
-						end
-						if not adjacent then startOk = false end
-					end
-					if startOk then
-						local maxLen = math.min(6, math.max(3, math.floor((compSize[compOf[ka]] or 6) / 4)));
-						local br = buildBranch(a, p, partner, maxLen, system.trace);
-						if br and #br >= 3 then
-							for _, q in ipairs(br) do
-								chosenKey[key(q)] = true;
-								branchUsed[key(q)] = true;
-								chosen[#chosen + 1] = q;
-							end
-							branchCount = branchCount + 1;
-							addedHere = addedHere + 1;
-							print("SP_GR: branch=" .. branchCount .. " attach=(" .. p:GetX() .. "," .. p:GetY() ..
-							      ") len=" .. #br);
-						end
-					end
-				end
-			end
-		end
-	end
-	print("SP_GR: branches=" .. branchCount .. " total=" .. #chosen);
+	print("SP_GR: chosen=" .. #chosen .. " grounds=" .. chains .. " min=" .. minChain ..
+	      " branches=0 policy=single-stem-stock-source");
 	local chosenSet = {};
+	local function keepRiverEdge(p, bit)
+		return preservedRiver[key(p) .. ":" .. bit] == true;
+	end
 	for _, p in ipairs(chosen) do
 		chosenSet[key(p)] = true;
-		-- The original river ran along this tile's edges. Remove those edge bits;
-		-- the Great River channel is drawn through the tile centre instead.
-		p:SetWOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION);
-		p:SetNWOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION);
-		p:SetNEOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION);
+		-- Replace converted edges by the centre channel, but keep the single
+		-- verified stock edge that continues upstream from this chain.
+		if not keepRiverEdge(p, 1) then p:SetWOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION) end
+		if not keepRiverEdge(p, 2) then p:SetNWOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION) end
+		if not keepRiverEdge(p, 4) then p:SetNEOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION) end
 		p:SetFeatureType(-1, -1);
 		p:SetImprovementType(-1);
 		p:SetRouteType(-1);
@@ -605,19 +500,19 @@ function SP_PlaceGreatRivers()
 			if q then
 				if q:IsWOfRiver() then
 					local a = Map.PlotDirection(x, y, DirectionTypes.DIRECTION_EAST);
-					if a and chosenSet[key(a)] then
+					if a and chosenSet[key(a)] and not keepRiverEdge(q, 1) then
 						q:SetWOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION);
 					end
 				end
 				if q:IsNWOfRiver() then
 					local a = Map.PlotDirection(x, y, DirectionTypes.DIRECTION_SOUTHEAST);
-					if a and chosenSet[key(a)] then
+					if a and chosenSet[key(a)] and not keepRiverEdge(q, 2) then
 						q:SetNWOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION);
 					end
 				end
 				if q:IsNEOfRiver() then
 					local a = Map.PlotDirection(x, y, DirectionTypes.DIRECTION_SOUTHWEST);
-					if a and chosenSet[key(a)] then
+					if a and chosenSet[key(a)] and not keepRiverEdge(q, 4) then
 						q:SetNEOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION);
 					end
 				end
