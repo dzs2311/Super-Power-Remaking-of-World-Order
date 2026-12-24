@@ -312,12 +312,35 @@ function SP_PlaceGreatRivers()
 	end
 	print("SP_GR: best chains=" .. table.concat(topChains, ","));
 	local chains = 0;
+	local chosenKey = {};
+	local chainLists = {};
 	for _, c in ipairs(chainCands) do
 		if chains >= maxChains then break end
-		if #c.chain >= minChain then
+		local fits = true;
+		for _, p in ipairs(c.chain) do
+			if chosenKey[key(p)] then
+				fits = false;
+				break;
+			end
+		end
+		if fits then
 			for _, p in ipairs(c.chain) do
+				for _, d in ipairs(dirs) do
+					local a = Map.PlotDirection(p:GetX(), p:GetY(), d);
+					if a and chosenKey[key(a)] then
+						fits = false;
+						break;
+					end
+				end
+				if not fits then break end
+			end
+		end
+		if #c.chain >= minChain and fits then
+			for _, p in ipairs(c.chain) do
+				chosenKey[key(p)] = true;
 				chosen[#chosen + 1] = p;
 			end
+			chainLists[#chainLists + 1] = c.chain;
 			chains = chains + 1;
 			print("SP_GR: chain=" .. chains .. " mouth=(" .. c.mouth:GetX() .. "," .. c.mouth:GetY() ..
 			      ") len=" .. #c.chain .. " target=" .. c.maxLen .. " component=" .. c.cid ..
@@ -325,6 +348,124 @@ function SP_PlaceGreatRivers()
 		end
 	end
 	print("SP_GR: chosen=" .. #chosen .. " grounds=" .. chains .. " min=" .. minChain);
+	-- Y confluences: grow short tributaries (2+ tiles) that attach to an
+	-- already chosen chain at one tile only. Branches never touch water (one
+	-- mouth per system) and never touch each other or other chains.
+	local branchUsed = {};
+	local branchCount = 0;
+	local maxBranches = 4;
+	local function buildBranch(start, attach, partner, maxLen)
+		if isWaterNeighbor(start) then return nil end
+		local path = { start };
+		local used = {};
+		used[key(start)] = true;
+		local best;
+		local nodes = 0;
+		local function dfs(cur)
+			if nodes >= 4000 then return end
+			nodes = nodes + 1;
+			if #path >= 3 and (not best or #path > #best) then
+				best = {};
+				for i = 1, #path do best[i] = path[i]; end
+			end
+			if #path >= maxLen or (best and #best >= maxLen) then return end
+			for _, d in ipairs(dirs) do
+				local a = Map.PlotDirection(cur:GetX(), cur:GetY(), d);
+				local ka = a and key(a);
+				if a and candidates[ka] and not used[ka] and not chosenKey[ka] and
+				   not branchUsed[ka] and not isWaterNeighbor(a) then
+					local ok = true;
+					for _, d2 in ipairs(dirs) do
+						local b = Map.PlotDirection(a:GetX(), a:GetY(), d2);
+						local kb = b and key(b);
+						if b then
+							if kb ~= key(cur) and used[kb] then
+								ok = false;
+								break;
+							end
+							if kb ~= key(attach) and kb ~= key(partner) and (chosenKey[kb] or branchUsed[kb]) then
+								ok = false;
+								break;
+							end
+						end
+					end
+					if ok then
+						used[ka] = true;
+						path[#path + 1] = a;
+						dfs(a);
+						path[#path] = nil;
+						used[ka] = nil;
+						if best and #best >= maxLen then return end
+					end
+				end
+			end
+		end
+		dfs(start);
+		return best;
+	end
+	for _, chain in ipairs(chainLists) do
+		local addedHere = 0;
+		-- Attach only at interior tiles: attaching at an end would merely extend
+		-- the chain; a Y confluence needs three arms meeting at one tile.
+		for ci = 2, #chain - 1 do
+			local p = chain[ci];
+			if branchCount >= maxBranches or addedHere >= 2 then break end
+			for _, d in ipairs(dirs) do
+				if branchCount >= maxBranches or addedHere >= 2 then break end
+				local a = Map.PlotDirection(p:GetX(), p:GetY(), d);
+				local ka = a and key(a);
+				if a and candidates[ka] and not chosenKey[ka] and not branchUsed[ka] and
+				   not isWaterNeighbor(a) then
+					-- In a hex grid a side branch's first tile lies between two
+					-- consecutive chain tiles; allow those two (and only those).
+					local chosenN = {};
+					for _, d2 in ipairs(dirs) do
+						local b = Map.PlotDirection(a:GetX(), a:GetY(), d2);
+						local kb = b and key(b);
+						if b and chosenKey[kb] then chosenN[#chosenN + 1] = b end
+						if b and branchUsed[kb] then chosenN[#chosenN + 1] = false end
+					end
+					local startOk = true;
+					local partner = p;
+					local nChosen = 0;
+					for _, b in ipairs(chosenN) do
+						if b == false then
+							startOk = false;
+						else
+							nChosen = nChosen + 1;
+							if key(b) ~= key(p) then partner = b end
+						end
+					end
+					if nChosen > 2 then startOk = false end
+					if startOk and nChosen == 2 then
+						-- the two chain tiles must be neighbours (same Y vertex)
+						local adjacent = false;
+						for _, d2 in ipairs(dirs) do
+							local b = Map.PlotDirection(p:GetX(), p:GetY(), d2);
+							if b and key(b) == key(partner) then adjacent = true; break end
+						end
+						if not adjacent then startOk = false end
+					end
+					if startOk then
+						local maxLen = math.min(6, math.max(3, math.floor((compSize[compOf[ka]] or 6) / 4)));
+						local br = buildBranch(a, p, partner, maxLen);
+						if br and #br >= 3 then
+							for _, q in ipairs(br) do
+								chosenKey[key(q)] = true;
+								branchUsed[key(q)] = true;
+								chosen[#chosen + 1] = q;
+							end
+							branchCount = branchCount + 1;
+							addedHere = addedHere + 1;
+							print("SP_GR: branch=" .. branchCount .. " attach=(" .. p:GetX() .. "," .. p:GetY() ..
+							      ") len=" .. #br);
+						end
+					end
+				end
+			end
+		end
+	end
+	print("SP_GR: branches=" .. branchCount .. " total=" .. #chosen);
 	local chosenSet = {};
 	for _, p in ipairs(chosen) do
 		chosenSet[key(p)] = true;
