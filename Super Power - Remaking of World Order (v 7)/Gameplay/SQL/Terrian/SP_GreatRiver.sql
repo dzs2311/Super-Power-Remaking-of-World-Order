@@ -36,6 +36,10 @@ VALUES
 	 'TXT_KEY_FEATURE_SP_GREAT_RIVER_HELP', 1, 0, 1, 0, 0, 0,
 	 'ART_DEF_FEATURE_SP_GREAT_RIVER', 14, 'TERRAIN_ATLAS', 'WATER');
 
+-- The Great River is water for units: land units must embark to enter it and
+-- ships may sail on it. IsBigRiver drives the MPDLL's water/river-unit rules.
+UPDATE Features SET IsBigRiver = 1 WHERE Type = 'FEATURE_SP_GREAT_RIVER';
+
 INSERT INTO ArtDefine_LandmarkTypes (Type, LandmarkType, FriendlyName)
 VALUES ('ART_DEF_FEATURE_SP_GREAT_RIVER', 'Resource', 'SP_GREAT_RIVER');
 
@@ -59,6 +63,9 @@ VALUES
 	('IMPROVEMENT_SP_BRIDGE', 'TXT_KEY_IMPROVEMENT_SP_BRIDGE', 'TXT_KEY_IMPROVEMENT_SP_BRIDGE_HELP',
 	 'TXT_KEY_IMPROVEMENT_SP_BRIDGE_HELP', 'ART_DEF_IMPROVEMENT_PONTOON_BRIDGE', 1, 1, 0, 0,
 	 1, 0, 0, -1, 5, 'SP_IMPROVEMENTS_ATLAS');
+
+-- The bridge improvement lets land units cross a Great River as if on a road.
+UPDATE Improvements SET GreatRiverBridge = 1 WHERE Type = 'IMPROVEMENT_SP_BRIDGE';
 
 INSERT INTO Improvement_ValidFeatures (ImprovementType, FeatureType)
 VALUES
