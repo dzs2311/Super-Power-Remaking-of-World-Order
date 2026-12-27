@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <GameData>
 	<Language_en_US>
 <!--Civilopedias-->
@@ -18112,6 +18112,42 @@
 		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER">
 			<Text>Let us sign a Non-Aggression Pact and secure our borders.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_AFRAID_1">
+			<Text>Great leader, your armies are massing at our border, and I will not pretend not to see it. To avoid needless friction, I propose a clear Non-Aggression Pact—one that makes our borders clear and lets every action proceed along a course we can foresee.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_AFRAID_2">
+			<Text>Frankly, the cost of making an enemy of you would be immense for me. So I put this agreement forward myself: rather than stumble into war through misunderstanding, let us first lay the rules open between us.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_AFRAID_3">
+			<Text>Your strength is impressive, and I will not wager my safety on blindly testing your patience. Signing this pact is the most practical course I can think of—it draws a border, yes, but it also acknowledges your power with the respect it is due.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_FRIENDLY_1">
+			<Text>We have built a deep trust, and I wish to turn it into a concrete pledge. A Non-Aggression Pact would keep our borders peaceful, leaving us both free to turn our full strength toward greater works.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_FRIENDLY_2">
+			<Text>True friends need not speak with blades drawn. I propose this pact so that our border becomes a guarantee of security, not a source of suspicion. That is my confidence in what we share.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_FRIENDLY_3">
+			<Text>Our friendship has always rested on goodwill; this pact would give that goodwill a firmer foundation. I would not let some trifling misjudgment erode the friendship we have built. Let the world witness our cooperation.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_NEUTRAL_1">
+			<Text>We are not yet bound by deep ties, but neither is there any cause for us to take up arms. This pact would make our conduct highly predictable—you guard your lands, I guard mine. It is the purest practical choice.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_NEUTRAL_2">
+			<Text>An uncertain border benefits neither side. Let us fix the rules in an agreement: it does not demand that we become fast friends, only that we place a clear restraint on our actions before we act.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_NEUTRAL_3">
+			<Text>I do not intend to promise more than necessary. A Non-Aggression Pact—nothing more: no one attacks first, no one provokes across the border. If this suits your strategic aims, we can work out the details.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_HOSTILE_1">
+			<Text>You know well that I do not trust you. But fighting on every front at once is unwise, so a temporary, conditional pact serves my interests for now. Do not mistake it for friendship; it is merely a precise piece of political accounting.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_HOSTILE_2">
+			<Text>I do not seek common ground because my opinion of you has changed. A Non-Aggression Pact would merely stop our pointless bloodletting on the border for a while. Sign it or do not, but do not expect me to drop my guard.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_HOSTILE_3">
+			<Text>My position has not changed. But a cool-headed adversary knows that wasting our strength on each other now is inefficient. This is a cold ceasefire arrangement, open to re-evaluation at any time. Will you give me a straight answer?</Text>
+		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_DEAL_EXPIRED_NON_AGGRESSION_PACT_FROM_US">
 			<Text>Our Non-Aggression Pact with {1_CivName:textkey} has expired.</Text>
 		</Row>
@@ -18887,7 +18923,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]All cities gain +1[ICON_GREAT_MERCHANT]Great Merchant Point. [ICON_GOLD] Market, [ICON_GOLD] Bank, [ICON_GOLD] Stock Exchange and [ICON_GOLD] Finance Company each provide +1[ICON_GREAT_MERCHANT]Great Merchant Point
-				[NEWLINE][ICON_BULLET]For every 1[ICON_GREAT_PEOPLE]Great Merchant born, [ICON_GREAT_MERCHANT]Merchants +2[ICON_GOLD]Gold. Minimum [ICON_INFLUENCE] Influence required for alliance reduced by 1% (max -50%)
+				[NEWLINE][ICON_BULLET]For every 1[ICON_GREAT_PEOPLE]Great Merchant born, [ICON_GREAT_MERCHANT]Merchants +1[ICON_GOLD]Gold. Minimum [ICON_INFLUENCE] Influence required for alliance reduced by 1% (max -50%)
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
 				[NEWLINE][ICON_BULLET][ICON_GOLD] Market and [ICON_GOLD] Bank provide +1[ICON_GREAT_MERCHANT]Great Merchant Point in friend cities
@@ -18897,7 +18933,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]All cities gain +1 Great Merchant Point. [ICON_GOLD] Market, [ICON_GOLD] Bank, [ICON_GOLD] Stock Exchange and [ICON_GOLD] Finance Company each provide +1 Great Merchant Point
-				[NEWLINE][ICON_BULLET]For every 1 Great Merchant born, Merchants +2 Gold. Minimum [ICON_INFLUENCE] Influence required for alliance reduced by 1% (max -50%)
+				[NEWLINE][ICON_BULLET]For every 1 Great Merchant born, Merchants +1 Gold. Minimum [ICON_INFLUENCE] Influence required for alliance reduced by 1% (max -50%)
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_ANTWERP_FRIEND_HELP">
@@ -18982,12 +19018,12 @@
 		<Row Tag="TXT_KEY_CSUA_BRUSSELS_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]+40% [ICON_GREAT_PEOPLE]Great People points accumulation rate for [ICON_GREAT_ARTIST]Artists, [ICON_GREAT_WRITER]Writers, and [ICON_GREAT_MUSICIAN]Musicians
+				[NEWLINE][ICON_BULLET]+30% [ICON_GREAT_PEOPLE]Great People points accumulation rate for [ICON_GREAT_ARTIST]Artists, [ICON_GREAT_WRITER]Writers, and [ICON_GREAT_MUSICIAN]Musicians
 				[NEWLINE][ICON_BULLET]Each [ICON_GREAT_WORK]Great Work owned grants +1 [ICON_GREAT_MUSICIAN]Great Musician points in the [ICON_CAPITAL]Capital
 				[NEWLINE][ICON_BULLET]+20% [ICON_TOURISM]Tourism from [ICON_GREAT_MUSICIAN]Great Musician concerts, and earn [ICON_GOLD]Gold equal to 5% of the [ICON_TOURISM]Tourism generated
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
-				[NEWLINE][ICON_BULLET]+15% [ICON_GREAT_PEOPLE]Great People points accumulation rate for [ICON_GREAT_ARTIST]Artists, [ICON_GREAT_WRITER]Writers, and [ICON_GREAT_MUSICIAN]Musicians
+				[NEWLINE][ICON_BULLET]+10% [ICON_GREAT_PEOPLE]Great People points accumulation rate for [ICON_GREAT_ARTIST]Artists, [ICON_GREAT_WRITER]Writers, and [ICON_GREAT_MUSICIAN]Musicians
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITY_STATE_GP_MOD">
@@ -18996,7 +19032,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_BRUSSELS_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]+40% [ICON_GREAT_PEOPLE]Great People points accumulation rate for [ICON_GREAT_ARTIST]Artists, [ICON_GREAT_WRITER]Writers, and [ICON_GREAT_MUSICIAN]Musicians
+				[NEWLINE][ICON_BULLET]+30% [ICON_GREAT_PEOPLE]Great People points accumulation rate for [ICON_GREAT_ARTIST]Artists, [ICON_GREAT_WRITER]Writers, and [ICON_GREAT_MUSICIAN]Musicians
 				[NEWLINE][ICON_BULLET]Each [ICON_GREAT_WORK]Great Work owned grants +1 [ICON_GREAT_MUSICIAN]Great Musician points in the [ICON_CAPITAL]Capital
 				[NEWLINE][ICON_BULLET]+20% [ICON_TOURISM]Tourism from [ICON_GREAT_MUSICIAN]Great Musician concerts, and earn [ICON_GOLD]Gold equal to 5% of the [ICON_TOURISM]Tourism generated
 			</Text>
@@ -19004,7 +19040,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_BRUSSELS_FRIEND_HELP">
 			<Text>
 				Friend Effects:
-				[NEWLINE][ICON_BULLET]+15% [ICON_GREAT_PEOPLE]Great People points accumulation rate for [ICON_GREAT_ARTIST]Artists, [ICON_GREAT_WRITER]Writers, and [ICON_GREAT_MUSICIAN]Musicians
+				[NEWLINE][ICON_BULLET]+10% [ICON_GREAT_PEOPLE]Great People points accumulation rate for [ICON_GREAT_ARTIST]Artists, [ICON_GREAT_WRITER]Writers, and [ICON_GREAT_MUSICIAN]Musicians
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_CSUA_COLOMBO_HELP">
@@ -19141,7 +19177,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Cities with [ICON_RES_GOLD]Gold gain +50% [ICON_GOLD]Gold and [ICON_TOURISM]Tourism
-				[NEWLINE][ICON_BULLET]Circus, Racetrack, Zoo, Amusement Park, Theme Park, Stadium, Wildlife Preserve, Jeweler and Video Game Company grant the city +10% [ICON_PRODUCTION]Production and [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET]Circus, Racetrack, Zoo, Amusement Park, Theme Park, Stadium, Wildlife Preserve, Jeweler and Video Game Company grant the city +5% [ICON_PRODUCTION]Production and [ICON_GOLD]Gold
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
 				[NEWLINE][ICON_BULLET]Cities with [ICON_RES_GOLD]Gold gain +20% [ICON_GOLD]Gold and [ICON_TOURISM]Tourism
@@ -19151,7 +19187,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Cities with [ICON_RES_GOLD]Gold gain +50% [ICON_GOLD]Gold and [ICON_TOURISM]Tourism
-				[NEWLINE][ICON_BULLET]Circus, Racetrack, Zoo, Amusement Park, Theme Park, Stadium, Wildlife Preserve, Jeweler and Video Game Company grant the city +10% [ICON_PRODUCTION]Production and [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET]Circus, Racetrack, Zoo, Amusement Park, Theme Park, Stadium, Wildlife Preserve, Jeweler and Video Game Company grant the city +5% [ICON_PRODUCTION]Production and [ICON_GOLD]Gold
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MELBOURNE_FRIEND_HELP">
@@ -19163,43 +19199,43 @@
 		<Row Tag="TXT_KEY_CSUA_ANTANANARIVO_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Coastal cities' population growth threshold -20%
+				[NEWLINE][ICON_BULLET]Coastal cities' population growth threshold -15%
 				[NEWLINE][ICON_BULLET]+1 [ICON_DIPLOMATIC_PRESTIGE]Diplomatic Prestige for every 10 cities
-				[NEWLINE][ICON_BULLET]Each worked Mine grants the city +3% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET]Each worked Mine grants the city +2% [ICON_GOLD]Gold
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
-				[NEWLINE][ICON_BULLET]Coastal cities' population growth threshold -10%
+				[NEWLINE][ICON_BULLET]Coastal cities' population growth threshold -5%
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_ANTANANARIVO_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Coastal cities' population growth threshold -20%
+				[NEWLINE][ICON_BULLET]Coastal cities' population growth threshold -15%
 				[NEWLINE][ICON_BULLET]+1 [ICON_DIPLOMATIC_PRESTIGE]Diplomatic Prestige for every 10 cities
-				[NEWLINE][ICON_BULLET]Each worked Mine grants the city +3% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET]Each worked Mine grants the city +2% [ICON_GOLD]Gold
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_ANTANANARIVO_FRIEND_HELP">
 			<Text>
 				Friend Effects:
-				[NEWLINE][ICON_BULLET]Coastal cities' population growth threshold -10%
+				[NEWLINE][ICON_BULLET]Coastal cities' population growth threshold -5%
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_PRAGUE_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Walls, Castle, Arsenal and Military Base grant the city +10% [ICON_CULTURE]Culture
+				[NEWLINE][ICON_BULLET]Walls, Castle, Arsenal and Military Base grant the city +5% [ICON_CULTURE]Culture
 				[NEWLINE][ICON_BULLET]Cities with your own [ICON_SPY]Spy garrisoned gain +20% [ICON_RESEARCH]Science
 				[NEWLINE][ICON_BULLET]Each enemy [ICON_SPY]Spy you kill grants 50 [ICON_SPY]Spy Points
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
-				[NEWLINE][ICON_BULLET]Walls and Castle grant the city +10% [ICON_CULTURE]Culture
+				[NEWLINE][ICON_BULLET]Walls and Castle grant the city +5% [ICON_CULTURE]Culture
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_PRAGUE_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Walls, Castle, Arsenal and Military Base grant the city +10% [ICON_CULTURE]Culture
+				[NEWLINE][ICON_BULLET]Walls, Castle, Arsenal and Military Base grant the city +5% [ICON_CULTURE]Culture
 				[NEWLINE][ICON_BULLET]Cities with your own [ICON_SPY]Spy garrisoned gain +20% [ICON_RESEARCH]Science
 				[NEWLINE][ICON_BULLET]Each enemy [ICON_SPY]Spy you kill grants 50 [ICON_SPY]Spy Points
 			</Text>
@@ -19207,7 +19243,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_PRAGUE_FRIEND_HELP">
 			<Text>
 				Friend Effects:
-				[NEWLINE][ICON_BULLET]Walls and Castle grant the city +10% [ICON_CULTURE]Culture
+				[NEWLINE][ICON_BULLET]Walls and Castle grant the city +5% [ICON_CULTURE]Culture
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_SOFIA_HELP">
@@ -19321,18 +19357,18 @@
 		<Row Tag="TXT_KEY_CSUA_CAHOKIA_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Each worked Farm grants the city +5% [ICON_FOOD]Food
+				[NEWLINE][ICON_BULLET]Each worked Farm grants the city +2% [ICON_FOOD]Food
 				[NEWLINE][ICON_BULLET]Every Medium City (15) grants +20% [ICON_CULTURE]Culture
 				[NEWLINE][ICON_BULLET]Every Large City (26) grants +30% [ICON_GOLD]Gold
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
-				[NEWLINE][ICON_BULLET]Each worked Farm grants the city +2% [ICON_FOOD]Food
+				[NEWLINE][ICON_BULLET]Each worked Farm grants the city +1% [ICON_FOOD]Food
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_CAHOKIA_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Each worked Farm grants the city +5% [ICON_FOOD]Food
+				[NEWLINE][ICON_BULLET]Each worked Farm grants the city +2% [ICON_FOOD]Food
 				[NEWLINE][ICON_BULLET]Every Medium City (15) grants +20% [ICON_CULTURE]Culture
 				[NEWLINE][ICON_BULLET]Every Large City (26) grants +30% [ICON_GOLD]Gold
 			</Text>
@@ -19340,39 +19376,39 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_CAHOKIA_FRIEND_HELP">
 			<Text>
 				Friend Effects:
-				[NEWLINE][ICON_BULLET]Each worked Farm grants the city +2% [ICON_FOOD]Food
+				[NEWLINE][ICON_BULLET]Each worked Farm grants the city +1% [ICON_FOOD]Food
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_SAMARKAND_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Each worked Trading Post grants the city +8% [ICON_GOLD]Gold
-				[NEWLINE][ICON_BULLET]Each worked Trading Post grants the city +4% [ICON_RESEARCH]Science
+				[NEWLINE][ICON_BULLET]Each worked Trading Post grants the city +5% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET]Each worked Trading Post grants the city +3% [ICON_RESEARCH]Science
 				[NEWLINE][ICON_BULLET]The Observatory grants the city +50% [ICON_RESEARCH]Science
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
-				[NEWLINE][ICON_BULLET]Each worked Trading Post grants the city +3% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET]Each worked Trading Post grants the city +2% [ICON_GOLD]Gold
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_SAMARKAND_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Each worked Trading Post grants the city +8% [ICON_GOLD]Gold
-				[NEWLINE][ICON_BULLET]Each worked Trading Post grants the city +4% [ICON_RESEARCH]Science
+				[NEWLINE][ICON_BULLET]Each worked Trading Post grants the city +5% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET]Each worked Trading Post grants the city +3% [ICON_RESEARCH]Science
 				[NEWLINE][ICON_BULLET]The Observatory grants the city +50% [ICON_RESEARCH]Science
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_SAMARKAND_FRIEND_HELP">
 			<Text>
 				Friend Effects:
-				[NEWLINE][ICON_BULLET]Each worked Trading Post grants the city +3% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET]Each worked Trading Post grants the city +2% [ICON_GOLD]Gold
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_ZANZIBAR_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Each worked Plantation grants the city +5% [ICON_GOLD]Gold
-				[NEWLINE][ICON_BULLET]Each worked Plantation grants the city +5% [ICON_CULTURE]Culture
+				[NEWLINE][ICON_BULLET]Each worked Plantation grants the city +4% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET]Each worked Plantation grants the city +4% [ICON_CULTURE]Culture
 				[NEWLINE][ICON_BULLET]Each worked Plantation grants the city +2 [ICON_HAPPINESS_1]Local Happiness
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
@@ -19382,8 +19418,8 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_ZANZIBAR_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Each worked Plantation grants the city +5% [ICON_GOLD]Gold
-				[NEWLINE][ICON_BULLET]Each worked Plantation grants the city +5% [ICON_CULTURE]Culture
+				[NEWLINE][ICON_BULLET]Each worked Plantation grants the city +4% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET]Each worked Plantation grants the city +4% [ICON_CULTURE]Culture
 				[NEWLINE][ICON_BULLET]Each worked Plantation grants the city +2 [ICON_HAPPINESS_1]Local Happiness
 			</Text>
 		</Row>
@@ -19396,18 +19432,18 @@
 		<Row Tag="TXT_KEY_CSUA_BYBLOS_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Library, Academy, University, Public School and Laboratory grant the city +8% [ICON_RESEARCH]Science
+				[NEWLINE][ICON_BULLET]Library, Academy, University, Public School and Laboratory grant the city +5% [ICON_RESEARCH]Science
 				[NEWLINE][ICON_BULLET]While this city runs a trade route to Byblos, 10% of its [ICON_GOLD]Gold is converted into [ICON_RESEARCH]Science
 				[NEWLINE][ICON_BULLET]Each worked Lumber Mill grants the city +5% [ICON_GOLD]Gold
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
-				[NEWLINE][ICON_BULLET]Library and Academy grant the city +8% [ICON_RESEARCH]Science
+				[NEWLINE][ICON_BULLET]Library and Academy grant the city +5% [ICON_RESEARCH]Science
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_BYBLOS_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Library, Academy, University, Public School and Laboratory grant the city +8% [ICON_RESEARCH]Science
+				[NEWLINE][ICON_BULLET]Library, Academy, University, Public School and Laboratory grant the city +5% [ICON_RESEARCH]Science
 				[NEWLINE][ICON_BULLET]While this city runs a trade route to Byblos, 10% of its [ICON_GOLD]Gold is converted into [ICON_RESEARCH]Science
 				[NEWLINE][ICON_BULLET]Each worked Lumber Mill grants the city +5% [ICON_GOLD]Gold
 			</Text>
@@ -19415,7 +19451,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_BYBLOS_FRIEND_HELP">
 			<Text>
 				Friend Effects:
-				[NEWLINE][ICON_BULLET]Library and Academy grant the city +8% [ICON_RESEARCH]Science
+				[NEWLINE][ICON_BULLET]Library and Academy grant the city +5% [ICON_RESEARCH]Science
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_WELLINGTON_HELP">
@@ -19447,7 +19483,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]While this city runs a trade route to Cape Town, 15% of its [ICON_GOLD]Gold is converted into [ICON_FOOD]Food
-				[NEWLINE][ICON_BULLET]Lighthouse, Harbor, Seaport and International Seaport grant the city +10% [ICON_GOLD]Gold and +5% [ICON_PRODUCTION]Production
+				[NEWLINE][ICON_BULLET]Lighthouse, Harbor, Seaport and International Seaport grant the city +5% [ICON_GOLD]Gold and +5% [ICON_PRODUCTION]Production
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
 				[NEWLINE][ICON_BULLET]While this city runs a trade route to Cape Town, 6% of its [ICON_GOLD]Gold is converted into [ICON_FOOD]Food
@@ -19457,7 +19493,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]While this city runs a trade route to Cape Town, 15% of its [ICON_GOLD]Gold is converted into [ICON_FOOD]Food
-				[NEWLINE][ICON_BULLET]Lighthouse, Harbor, Seaport and International Seaport grant the city +10% [ICON_GOLD]Gold and +5% [ICON_PRODUCTION]Production
+				[NEWLINE][ICON_BULLET]Lighthouse, Harbor, Seaport and International Seaport grant the city +5% [ICON_GOLD]Gold and +5% [ICON_PRODUCTION]Production
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_CAPE_TOWN_FRIEND_HELP">
@@ -19469,18 +19505,18 @@
 		<Row Tag="TXT_KEY_CSUA_GENOA_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET][ICON_GOLD]Bank, [ICON_GOLD]Stock Exchange and [ICON_GOLD]Finance Company each provide +20% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET][ICON_GOLD]Bank, [ICON_GOLD]Stock Exchange and [ICON_GOLD]Finance Company each provide +10% [ICON_GOLD]Gold
 				[NEWLINE][ICON_BULLET]Each sea trade route increases the [ICON_INFLUENCE]Influence gained from Gold Gifts by 1%
 				[NEWLINE][ICON_BULLET]Every friend city-state grants +1% [ICON_RESEARCH]Science, every ally city-state grants +2% [ICON_RESEARCH]Science
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
-				[NEWLINE][ICON_BULLET][ICON_GOLD]Bank, [ICON_GOLD]Stock Exchange and [ICON_GOLD]Finance Company each provide +8% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET][ICON_GOLD]Bank, [ICON_GOLD]Stock Exchange and [ICON_GOLD]Finance Company each provide +5% [ICON_GOLD]Gold
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_GENOA_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET][ICON_GOLD]Bank, [ICON_GOLD]Stock Exchange and [ICON_GOLD]Finance Company each provide +20% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET][ICON_GOLD]Bank, [ICON_GOLD]Stock Exchange and [ICON_GOLD]Finance Company each provide +10% [ICON_GOLD]Gold
 				[NEWLINE][ICON_BULLET]Each sea trade route increases the [ICON_INFLUENCE]Influence gained from Gold Gifts by 1%
 				[NEWLINE][ICON_BULLET]Every friend city-state grants +1% [ICON_RESEARCH]Science, every ally city-state grants +2% [ICON_RESEARCH]Science
 			</Text>
@@ -19488,13 +19524,13 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_GENOA_FRIEND_HELP">
 			<Text>
 				Friend Effects:
-				[NEWLINE][ICON_BULLET][ICON_GOLD]Bank, [ICON_GOLD]Stock Exchange and [ICON_GOLD]Finance Company each provide +8% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET][ICON_GOLD]Bank, [ICON_GOLD]Stock Exchange and [ICON_GOLD]Finance Company each provide +5% [ICON_GOLD]Gold
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_VANCOUVER_HELP">
 		<Text>
 			Ally bonuses:
-			[NEWLINE][ICON_BULLET]+3[ICON_HAPPINESS_1] global happiness for the ally per coastal city
+			[NEWLINE][ICON_BULLET]+2[ICON_HAPPINESS_1] global happiness for the ally per coastal city
 			[NEWLINE][ICON_BULLET]+1%[ICON_FOOD] food and +1%[ICON_TOURISM] tourism nationwide for the ally per 2 points of happiness (each capped at 50%)
 			[NEWLINE]
 			[NEWLINE]Friend bonuses:
@@ -19504,7 +19540,7 @@
 	<Row Tag="TXT_KEY_EFFECT_CSUA_VANCOUVER_ALLY_HELP">
 		<Text>
 			Ally bonuses:
-			[NEWLINE][ICON_BULLET]+3[ICON_HAPPINESS_1] global happiness per coastal city
+			[NEWLINE][ICON_BULLET]+2[ICON_HAPPINESS_1] global happiness per coastal city
 			[NEWLINE][ICON_BULLET]+1%[ICON_FOOD] food and +1%[ICON_TOURISM] tourism nationwide per 2 points of happiness (each capped at 50%)
 		</Text>
 	</Row>
@@ -19517,26 +19553,26 @@
 	<Row Tag="TXT_KEY_CSUA_YEREVAN_HELP">
 		<Text>
 			Ally Effects:
-			[NEWLINE][ICON_BULLET]Each point of Literacy rate grants +1% [ICON_PRODUCTION]Production empire-wide
-			[NEWLINE][ICON_BULLET]Each worked Holy Site provides +3 [ICON_HAPPINESS_1]Global Happiness, and every adjacent improved plot gains +1 [ICON_CULTURE]Culture
+			[NEWLINE][ICON_BULLET]Every 2 points of Literacy rate grant +1% [ICON_PRODUCTION]Production empire-wide
+			[NEWLINE][ICON_BULLET]Each worked Holy Site provides +2 [ICON_HAPPINESS_1]Global Happiness, and every adjacent improved plot gains +1 [ICON_CULTURE]Culture
 			[NEWLINE][ICON_BULLET]Each Great Prophet ever born grants +5% [ICON_PEACE]Faith empire-wide
 			[NEWLINE]
 			[NEWLINE]Friend Effects:
-			[NEWLINE][ICON_BULLET]Every 2 points of Literacy rate grants +1% [ICON_PRODUCTION]Production empire-wide
+			[NEWLINE][ICON_BULLET]Every 4 points of Literacy rate grant +1% [ICON_PRODUCTION]Production empire-wide
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_EFFECT_CSUA_YEREVAN_ALLY_HELP">
 		<Text>
 			Ally Effects:
-			[NEWLINE][ICON_BULLET]Each point of Literacy rate grants +1% [ICON_PRODUCTION]Production empire-wide
-			[NEWLINE][ICON_BULLET]Each worked Holy Site provides +3 [ICON_HAPPINESS_1]Global Happiness, and every adjacent improved plot gains +1 [ICON_CULTURE]Culture
+			[NEWLINE][ICON_BULLET]Every 2 points of Literacy rate grant +1% [ICON_PRODUCTION]Production empire-wide
+			[NEWLINE][ICON_BULLET]Each worked Holy Site provides +2 [ICON_HAPPINESS_1]Global Happiness, and every adjacent improved plot gains +1 [ICON_CULTURE]Culture
 			[NEWLINE][ICON_BULLET]Each Great Prophet ever born grants +5% [ICON_PEACE]Faith empire-wide
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_EFFECT_CSUA_YEREVAN_FRIEND_HELP">
 		<Text>
 			Friend Effects:
-			[NEWLINE][ICON_BULLET]Every 2 points of Literacy rate grants +1% [ICON_PRODUCTION]Production empire-wide
+			[NEWLINE][ICON_BULLET]Every 4 points of Literacy rate grant +1% [ICON_PRODUCTION]Production empire-wide
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CSUA_IFE_HELP">
@@ -19567,24 +19603,24 @@
 	<Row Tag="TXT_KEY_CSUA_VILNIUS_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Each unlocked social policy grants +2% [ICON_GOLD]Gold and +1% [ICON_RESEARCH]Science empire-wide
+				[NEWLINE][ICON_BULLET]Each unlocked social policy grants +1% [ICON_GOLD]Gold and +1% [ICON_RESEARCH]Science empire-wide
 				[NEWLINE][ICON_BULLET]Every 1 [ICON_CITIZEN]Population reduces the [ICON_GOLDEN_AGE]Golden Age threshold by 1 (before percentage reductions)
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
-				[NEWLINE][ICON_BULLET]Each unlocked social policy grants +1% [ICON_GOLD]Gold empire-wide
+				[NEWLINE][ICON_BULLET]Every 2 unlocked social policies grant +1% [ICON_GOLD]Gold empire-wide
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_VILNIUS_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Each unlocked social policy grants +2% [ICON_GOLD]Gold and +1% [ICON_RESEARCH]Science empire-wide
+				[NEWLINE][ICON_BULLET]Each unlocked social policy grants +1% [ICON_GOLD]Gold and +1% [ICON_RESEARCH]Science empire-wide
 				[NEWLINE][ICON_BULLET]Every 1 [ICON_CITIZEN]Population reduces the [ICON_GOLDEN_AGE]Golden Age threshold by 1 (before percentage reductions)
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_VILNIUS_FRIEND_HELP">
 			<Text>
 				Friend Effects:
-				[NEWLINE][ICON_BULLET]Each unlocked social policy grants +1% [ICON_GOLD]Gold empire-wide
+				[NEWLINE][ICON_BULLET]Every 2 unlocked social policies grant +1% [ICON_GOLD]Gold empire-wide
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PRODMOD_CITYSTATE_UA">
@@ -19787,18 +19823,18 @@
 		<Row Tag="TXT_KEY_CSUA_LAVENTA_HELP">
 			<Text>
 				Ally effect:
-				[NEWLINE][ICON_BULLET]+4% great-person rate per masterpiece or artifact the ally owns
+				[NEWLINE][ICON_BULLET]+3% great-person rate per masterpiece the ally owns
 				[NEWLINE][ICON_BULLET]The ally may spend [ICON_PEACE] Faith to purchase an idle (unclaimed) pantheon belief and add it to the religion led by the ally (base 500 [ICON_PEACE], doubles with each purchase, no limit)
 				[NEWLINE][ICON_BULLET]Each purchase grants the ally influence with all met city-states equal to 50% of the ally's excess happiness
 				[NEWLINE]
 				[NEWLINE]Friend effect:
-				[NEWLINE][ICON_BULLET]+2% great-person rate per masterpiece or artifact the friend owns
+				[NEWLINE][ICON_BULLET]+1% great-person rate per masterpiece the friend owns
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_LAVENTA_ALLY_HELP">
 			<Text>
 				Ally effect:
-				[NEWLINE][ICON_BULLET]+4% great-person rate per masterpiece or artifact the ally owns
+				[NEWLINE][ICON_BULLET]+3% great-person rate per masterpiece the ally owns
 				[NEWLINE][ICON_BULLET]The ally may spend [ICON_PEACE] Faith to purchase an idle (unclaimed) pantheon belief and add it to the religion led by the ally (base 500 [ICON_PEACE], doubles with each purchase, no limit)
 				[NEWLINE][ICON_BULLET]Each purchase grants the ally influence with all met city-states equal to 50% of the ally's excess happiness
 			</Text>
@@ -19806,7 +19842,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_LAVENTA_FRIEND_HELP">
 			<Text>
 				Friend effect:
-				[NEWLINE][ICON_BULLET]+2% great-person rate per masterpiece or artifact the friend owns
+				[NEWLINE][ICON_BULLET]+1% great-person rate per masterpiece the friend owns
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_PANTHEON_PURCHASE">
@@ -19831,7 +19867,7 @@
 			<Text>
 				Ally effect:
 				[NEWLINE][ICON_BULLET]+10% [ICON_GOLD] Gold from religious buildings (Pagoda, Cathedral, Mosque, Monastery, Inquisition)
-				[NEWLINE][ICON_BULLET]The first [ICON_GOLD] Gold donation to Kathmandu each turn refunds 50% of the amount as [ICON_PEACE] Faith
+				[NEWLINE][ICON_BULLET]The first [ICON_GOLD] Gold donation to Kathmandu each turn refunds 33% of the amount as [ICON_PEACE] Faith
 				[NEWLINE][ICON_BULLET]Unlocks the Everest Camp special building (only in cities adjacent to a Mountain; +50% [ICON_GOLD] Gold and [ICON_TOURISM] Tourism)
 				[NEWLINE]
 				[NEWLINE]Friend effect:
@@ -19842,7 +19878,7 @@
 			<Text>
 				Ally effect:
 				[NEWLINE][ICON_BULLET]+10% [ICON_GOLD] Gold from religious buildings (Pagoda, Cathedral, Mosque, Monastery, Inquisition)
-				[NEWLINE][ICON_BULLET]The first [ICON_GOLD] Gold donation to Kathmandu each turn refunds 50% of the amount as [ICON_PEACE] Faith
+				[NEWLINE][ICON_BULLET]The first [ICON_GOLD] Gold donation to Kathmandu each turn refunds 33% of the amount as [ICON_PEACE] Faith
 				[NEWLINE][ICON_BULLET]Unlocks the Everest Camp special building (only in cities adjacent to a Mountain; +50% [ICON_GOLD] Gold and [ICON_TOURISM] Tourism)
 			</Text>
 		</Row>
@@ -19862,13 +19898,13 @@
 			<Text>Build the Everest Camp in a city adjacent to a Mountain to greatly boost its Gold and Tourism output. Only an ally of Kathmandu may construct it.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_KATHMANDU_DONATION_TT">
-			<Text>As an ally of Kathmandu, the first [ICON_GOLD] Gold donation you make to Kathmandu each turn refunds 50% of the amount as [ICON_PEACE] Faith.</Text>
+			<Text>As an ally of Kathmandu, the first [ICON_GOLD] Gold donation you make to Kathmandu each turn refunds 33% of the amount as [ICON_PEACE] Faith.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_GENEVA_HELP">
 			<Text>
 				Ally effect:
 				[NEWLINE][ICON_BULLET]Gain "World Recognition" for the religion the ally leads: +1 [ICON_DIPLOMATIC_PRESTIGE] Diplomatic Prestige per 2 major civilizations whose majority religion is that religion
-				[NEWLINE][ICON_BULLET]+1 [ICON_INFLUENCE] Influence per turn with every met city-state for every 5 cities following that religion
+				[NEWLINE][ICON_BULLET]+1 [ICON_INFLUENCE] Influence per turn with every met city-state for every 8 cities following that religion
 				[NEWLINE][ICON_BULLET]Whenever the ally spawns a [ICON_PROPHET] Great Prophet, gain [ICON_GOLD] Gold equal to twice their Influence with Geneva
 				[NEWLINE]
 				[NEWLINE]Friend effect:
@@ -19879,7 +19915,7 @@
 			<Text>
 				Ally effect:
 				[NEWLINE][ICON_BULLET]Gain "World Recognition" for the religion the ally leads: +1 [ICON_DIPLOMATIC_PRESTIGE] Diplomatic Prestige per 2 major civilizations whose majority religion is that religion
-				[NEWLINE][ICON_BULLET]+1 [ICON_INFLUENCE] Influence per turn with every met city-state for every 5 cities following that religion
+				[NEWLINE][ICON_BULLET]+1 [ICON_INFLUENCE] Influence per turn with every met city-state for every 8 cities following that religion
 				[NEWLINE][ICON_BULLET]Whenever the ally spawns a [ICON_PROPHET] Great Prophet, gain [ICON_GOLD] Gold equal to twice their Influence with Geneva
 			</Text>
 		</Row>
@@ -20102,7 +20138,7 @@
 				Ally effect:
 				[NEWLINE][ICON_BULLET]Each Customs House worked by an ally city provides +20% [ICON_GOLD] Gold in that city
 				[NEWLINE][ICON_BULLET]The ally receives an additional 20 [ICON_RES_OIL] Oil
-				[NEWLINE][ICON_BULLET]Each unit of surplus [ICON_RES_OIL] Oil provides +1% Gold from international trade routes
+				[NEWLINE][ICON_BULLET]For every 2 units of surplus [ICON_RES_OIL] Oil, the ally gains +1% Gold from international trade routes (Oil purchased from other players is not counted)
 				[NEWLINE]
 				[NEWLINE]Friend effect:
 				[NEWLINE][ICON_BULLET]Each Customs House worked by a friend city provides +8% [ICON_GOLD] Gold in that city
@@ -20113,7 +20149,7 @@
 				Ally effect:
 				[NEWLINE][ICON_BULLET]Each Customs House worked by an ally city provides +20% [ICON_GOLD] Gold in that city
 				[NEWLINE][ICON_BULLET]The ally receives an additional 20 [ICON_RES_OIL] Oil
-				[NEWLINE][ICON_BULLET]Each unit of surplus [ICON_RES_OIL] Oil provides +1% Gold from international trade routes
+				[NEWLINE][ICON_BULLET]For every 2 units of surplus [ICON_RES_OIL] Oil, the ally gains +1% Gold from international trade routes (Oil purchased from other players is not counted)
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_HORMUZ_FRIEND_HELP">
@@ -20207,7 +20243,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]The Capital and the Second Capital gain +50% [ICON_CULTURE]Culture
-				[NEWLINE][ICON_BULLET]Each Great Person ever born grants +1% [ICON_RESEARCH]Science and [ICON_PRODUCTION]Production empire-wide
+				[NEWLINE][ICON_BULLET]Every 2 Great People ever born grant +1% [ICON_RESEARCH]Science and [ICON_PRODUCTION]Production empire-wide
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
 				[NEWLINE][ICON_BULLET]The Capital and the Second Capital gain +20% [ICON_CULTURE]Culture
@@ -20217,7 +20253,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]The Capital and the Second Capital gain +50% [ICON_CULTURE]Culture
-				[NEWLINE][ICON_BULLET]Each Great Person ever born grants +1% [ICON_RESEARCH]Science and [ICON_PRODUCTION]Production empire-wide
+				[NEWLINE][ICON_BULLET]Every 2 Great People ever born grant +1% [ICON_RESEARCH]Science and [ICON_PRODUCTION]Production empire-wide
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_BRATISLAVA_FRIEND_HELP">
@@ -20277,18 +20313,18 @@
 		<Row Tag="TXT_KEY_CSUA_BUCHAREST_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]For each World Wonder the ally owns, the nation gains +4% [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism
+				[NEWLINE][ICON_BULLET]For each World Wonder the ally owns, the nation gains +2% [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism
 				[NEWLINE][ICON_BULLET]For each international immigrant the ally [ICON_TEAM_4]receives, its immigration rate gains +5% (up to +100%); for each one it [ICON_TEAM_2]loses, its emigration rate is reduced by 5% (up to -90%)
 				[NEWLINE][ICON_BULLET]For each [ICON_SPY]Diplomat the ally stations in a foreign civilization, the nation gains +5% [ICON_PRODUCTION]Production and [ICON_RESEARCH]Science
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
-				[NEWLINE][ICON_BULLET]For each World Wonder the friend owns, the nation gains +2% [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism
+				[NEWLINE][ICON_BULLET]For each World Wonder the friend owns, the nation gains +1% [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_BUCHAREST_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]For each World Wonder the ally owns, the nation gains +4% [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism
+				[NEWLINE][ICON_BULLET]For each World Wonder the ally owns, the nation gains +2% [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism
 				[NEWLINE][ICON_BULLET]For each international immigrant the ally [ICON_TEAM_4]receives, its immigration rate gains +5% (up to +100%); for each one it [ICON_TEAM_2]loses, its emigration rate is reduced by 5% (up to -90%)
 				[NEWLINE][ICON_BULLET]For each [ICON_SPY]Diplomat the ally stations in a foreign civilization, the nation gains +5% [ICON_PRODUCTION]Production and [ICON_RESEARCH]Science
 			</Text>
@@ -20296,7 +20332,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_BUCHAREST_FRIEND_HELP">
 			<Text>
 				Friend Effects:
-				[NEWLINE][ICON_BULLET]For each World Wonder the friend owns, the nation gains +2% [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism
+				[NEWLINE][ICON_BULLET]For each World Wonder the friend owns, the nation gains +1% [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CO_SP_MOVE_IN_CSUA_YOU">
@@ -20373,43 +20409,43 @@
 		<Row Tag="TXT_KEY_CSUA_SINGAPORE_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Every Large City (26) grants the nation +10% [ICON_GOLD]Gold and +10% [ICON_RESEARCH]Science
-				[NEWLINE][ICON_BULLET]Every XL City (40) grants the nation +20% [ICON_PRODUCTION]Production
-				[NEWLINE][ICON_BULLET]Every [ICON_CITYBANNER_CITY_LV1]Lv1 City lowers the extra [ICON_RESEARCH]Science cost from city count by 2%
+				[NEWLINE][ICON_BULLET]Every Large City (26) grants the nation +5% [ICON_GOLD]Gold and +5% [ICON_RESEARCH]Science
+				[NEWLINE][ICON_BULLET]Every XXL City (60) grants the nation +10% [ICON_PRODUCTION]Production
+				[NEWLINE][ICON_BULLET]Every [ICON_CITYBANNER_CITY_LV1]Lv1 City lowers the extra [ICON_RESEARCH]Science cost from city count by 1%
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
-				[NEWLINE][ICON_BULLET]Every Large City (26) grants the nation +4% [ICON_GOLD]Gold and +4% [ICON_RESEARCH]Science
+				[NEWLINE][ICON_BULLET]Every Large City (26) grants the nation +2% [ICON_GOLD]Gold and +2% [ICON_RESEARCH]Science
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_SINGAPORE_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Every Large City (26) grants the nation +10% [ICON_GOLD]Gold and +10% [ICON_RESEARCH]Science
-				[NEWLINE][ICON_BULLET]Every XL City (40) grants the nation +20% [ICON_PRODUCTION]Production
-				[NEWLINE][ICON_BULLET]Every [ICON_CITYBANNER_CITY_LV1]Lv1 City lowers the extra [ICON_RESEARCH]Science cost from city count by 2%
+				[NEWLINE][ICON_BULLET]Every Large City (26) grants the nation +5% [ICON_GOLD]Gold and +5% [ICON_RESEARCH]Science
+				[NEWLINE][ICON_BULLET]Every XXL City (60) grants the nation +10% [ICON_PRODUCTION]Production
+				[NEWLINE][ICON_BULLET]Every [ICON_CITYBANNER_CITY_LV1]Lv1 City lowers the extra [ICON_RESEARCH]Science cost from city count by 1%
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_SINGAPORE_FRIEND_HELP">
 			<Text>
 				Friend Effects:
-				[NEWLINE][ICON_BULLET]Every Large City (26) grants the nation +4% [ICON_GOLD]Gold and +4% [ICON_RESEARCH]Science
+				[NEWLINE][ICON_BULLET]Every Large City (26) grants the nation +2% [ICON_GOLD]Gold and +2% [ICON_RESEARCH]Science
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_TYRE_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Every Wood Dock or Shipyard grants the nation +4% [ICON_PRODUCTION]Production
+				[NEWLINE][ICON_BULLET]Every Wood Dock or Shipyard grants the nation +3% [ICON_PRODUCTION]Production
 				[NEWLINE][ICON_BULLET]Coastal cities take 40% less damage
 				[NEWLINE][ICON_BULLET]Every city on a continent other than your original capital grants the nation +5% [ICON_GOLD]Gold
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
-				[NEWLINE][ICON_BULLET]Every Wood Dock or Shipyard grants the nation +2% [ICON_PRODUCTION]Production
+				[NEWLINE][ICON_BULLET]Every Wood Dock or Shipyard grants the nation +1% [ICON_PRODUCTION]Production
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_TYRE_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Every Wood Dock or Shipyard grants the nation +4% [ICON_PRODUCTION]Production
+				[NEWLINE][ICON_BULLET]Every Wood Dock or Shipyard grants the nation +3% [ICON_PRODUCTION]Production
 				[NEWLINE][ICON_BULLET]Coastal cities take 40% less damage
 				[NEWLINE][ICON_BULLET]Every city on a continent other than your original capital grants the nation +5% [ICON_GOLD]Gold
 			</Text>
@@ -20417,7 +20453,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_TYRE_FRIEND_HELP">
 			<Text>
 				Friend Effects:
-				[NEWLINE][ICON_BULLET]Every Wood Dock or Shipyard grants the nation +2% [ICON_PRODUCTION]Production
+				[NEWLINE][ICON_BULLET]Every Wood Dock or Shipyard grants the nation +1% [ICON_PRODUCTION]Production
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EUPANEL_CSUA_DAMAGE_REDUCTION_SP">
@@ -20477,18 +20513,18 @@
 		<Row Tag="TXT_KEY_CSUA_UR_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]For each World Wonder the ally owns, the nation gains +2 global [ICON_HAPPINESS_1]Happiness
+				[NEWLINE][ICON_BULLET]For each World Wonder the ally owns, the nation gains +2 global [ICON_HAPPINESS_1]Happiness (up to +50)
 				[NEWLINE][ICON_BULLET]For each Great Work or Artifact the ally owns, the nation gains +2% [ICON_CULTURE]Culture
 				[NEWLINE][ICON_BULLET]National Wonders owned by the ally provide +5% [ICON_PRODUCTION]Production and +5% [ICON_RESEARCH]Science to the city holding them
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
-				[NEWLINE][ICON_BULLET]For each World Wonder the friend owns, the nation gains +1 global [ICON_HAPPINESS_1]Happiness
+				[NEWLINE][ICON_BULLET]For each World Wonder the friend owns, the nation gains +1 global [ICON_HAPPINESS_1]Happiness (up to +50)
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_UR_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]For each World Wonder the ally owns, the nation gains +2 global [ICON_HAPPINESS_1]Happiness
+				[NEWLINE][ICON_BULLET]For each World Wonder the ally owns, the nation gains +2 global [ICON_HAPPINESS_1]Happiness (up to +50)
 				[NEWLINE][ICON_BULLET]For each Great Work or Artifact the ally owns, the nation gains +2% [ICON_CULTURE]Culture
 				[NEWLINE][ICON_BULLET]National Wonders owned by the ally provide +5% [ICON_PRODUCTION]Production and +5% [ICON_RESEARCH]Science to the city holding them
 			</Text>
@@ -20496,7 +20532,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_UR_FRIEND_HELP">
 			<Text>
 				Friend Effects:
-				[NEWLINE][ICON_BULLET]For each World Wonder the friend owns, the nation gains +1 global [ICON_HAPPINESS_1]Happiness
+				[NEWLINE][ICON_BULLET]For each World Wonder the friend owns, the nation gains +1 global [ICON_HAPPINESS_1]Happiness (up to +50)
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_UI_ALLY">
@@ -20515,7 +20551,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Ally's cities that send out both a land and a sea [ICON_INTERNATIONAL_TRADE]international trade route gain +12% [ICON_GOLD]Gold, [ICON_CULTURE]Culture and [ICON_FOOD]Food
-				[NEWLINE][ICON_BULLET]Each coastal city of the ally grants +3% [ICON_FOOD]Food and [ICON_PRODUCTION]Production nation-wide
+				[NEWLINE][ICON_BULLET]Each coastal city of the ally grants +2% [ICON_FOOD]Food and [ICON_PRODUCTION]Production nation-wide
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
 				[NEWLINE][ICON_BULLET]Friend's cities that send out both a land and a sea [ICON_INTERNATIONAL_TRADE]international trade route gain +6% [ICON_GOLD]Gold, [ICON_CULTURE]Culture and [ICON_FOOD]Food
@@ -20525,7 +20561,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Ally's cities that send out both a land and a sea [ICON_INTERNATIONAL_TRADE]international trade route gain +12% [ICON_GOLD]Gold, [ICON_CULTURE]Culture and [ICON_FOOD]Food
-				[NEWLINE][ICON_BULLET]Each coastal city of the ally grants +3% [ICON_FOOD]Food and [ICON_PRODUCTION]Production nation-wide
+				[NEWLINE][ICON_BULLET]Each coastal city of the ally grants +2% [ICON_FOOD]Food and [ICON_PRODUCTION]Production nation-wide
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MOMBASA_FRIEND_HELP">
@@ -20538,7 +20574,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Each [ICON_INTERNATIONAL_TRADE]international trade route the ally sends to a city-state grants +5% [ICON_GOLD]Gold nation-wide
-				[NEWLINE][ICON_BULLET]Each of the ally's cities that sends out an [ICON_INTERNATIONAL_TRADE]international trade route converts 20% of its [ICON_GOLD]Gold into [ICON_CULTURE]Culture
+				[NEWLINE][ICON_BULLET]Each of the ally's cities that sends out an [ICON_INTERNATIONAL_TRADE]international trade route converts 5% of its [ICON_GOLD]Gold into [ICON_CULTURE]Culture
 				[NEWLINE][ICON_BULLET]If the ally's research agreement is broken because the other side declared war, the ally gains a bonus equal to 2x the reward its accumulated research contribution would yield
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
@@ -20549,7 +20585,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Each [ICON_INTERNATIONAL_TRADE]international trade route the ally sends to a city-state grants +5% [ICON_GOLD]Gold nation-wide
-				[NEWLINE][ICON_BULLET]Each of the ally's cities that sends out an [ICON_INTERNATIONAL_TRADE]international trade route converts 20% of its [ICON_GOLD]Gold into [ICON_CULTURE]Culture
+				[NEWLINE][ICON_BULLET]Each of the ally's cities that sends out an [ICON_INTERNATIONAL_TRADE]international trade route converts 5% of its [ICON_GOLD]Gold into [ICON_CULTURE]Culture
 				[NEWLINE][ICON_BULLET]If the ally's research agreement is broken because the other side declared war, the ally gains a bonus equal to 2x the reward its accumulated research contribution would yield
 			</Text>
 		</Row>
@@ -20563,7 +20599,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]When another civilization calculates its Culture Victory progress against the ally, the ally's accumulated [ICON_CULTURE]Culture is increased by an extra 50%
-				[NEWLINE][ICON_BULLET]For each civilization whose influence level toward the ally is Unknown, the ally gains +3% [ICON_PRODUCTION]Production and [ICON_FOOD]Food nation-wide (maximum +40%)
+				[NEWLINE][ICON_BULLET]For each civilization whose influence level toward the ally is Unknown, the ally gains +3% [ICON_PRODUCTION]Production and [ICON_FOOD]Food nation-wide (maximum +25%)
 				[NEWLINE][ICON_BULLET]When the ally purchases Walls, Barracks, Castle, Armory, Arsenal or Military Base, all living Land units gain +10 XP
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
@@ -20574,7 +20610,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]When another civilization calculates its Culture Victory progress against the ally, the ally's accumulated [ICON_CULTURE]Culture is increased by an extra 50%
-				[NEWLINE][ICON_BULLET]For each civilization whose influence level toward the ally is Unknown, the ally gains +3% [ICON_PRODUCTION]Production and [ICON_FOOD]Food nation-wide (maximum +40%)
+				[NEWLINE][ICON_BULLET]For each civilization whose influence level toward the ally is Unknown, the ally gains +3% [ICON_PRODUCTION]Production and [ICON_FOOD]Food nation-wide (maximum +25%)
 				[NEWLINE][ICON_BULLET]When the ally purchases Walls, Barracks, Castle, Armory, Arsenal or Military Base, all living Land units gain +10 XP
 			</Text>
 		</Row>
@@ -20667,18 +20703,18 @@
 		<Row Tag="TXT_KEY_CSUA_MBANZA_KONGO_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]For each city the ally owns, the nation gains +10% [ICON_PRODUCTION]Military Unit Production
+				[NEWLINE][ICON_BULLET]For each city the ally owns, the nation gains +5% [ICON_PRODUCTION]Military Unit Production
 				[NEWLINE][ICON_BULLET]For each city the ally owns, the empire gains +4 [ICON_RES_MANPOWER]Manpower
 				[NEWLINE][ICON_BULLET]When fighting a civilization that has researched more technologies, the ally gains +10% [ICON_STRENGTH]Combat Strength per technology of difference
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
-				[NEWLINE][ICON_BULLET]For each city the friend owns, the nation gains +4% [ICON_PRODUCTION]Military Unit Production
+				[NEWLINE][ICON_BULLET]For each city the friend owns, the nation gains +2% [ICON_PRODUCTION]Military Unit Production
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MBANZA_KONGO_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]For each city the ally owns, the nation gains +10% [ICON_PRODUCTION]Military Unit Production
+				[NEWLINE][ICON_BULLET]For each city the ally owns, the nation gains +5% [ICON_PRODUCTION]Military Unit Production
 				[NEWLINE][ICON_BULLET]For each city the ally owns, the empire gains +4 [ICON_RES_MANPOWER]Manpower
 				[NEWLINE][ICON_BULLET]When fighting a civilization that has researched more technologies, the ally gains +10% [ICON_STRENGTH]Combat Strength per technology of difference
 			</Text>
@@ -20686,7 +20722,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MBANZA_KONGO_FRIEND_HELP">
 			<Text>
 				Friend Effects:
-				[NEWLINE][ICON_BULLET]For each city the friend owns, the nation gains +4% [ICON_PRODUCTION]Military Unit Production
+				[NEWLINE][ICON_BULLET]For each city the friend owns, the nation gains +2% [ICON_PRODUCTION]Military Unit Production
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EUPANEL_BONUS_CSUA_ALLY">
@@ -20697,18 +20733,18 @@
 		<Row Tag="TXT_KEY_CSUA_RAGUSA_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Cistern, Aqueduct, Tap Water Supply, Hospital, Water Treatment Factory and Medical Lab grant the city +8% [ICON_FOOD]Food
+				[NEWLINE][ICON_BULLET]Cistern, Aqueduct, Tap Water Supply, Hospital, Water Treatment Factory and Medical Lab grant the city +5% [ICON_FOOD]Food
 				[NEWLINE][ICON_BULLET]Those buildings each grant the city +2 [ICON_HAPPINESS_1]Local Happiness
 				[NEWLINE][ICON_BULLET]The city's [ICON_HAPPINESS_1]Local Happiness cap is increased by 20%
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
-				[NEWLINE][ICON_BULLET]Cistern, Aqueduct, Tap Water Supply, Hospital, Water Treatment Factory and Medical Lab grant the city +3% [ICON_FOOD]Food
+				[NEWLINE][ICON_BULLET]Cistern, Aqueduct, Tap Water Supply, Hospital, Water Treatment Factory and Medical Lab grant the city +2% [ICON_FOOD]Food
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_RAGUSA_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Cistern, Aqueduct, Tap Water Supply, Hospital, Water Treatment Factory and Medical Lab grant the city +8% [ICON_FOOD]Food
+				[NEWLINE][ICON_BULLET]Cistern, Aqueduct, Tap Water Supply, Hospital, Water Treatment Factory and Medical Lab grant the city +5% [ICON_FOOD]Food
 				[NEWLINE][ICON_BULLET]Those buildings each grant the city +2 [ICON_HAPPINESS_1]Local Happiness
 				[NEWLINE][ICON_BULLET]The city's [ICON_HAPPINESS_1]Local Happiness cap is increased by 20%
 			</Text>
@@ -20716,47 +20752,47 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_RAGUSA_FRIEND_HELP">
 			<Text>
 				Friend Effects:
-				[NEWLINE][ICON_BULLET]Cistern, Aqueduct, Tap Water Supply, Hospital, Water Treatment Factory and Medical Lab grant the city +3% [ICON_FOOD]Food
+				[NEWLINE][ICON_BULLET]Cistern, Aqueduct, Tap Water Supply, Hospital, Water Treatment Factory and Medical Lab grant the city +2% [ICON_FOOD]Food
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_KABUL_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Land trade routes from allied cities grant +50% [ICON_GOLD]Gold, plus an additional +50% if the origin city sits on Hills
+				[NEWLINE][ICON_BULLET]Land trade routes from allied cities grant +40% [ICON_GOLD]Gold, plus an additional +40% if the origin city sits on Hills
 				[NEWLINE][ICON_BULLET]Each international land trade route to another civilization grants +1% [ICON_CULTURE]Culture and [ICON_PEACE]Faith nationwide (increases with era)
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
-				[NEWLINE][ICON_BULLET]Land trade routes from friendly cities grant +20% [ICON_GOLD]Gold, plus an additional +20% if the origin city sits on Hills
+				[NEWLINE][ICON_BULLET]Land trade routes from friendly cities grant +15% [ICON_GOLD]Gold, plus an additional +15% if the origin city sits on Hills
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_KABUL_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Land trade routes from allied cities grant +50% [ICON_GOLD]Gold, plus an additional +50% if the origin city sits on Hills
+				[NEWLINE][ICON_BULLET]Land trade routes from allied cities grant +40% [ICON_GOLD]Gold, plus an additional +40% if the origin city sits on Hills
 				[NEWLINE][ICON_BULLET]Each international land trade route to another civilization grants +1% [ICON_CULTURE]Culture and [ICON_PEACE]Faith nationwide (increases with era)
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_KABUL_FRIEND_HELP">
 			<Text>
 				Friend Effects:
-				[NEWLINE][ICON_BULLET]Land trade routes from friendly cities grant +20% [ICON_GOLD]Gold, plus an additional +20% if the origin city sits on Hills
+				[NEWLINE][ICON_BULLET]Land trade routes from friendly cities grant +15% [ICON_GOLD]Gold, plus an additional +15% if the origin city sits on Hills
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_MILAN_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]For every 2 [ICON_HAPPINESS_1]Happiness from [ICON_GOLD]Luxury Resources the ally has, +1% [ICON_TOURISM]Tourism and [ICON_GOLD]Gold nationwide
+				[NEWLINE][ICON_BULLET]For every 3 [ICON_HAPPINESS_1]Happiness from [ICON_GOLD]Luxury Resources the ally has, +1% [ICON_TOURISM]Tourism and [ICON_GOLD]Gold nationwide (up to +100%)
 				[NEWLINE][ICON_BULLET]Ally units take 25% less damage when fighting enemies that have not researched Rifling
 				[NEWLINE][ICON_BULLET]Ally Workshops additionally provide +15% [ICON_GOLD]Gold to the city
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
-				[NEWLINE][ICON_BULLET]For every 4 [ICON_HAPPINESS_1]Happiness from [ICON_GOLD]Luxury Resources the friend has, +1% [ICON_TOURISM]Tourism and [ICON_GOLD]Gold nationwide
+				[NEWLINE][ICON_BULLET]For every 5 [ICON_HAPPINESS_1]Happiness from [ICON_GOLD]Luxury Resources the friend has, +1% [ICON_TOURISM]Tourism and [ICON_GOLD]Gold nationwide
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MILAN_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]For every 2 [ICON_HAPPINESS_1]Happiness from [ICON_GOLD]Luxury Resources the ally has, +1% [ICON_TOURISM]Tourism and [ICON_GOLD]Gold nationwide
+				[NEWLINE][ICON_BULLET]For every 3 [ICON_HAPPINESS_1]Happiness from [ICON_GOLD]Luxury Resources the ally has, +1% [ICON_TOURISM]Tourism and [ICON_GOLD]Gold nationwide (up to +100%)
 				[NEWLINE][ICON_BULLET]Ally units take 25% less damage when fighting enemies that have not researched Rifling
 				[NEWLINE][ICON_BULLET]Ally Workshops additionally provide +15% [ICON_GOLD]Gold to the city
 			</Text>
@@ -20764,7 +20800,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MILAN_FRIEND_HELP">
 			<Text>
 				Friend Effects:
-				[NEWLINE][ICON_BULLET]For every 4 [ICON_HAPPINESS_1]Happiness from [ICON_GOLD]Luxury Resources the friend has, +1% [ICON_TOURISM]Tourism and [ICON_GOLD]Gold nationwide
+				[NEWLINE][ICON_BULLET]For every 5 [ICON_HAPPINESS_1]Happiness from [ICON_GOLD]Luxury Resources the friend has, +1% [ICON_TOURISM]Tourism and [ICON_GOLD]Gold nationwide
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EUPANEL_CSUA_UNIT_DAMAGE_REDUCTION_SP">
@@ -20798,8 +20834,8 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Each trade route slot the ally has grants +10% land trade route distance
-				[NEWLINE][ICON_BULLET]The ally's [ICON_INTERNATIONAL_TRADE]trade routes to non-neighbor nations gain +100% [ICON_GOLD]Gold
-				[NEWLINE][ICON_BULLET]Each of the ally's cities that neither sends nor receives an [ICON_INTERNATIONAL_TRADE]international trade route gains +20% [ICON_CULTURE]Culture and [ICON_PEACE]Faith
+				[NEWLINE][ICON_BULLET]The ally's [ICON_INTERNATIONAL_TRADE]trade routes to non-neighbor nations gain +50% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET]Each of the ally's cities that neither sends nor receives an [ICON_INTERNATIONAL_TRADE]international trade route gains +10% [ICON_CULTURE]Culture and [ICON_PEACE]Faith
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
 				[NEWLINE][ICON_BULLET]Each trade route slot the friend has grants +4% land trade route distance
@@ -20809,8 +20845,8 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Each trade route slot the ally has grants +10% land trade route distance
-				[NEWLINE][ICON_BULLET]The ally's [ICON_INTERNATIONAL_TRADE]trade routes to non-neighbor nations gain +100% [ICON_GOLD]Gold
-				[NEWLINE][ICON_BULLET]Each of the ally's cities that neither sends nor receives an [ICON_INTERNATIONAL_TRADE]international trade route gains +20% [ICON_CULTURE]Culture and [ICON_PEACE]Faith
+				[NEWLINE][ICON_BULLET]The ally's [ICON_INTERNATIONAL_TRADE]trade routes to non-neighbor nations gain +50% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET]Each of the ally's cities that neither sends nor receives an [ICON_INTERNATIONAL_TRADE]international trade route gains +10% [ICON_CULTURE]Culture and [ICON_PEACE]Faith
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_KYZYL_FRIEND_HELP">
@@ -20919,7 +20955,7 @@
 			<Text>Denounce in the City-State's Name</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_DENOUNCE_TT">
-			<Text>Spend {1_Num} [ICON_AID_POINT]Aid Points to have this city-state denounce a civilization you have already denounced.[NEWLINE][ICON_BULLET]The target loses 5% of its influence with every city-state[NEWLINE][ICON_BULLET]Only available for a civilization you have publicly denounced</Text>
+			<Text>Have this city-state denounce a civilization you have already denounced. The [ICON_AID_POINT]Aid Point cost depends on the target's [ICON_INFLUENCE]Influence with this city-state relative to yours: it costs more when the target has more Influence and less when the target has less (added to existing discounts, the total modifier is capped between -50% and +100%).[NEWLINE][ICON_BULLET]The target loses {2_Num}% of its influence with every city-state[NEWLINE][ICON_BULLET]Only available for a civilization you have publicly denounced</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_PEACE">
 			<Text>Ask the City-State to Broker a Ceasefire</Text>
@@ -20942,30 +20978,18 @@
 		<Row Tag="TXT_KEY_AID_CHOICE_DENOUNCE_TITLE">
 			<Text>Choose a Denouncement Target</Text>
 		</Row>
+		<Row Tag="TXT_KEY_AID_CHOICE_DENOUNCE_COST_HINT">
+			<Text>The actual cost depends on the target's Influence with this City-State; see the amount shown after each civilization.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_AID_CHOICE_DENOUNCE_COST_ITEM">
+			<Text>{1_Str} ({2_Num}[ICON_AID_POINT])</Text>
+		</Row>
+		<Row Tag="TXT_KEY_AID_CHOICE_DENOUNCE_INSUFFICIENT">
+			<Text>Requires {1_Num} [ICON_AID_POINT]Aid Points; you have {2_Num}.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_AID_CHOICE_PEACE_TITLE">
 			<Text>Choose a Ceasefire Target</Text>
 		</Row>
-		<Replace Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED">
-			<Text>{1} has denounced you. Your international influence has fallen sharply.</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED">
-			<Text>Denounced by a City-State</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_ACTOR">
-			<Text>You had {1} denounce {2}. {2}'s influence with every city-state has fallen by 5%.</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_ACTOR">
-			<Text>City-State Denouncement</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_THIRD">
-			<Text>{1} has denounced {2}. {2}'s influence with every city-state has fallen by 5%.</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_THIRD">
-			<Text>City-State Denouncement</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_SPY">
-			<Text>[NEWLINE]Intelligence analysis indicates that {1} forced this denouncement.</Text>
-		</Replace>
 		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_PERMANENT_VOTE">
 			<Text>You bought a permanent World Congress seat at {1}; your United Nations vote is permanently +1.</Text>
 		</Row>
@@ -21242,6 +21266,9 @@
 		<Row Tag="TXT_KEY_POP_CSTATE_BUYOUT_DISABLED_AID_TT">
 			<Text>You may spend {1_BuyoutCost} [ICON_GOLD] Gold and {2_AidPoints} [ICON_AID_POINT]Aid Points to acquire this City-State through diplomatic marriage, making it and all of its units part of your empire.  This will not incur the diplomatic penalties or the Unhappiness penalties of conquering the City-State.  The bonuses and World Congress delegates you receive from friendship with this City-State, however, will be lost.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]You need {2_AidPoints} [ICON_AID_POINT]Aid Points banked with this City-State to annex it; you have {3_HavePoints}.[ENDCOLOR]</Text>
 		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_BUYOUT_DISABLED_AID_REQUIRED_TT">
+			<Text>[NEWLINE][COLOR_WARNING_TEXT]You also need {1_AidPoints} [ICON_AID_POINT]Aid Points banked with this City-State to annex it; you have {2_HavePoints}.[ENDCOLOR]</Text>
+		</Row>
 		<Row Tag="TXT_KEY_DEMOGRAPHICS_FULL_RANK_BUTTON">
 			<Text>Full Rank</Text>
 		</Row>
@@ -21274,6 +21301,18 @@
 		</Row>
 		<Row Tag="TXT_KEY_RESOLUTION_IMO_HELP">
 			<Text>Ocean international trade routes yield an additional 20% [ICON_GOLD]Gold, stacking with the existing sea route bonus. City-states, barbarians and civilizations below the average score cannot plunder trade routes, even at war.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESOLUTION_NON_ALIGNED_MOVEMENT">
+			<Text>Non-Aligned Movement</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESOLUTION_NON_ALIGNED_MOVEMENT_HELP">
+			<Text>The Non-Aligned Movement calls on nations to avoid military blocs and resist being drawn into great-power rivalry.[NEWLINE][NEWLINE]If passed, the [ICON_INFLUENCE]Influence threshold required to become allied with any city-state is increased by 30%, and the rate at which all civilizations' [ICON_INFLUENCE]Influence with city-states decays is increased by 25%.[NEWLINE][NEWLINE]These effects end if the resolution is repealed.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESOLUTION_DIPLOMATIC_ISOLATION">
+			<Text>Diplomatic Isolation</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESOLUTION_DIPLOMATIC_ISOLATION_HELP">
+			<Text>Targets a major civilization. While this resolution is active, whenever that civilization is denounced by a city-state its [ICON_INFLUENCE]Influence loss is increased by an additional 2 percentage points (for example, 3% becomes 5%). Its [ICON_INFLUENCE]Influence threshold required to become allied with a city-state is increased by 10%.[NEWLINE][NEWLINE]These effects end if the resolution is repealed.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_WORLD_BANK_INTEREST">
 			<Text>The World Bank paid [ICON_GOLD]+{1_Num} in treasury interest.</Text>
@@ -21343,6 +21382,12 @@
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_8_HELP">
 			<Text>2026.12.14 SPv11.0[NEWLINE]I. Bug Fixes[NEWLINE]1. Fixed save corruption caused by repeated save loading/SL.[NEWLINE]2. After a Militaristic City-State is designated to gift an elite unit, other Militaristic City-States will no longer gift that unit without rewards ahead of time.[NEWLINE]3. Fixed bugs where some text appeared in English.[NEWLINE]4. Fixed an issue on some graphics cards where the Ancient Ruins model remained after the ruins were explored, and where terrain textures did not update when a city removed a feature.[NEWLINE]5. Fixed abnormal starting options in some derived mods.[NEWLINE]6. Fixed cases of incorrect tile value estimation.[NEWLINE]II. Happiness System Changes[NEWLINE]1. Added a city local happiness details panel below the city name bar.[NEWLINE]2. Added several sources of local unhappiness, greatly increasing late-game local happiness pressure:[NEWLINE]a. Religious Unrest: generated only in cities with a majority religion; the value is the number of followers of non-majority religions x the number of non-majority religions x 15%.[NEWLINE]b. Class Division: generated only in directly controlled cities that have both assigned-tile population and specialist population; the value is non-specialist population x non-unemployed specialist population / total population x era x 10%.[NEWLINE]c. Lack of Jobs: each unemployed citizen gives +1 local unhappiness.[NEWLINE]d. Ethnic Conflict: generated only in directly controlled cities that have received international immigrants; within 15 turns of international immigrants entering the city, it increases the city's local unhappiness by the currently active number of international immigrants x total city population x 10%.[NEWLINE]III. Religious Building Overhaul[NEWLINE]1. All religious buildings now have a unified initial cost of 200 Faith and unified base yields of 1 Happiness, 1 Faith and 1 Culture.[NEWLINE]2. Monastery additional effect: +25% Great People points in this city; Artists in this city +1 Faith.[NEWLINE]3. Inquisition additional effect: +2 Faith for each Religion in this city; local unhappiness from Religious Unrest in this city is halved.[NEWLINE]4. Pagoda additional effect: local unhappiness from Class Division in this city -40%.[NEWLINE]5. Cathedral additional effect: Golden Age length +3%.[NEWLINE]6. Mosque additional effect: local unhappiness from Ethnic Conflict in this city -50%.[NEWLINE]IV. Miscellaneous Changes[NEWLINE]1. New Pantheon belief: Mother River. Cities on a river gain +1 Food and +1 Faith; river tiles gain +1 Gold.[NEWLINE]2. New Pantheon belief: Mountain Shrine Grove. Forest tiles gain +1 Faith; Lumber Mills gain -1 Faith and +2 Gold.[NEWLINE]3. Wittenberg UA strengthened: maximum belief purchases increased to 4; each purchase costs x10 as much.[NEWLINE]4. Improved game performance with the 64-bit patch enabled.[NEWLINE]V. sp64helper Update[NEWLINE]1. Added an Advanced Settings button and a log toggle button.[NEWLINE]2. The default 64-bit patch installation no longer continuously writes large log storage files.[NEWLINE]3. Before updating, it is recommended to completely delete Logs, SP64, and both cache folders.[NEWLINE]4. Before launching, open sp64helper and confirm the patch status is on or off, not partially on.[NEWLINE]5. Partially fixed the issue where sp64helper could be disabled by certain antivirus programs.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_9">
+			<Text>V11.1 Update Notes</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_9_HELP">
+			<Text>2026.12.26 SPv11.1[NEWLINE]I. City-State UA Nerfs[NEWLINE]Numeric City-State UAs have been significantly weakened. For yield-conversion City-State UAs, their input yields no longer include percentage modifiers from City-State UAs.[NEWLINE]II. AI City-State Strategy Improvements[NEWLINE]Adjusted AI resource-spending priorities: the AI now competes for City-States more actively and denounces less often. The Aid Point cost of City-State denunciation has been raised to 25.[NEWLINE]III. Reducing the Weight of Patronage Policies[NEWLINE]Global per-turn Influence sources have been added to reduce Patronage's dominance as a per-turn Influence source, as detailed below:[NEWLINE]1. Mercantile City-States: Civilizations with a trade route to the City-State gain +1 Influence per turn with it.[NEWLINE]2. Maritime City-States: Within 10 turns of founding a new city, gain +1 Influence per turn with the City-State. (Only the turn counter is refreshed; neither Influence nor the number of turns accumulates.)[NEWLINE]3. Religious City-States: Civilizations whose majority religion matches that of the City-State gain +1 Influence per turn with it.[NEWLINE]4. Militaristic City-States: Civilizations feared by the City-State gain +1 Influence per turn with it.[NEWLINE]5. Cultured City-States: Within 5 turns of unlocking a new policy, gain +1 Influence per turn with the City-State.[NEWLINE]IV. Re-enabled the City-States Quests Added in Newer Versions[NEWLINE]V. Bug Fixes[NEWLINE]1. Fixed some UI and text errors.[NEWLINE]2. Improved compatibility with non-wrapping maps.[NEWLINE]3. Fixed cases where the Roman and Austrian UAs stopped working.[NEWLINE]4. Fixed a crash that could occur when liberating a City-State.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_QUEST_CONTEST_WORLD_WONDERS">
 			<Text>The citizens of {3_MinorCivName:textkey} dream of witnessing monuments that define the greatness of a civilization. Whoever completes the most [ICON_GOLDEN_AGE] World Wonders in a period of {2_TurnsDuration} turns will gain [ICON_INFLUENCE] Influence with them and a handsome sum of gold. [COLOR_POSITIVE_TEXT]{1_TurnsRemaining} turns remaining.[ENDCOLOR]</Text>
@@ -21730,6 +21775,42 @@
 		</Replace>
 		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER">
 			<Text>There is more to be gained from our trade. Let us sign a Trade Agreement, and both our international routes will earn more Gold.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_AFRAID_1">
+			<Text>Military confrontation is not the only language we might speak. I propose a Trade Agreement: steady routes and predictable tariffs would create a mutually beneficial exchange. Frankly, keeping our economies tied together is one way I seek a measure of security.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_AFRAID_2">
+			<Text>Your strength gives you great freedom of choice. What I offer is a dignified trade arrangement—a bond that is not built of arms. It is vital to my survival, and it would serve your prosperity as well.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_AFRAID_3">
+			<Text>I would not have our relations limited to an arms race. A fair, long-term Trade Agreement would let each of us gain what we need without turning to war. I ask you to consider this proposal seriously.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_FRIENDLY_1">
+			<Text>Friendship should not live in words alone, but in tangible results. A Trade Agreement would let the merchants and craftsmen of both our nations prosper—a concrete plan for the future we share.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_FRIENDLY_2">
+			<Text>The finest thing friends can do is help each other flourish. I propose this: your resources meet my markets, your crafts flow through my channels. Let prosperity be the foundation of our bond, not merely a pleasant wish.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_FRIENDLY_3">
+			<Text>To take our cooperation further, a Trade Agreement is the surest answer. It binds our interests deeply together, so that peace is no longer merely a choice, but a necessity.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_NEUTRAL_1">
+			<Text>This is a standard, reciprocal Trade Agreement. You have what I need, and I have what you want. Fixing the exchange in writing would be the more efficient course for both of us. If it interests you, we can move on to the specific terms.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_NEUTRAL_2">
+			<Text>I do not intend to dress this arrangement up as some elaborate symbol of friendship. It is simply meant to lower barriers, steady the trade routes, and secure a mutual gain—that would benefit us both.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_NEUTRAL_3">
+			<Text>Trade is often more worthwhile than confrontation. I propose we sign this agreement and put our commercial relations on clear rules. No extra warmth is required—only that both sides keep strictly to the terms.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_HOSTILE_1">
+			<Text>I do not like you, but your market is valuable. This Trade Agreement is strictly a commercial matter, with no political implication—it gets each of us the goods we need. This is not reconciliation, only a mutually profitable account.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_HOSTILE_2">
+			<Text>Pressure and trade need not be at odds. I propose a pact with clear terms and firm boundaries: let no one read friendship into it. You take yours, I take mine, and for the rest we keep our guard up.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_HOSTILE_3">
+			<Text>Make no mistake: I do not propose this Trade Agreement because I have lowered my guard. Quite the opposite: I believe putting our economic ties out in the open is far more efficient than leaving smuggling and suspicion to fill the gap.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_MISC_PLAYERS_SIGN_TRADE_AGREEMENT">
 			<Text>{1} and {2} signed a Trade Agreement!</Text>

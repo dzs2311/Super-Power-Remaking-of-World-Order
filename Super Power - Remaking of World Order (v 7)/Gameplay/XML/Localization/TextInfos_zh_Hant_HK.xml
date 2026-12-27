@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <GameData>
 	<Language_zh_Hant_HK>
 		<!--Civilopedias-->
@@ -16378,6 +16378,42 @@
 		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER">
 			<Text>我們不妨簽訂一份互不侵犯協定，以換取邊境的安寧。</Text>
 		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_AFRAID_1">
+			<Text>偉大領袖，你的軍隊已在邊境陳兵，我不願對此視而不見。為了避免不必要的摩擦，我提議建立一份明確的互不侵犯協定——這能確保我們的邊界清晰，讓每一項行動都能在預期的軌道上運行。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_AFRAID_2">
+			<Text>坦白說，與你為敵的代價對我而言是巨大的。因此，我主動提出這份協議：與其在誤解中走向戰爭，不如先把規則攤開來說清楚。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_AFRAID_3">
+			<Text>你的實力令人印象深刻，而我不願用自己的安全去盲目試探你的耐心。簽署這份協定是我能想到的最務實的方案——它不僅是邊界的劃分，更是我對你實力的尊重與承認。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_FRIENDLY_1">
+			<Text>我們已建立了深厚的信任，而我希望將其轉化為具體的承諾。一份互不侵犯協定能讓我們的邊境繼續寧靜，好讓我們能把全部精力投向更廣闊的建設。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_FRIENDLY_2">
+			<Text>真正的朋友不需要時刻用刀劍來對話。提議簽署這份協議，是為了讓彼此的邊界成為安穩的保障，而非猜疑的源頭。這是我對我們關係的信心。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_FRIENDLY_3">
+			<Text>我們的交往始終建立在善意之上，而協定則是讓這份善意更加穩固的基石。我不希望任何微小的誤判去損耗我們已建立的友誼，讓世界見證我們的合作吧。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_NEUTRAL_1">
+			<Text>雖然我們尚未有深厚的交情，但並無必須兵戎相見的理由。這份協定能讓雙方的行為變得高度可預測——你守住你的領地，我守護我的疆域。這是最純粹的務實選擇。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_NEUTRAL_2">
+			<Text>邊境的不確定性對任何一方都不是利好。我提議透過一份協議把規則固定下來：它不強求我們成為摯友，只要求我們在行動前有一層清晰的約束。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_NEUTRAL_3">
+			<Text>我不打算做出超出必要的承諾。互不侵犯協定——僅此而已：大家都不主動進攻、不越境挑釁。如果你認為這符合你的戰略目標，我們可以繼續細化條款。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_HOSTILE_1">
+			<Text>我不信任你，這一點你很清楚。但同時應對多個方向並不明智，因此這份暫時的、有條件的協定正符合我當下的利益。別把它誤認為友誼，它只是一筆精密的政治賬。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_HOSTILE_2">
+			<Text>我並非因為改觀了才主動尋求共識。互不侵犯協定能讓我們暫時停止在邊境上的無謂消耗。簽或不簽隨你，但別指望我會因此就放下警惕。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_HOSTILE_3">
+			<Text>我的立場並未改變。但一個冷靜的對手懂得：此刻把力量浪費在彼此身上是低效的。這是一份冷冰冰的、隨時可重估的停火安排。你要不要給個痛快話？</Text>
+		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_DEAL_EXPIRED_NON_AGGRESSION_PACT_FROM_US">
 			<Text>我方與{1_CivName:textkey}簽訂的互不侵犯協定已到期。</Text>
 		</Row>
@@ -17158,7 +17194,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友的城市+1[ICON_GREAT_MERCHANT]大商業家點數，城市的[ICON_GOLD]市場、[ICON_GOLD]銀行、[ICON_GOLD]證券交易所、[ICON_GOLD]金融公司額外+1[ICON_GREAT_MERCHANT]大商業家點數
-				[NEWLINE][ICON_BULLET]盟友每誕生過1位[ICON_GREAT_PEOPLE]大商業家，[ICON_GREAT_MERCHANT]商業家+2[ICON_GOLD]金錢，成為城邦盟友的所需最低[ICON_INFLUENCE]影響力降低1%(至多-50%)
+				[NEWLINE][ICON_BULLET]盟友每誕生過1位[ICON_GREAT_PEOPLE]大商業家，[ICON_GREAT_MERCHANT]商業家+1[ICON_GOLD]金錢，成為城邦盟友的所需最低[ICON_INFLUENCE]影響力降低1%(至多-50%)
 				[NEWLINE]
 				[NEWLINE]朋友效果：
 				[NEWLINE][ICON_BULLET]朋友城市的[ICON_GOLD]市場和[ICON_GOLD]銀行+1[ICON_GREAT_MERCHANT]大商業家點數
@@ -17168,7 +17204,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友的城市+1[ICON_GREAT_MERCHANT]大商業家點數，城市的[ICON_GOLD]市場、[ICON_GOLD]銀行、[ICON_GOLD]證券交易所、[ICON_GOLD]金融公司額外+1[ICON_GREAT_MERCHANT]大商業家點數
-				[NEWLINE][ICON_BULLET]盟友每誕生過1位[ICON_GREAT_PEOPLE]大商業家，[ICON_GREAT_MERCHANT]商業家+2[ICON_GOLD]金錢，成為城邦盟友的所需最低[ICON_INFLUENCE]影響力降低1%(至多-50%)
+				[NEWLINE][ICON_BULLET]盟友每誕生過1位[ICON_GREAT_PEOPLE]大商業家，[ICON_GREAT_MERCHANT]商業家+1[ICON_GOLD]金錢，成為城邦盟友的所需最低[ICON_INFLUENCE]影響力降低1%(至多-50%)
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_ANTWERP_FRIEND_HELP">
@@ -17253,12 +17289,12 @@
 		<Row Tag="TXT_KEY_CSUA_BRUSSELS_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友的藝術、文學、音樂家[ICON_GREAT_PEOPLE]點數累積速率+40%
+				[NEWLINE][ICON_BULLET]盟友的藝術、文學、音樂家[ICON_GREAT_PEOPLE]點數累積速率+30%
 				[NEWLINE][ICON_BULLET]盟友每擁有一個[ICON_GREAT_WORK]傑作，[ICON_CAPITAL]首都獲得1點[ICON_GREAT_MUSICIAN]大音樂家點數
 				[NEWLINE][ICON_BULLET]盟友的[ICON_GREAT_MUSICIAN]大音樂家舉辦[ICON_TOURISM]演唱會產出魅力+20%，且可獲得相當於其產出魅力5%的[ICON_GOLD]金錢
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]朋友的藝術、文學、音樂家[ICON_GREAT_PEOPLE]點數累積速率+15%
+				[NEWLINE][ICON_BULLET]朋友的藝術、文學、音樂家[ICON_GREAT_PEOPLE]點數累積速率+10%
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITY_STATE_GP_MOD">
@@ -17267,7 +17303,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_BRUSSELS_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友的藝術、文學、音樂家[ICON_GREAT_PEOPLE]點數累積速率+40%
+				[NEWLINE][ICON_BULLET]盟友的藝術、文學、音樂家[ICON_GREAT_PEOPLE]點數累積速率+30%
 				[NEWLINE][ICON_BULLET]盟友每擁有一個[ICON_GREAT_WORK]傑作，[ICON_CAPITAL]首都獲得1點[ICON_GREAT_MUSICIAN]大音樂家點數
 				[NEWLINE][ICON_BULLET]盟友的[ICON_GREAT_MUSICIAN]大音樂家舉辦[ICON_TOURISM]演唱會產出魅力+20%，且可獲得相當於其產出魅力5%的[ICON_GOLD]金錢
 			</Text>
@@ -17275,7 +17311,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_BRUSSELS_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]朋友的藝術、文學、音樂家[ICON_GREAT_PEOPLE]點數累積速率+15%
+				[NEWLINE][ICON_BULLET]朋友的藝術、文學、音樂家[ICON_GREAT_PEOPLE]點數累積速率+10%
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_CSUA_COLOMBO_HELP">
@@ -17412,7 +17448,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]擁有[ICON_RES_GOLD]黃金資源的城市+50%[ICON_GOLD]金錢與[ICON_TOURISM]魅力
-				[NEWLINE][ICON_BULLET]馬戲場、賽馬場、動物園、遊樂場、主題公園、體育場、野生動物園、珠寶市場、電子娛樂公司為城市+10%[ICON_PRODUCTION]產能與[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]馬戲場、賽馬場、動物園、遊樂場、主題公園、體育場、野生動物園、珠寶市場、電子娛樂公司為城市+5%[ICON_PRODUCTION]產能與[ICON_GOLD]金錢
 				[NEWLINE]
 				[NEWLINE]朋友效果：
 				[NEWLINE][ICON_BULLET]擁有[ICON_RES_GOLD]黃金資源的城市+20%[ICON_GOLD]金錢與[ICON_TOURISM]魅力
@@ -17422,7 +17458,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]擁有[ICON_RES_GOLD]黃金資源的城市+50%[ICON_GOLD]金錢與[ICON_TOURISM]魅力
-				[NEWLINE][ICON_BULLET]馬戲場、賽馬場、動物園、遊樂場、主題公園、體育場、野生動物園、珠寶市場、電子娛樂公司為城市+10%[ICON_PRODUCTION]產能與[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]馬戲場、賽馬場、動物園、遊樂場、主題公園、體育場、野生動物園、珠寶市場、電子娛樂公司為城市+5%[ICON_PRODUCTION]產能與[ICON_GOLD]金錢
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MELBOURNE_FRIEND_HELP">
@@ -17434,43 +17470,43 @@
 		<Row Tag="TXT_KEY_CSUA_ANTANANARIVO_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]沿海城市人口增長閾值-20%
+				[NEWLINE][ICON_BULLET]沿海城市人口增長閾值-15%
 				[NEWLINE][ICON_BULLET]每擁有10座城市，[ICON_DIPLOMATIC_PRESTIGE]外交威望+1
-				[NEWLINE][ICON_BULLET]城市每處有市民工作的礦井+3%[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]城市每處有市民工作的礦井+2%[ICON_GOLD]金錢
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]沿海城市人口增長閾值-10%
+				[NEWLINE][ICON_BULLET]沿海城市人口增長閾值-5%
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_ANTANANARIVO_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]沿海城市人口增長閾值-20%
+				[NEWLINE][ICON_BULLET]沿海城市人口增長閾值-15%
 				[NEWLINE][ICON_BULLET]每擁有10座城市，[ICON_DIPLOMATIC_PRESTIGE]外交威望+1
-				[NEWLINE][ICON_BULLET]城市每處有市民工作的礦井+3%[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]城市每處有市民工作的礦井+2%[ICON_GOLD]金錢
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_ANTANANARIVO_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]沿海城市人口增長閾值-10%
+				[NEWLINE][ICON_BULLET]沿海城市人口增長閾值-5%
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_PRAGUE_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]城牆、城堡、兵工廠、軍事基地為城市+10%[ICON_CULTURE]文化
+				[NEWLINE][ICON_BULLET]城牆、城堡、兵工廠、軍事基地為城市+5%[ICON_CULTURE]文化
 				[NEWLINE][ICON_BULLET]己方間諜駐守的城市+20%[ICON_RESEARCH]科研
 				[NEWLINE][ICON_BULLET]每擊殺1個他國[ICON_SPY]間諜，獲得50[ICON_SPY]間諜點數
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]城牆、城堡為城市+10%[ICON_CULTURE]文化
+				[NEWLINE][ICON_BULLET]城牆、城堡為城市+5%[ICON_CULTURE]文化
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_PRAGUE_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]城牆、城堡、兵工廠、軍事基地為城市+10%[ICON_CULTURE]文化
+				[NEWLINE][ICON_BULLET]城牆、城堡、兵工廠、軍事基地為城市+5%[ICON_CULTURE]文化
 				[NEWLINE][ICON_BULLET]己方間諜駐守的城市+20%[ICON_RESEARCH]科研
 				[NEWLINE][ICON_BULLET]每擊殺1個他國[ICON_SPY]間諜，獲得50[ICON_SPY]間諜點數
 			</Text>
@@ -17478,7 +17514,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_PRAGUE_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]城牆、城堡為城市+10%[ICON_CULTURE]文化
+				[NEWLINE][ICON_BULLET]城牆、城堡為城市+5%[ICON_CULTURE]文化
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_SOFIA_HELP">
@@ -17592,18 +17628,18 @@
 		<Row Tag="TXT_KEY_CSUA_CAHOKIA_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]城市每處有市民工作的農田+5%[ICON_FOOD]食物
+				[NEWLINE][ICON_BULLET]城市每處有市民工作的農田+2%[ICON_FOOD]食物
 				[NEWLINE][ICON_BULLET]每個達到中型規模的城市（15人口）+20%[ICON_CULTURE]文化
 				[NEWLINE][ICON_BULLET]每個達到大型規模的城市（26人口）+30%[ICON_GOLD]金錢
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]城市每處有市民工作的農田+2%[ICON_FOOD]食物
+				[NEWLINE][ICON_BULLET]城市每處有市民工作的農田+1%[ICON_FOOD]食物
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_CAHOKIA_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]城市每處有市民工作的農田+5%[ICON_FOOD]食物
+				[NEWLINE][ICON_BULLET]城市每處有市民工作的農田+2%[ICON_FOOD]食物
 				[NEWLINE][ICON_BULLET]每個達到中型規模的城市（15人口）+20%[ICON_CULTURE]文化
 				[NEWLINE][ICON_BULLET]每個達到大型規模的城市（26人口）+30%[ICON_GOLD]金錢
 			</Text>
@@ -17611,39 +17647,39 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_CAHOKIA_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]城市每處有市民工作的農田+2%[ICON_FOOD]食物
+				[NEWLINE][ICON_BULLET]城市每處有市民工作的農田+1%[ICON_FOOD]食物
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_SAMARKAND_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]城市每處有市民工作的貿易站+8%[ICON_GOLD]金錢
-				[NEWLINE][ICON_BULLET]城市每處有市民工作的貿易站+4%[ICON_RESEARCH]科研
+				[NEWLINE][ICON_BULLET]城市每處有市民工作的貿易站+5%[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]城市每處有市民工作的貿易站+3%[ICON_RESEARCH]科研
 				[NEWLINE][ICON_BULLET]天文台使城市+50%[ICON_RESEARCH]科研
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]城市每處有市民工作的貿易站+3%[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]城市每處有市民工作的貿易站+2%[ICON_GOLD]金錢
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_SAMARKAND_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]城市每處有市民工作的貿易站+8%[ICON_GOLD]金錢
-				[NEWLINE][ICON_BULLET]城市每處有市民工作的貿易站+4%[ICON_RESEARCH]科研
+				[NEWLINE][ICON_BULLET]城市每處有市民工作的貿易站+5%[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]城市每處有市民工作的貿易站+3%[ICON_RESEARCH]科研
 				[NEWLINE][ICON_BULLET]天文台使城市+50%[ICON_RESEARCH]科研
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_SAMARKAND_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]城市每處有市民工作的貿易站+3%[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]城市每處有市民工作的貿易站+2%[ICON_GOLD]金錢
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_ZANZIBAR_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]城市每處有市民工作的種植園+5%[ICON_GOLD]金錢
-				[NEWLINE][ICON_BULLET]城市每處有市民工作的種植園+5%[ICON_CULTURE]文化
+				[NEWLINE][ICON_BULLET]城市每處有市民工作的種植園+4%[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]城市每處有市民工作的種植園+4%[ICON_CULTURE]文化
 				[NEWLINE][ICON_BULLET]城市每處有市民工作的種植園+2[ICON_HAPPINESS_1]本地快樂
 				[NEWLINE]
 				[NEWLINE]朋友效果：
@@ -17653,8 +17689,8 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_ZANZIBAR_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]城市每處有市民工作的種植園+5%[ICON_GOLD]金錢
-				[NEWLINE][ICON_BULLET]城市每處有市民工作的種植園+5%[ICON_CULTURE]文化
+				[NEWLINE][ICON_BULLET]城市每處有市民工作的種植園+4%[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]城市每處有市民工作的種植園+4%[ICON_CULTURE]文化
 				[NEWLINE][ICON_BULLET]城市每處有市民工作的種植園+2[ICON_HAPPINESS_1]本地快樂
 			</Text>
 		</Row>
@@ -17667,18 +17703,18 @@
 		<Row Tag="TXT_KEY_CSUA_BYBLOS_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]圖書館、學院、大學、公立學校、研究實驗室為城市+8%[ICON_RESEARCH]科研
+				[NEWLINE][ICON_BULLET]圖書館、學院、大學、公立學校、研究實驗室為城市+5%[ICON_RESEARCH]科研
 				[NEWLINE][ICON_BULLET]城市有通往比布魯斯的商路時，10%[ICON_GOLD]金錢轉化為[ICON_RESEARCH]科研
 				[NEWLINE][ICON_BULLET]城市每處有市民工作的伐木場+5%[ICON_GOLD]金錢
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]圖書館、學院為城市+8%[ICON_RESEARCH]科研
+				[NEWLINE][ICON_BULLET]圖書館、學院為城市+5%[ICON_RESEARCH]科研
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_BYBLOS_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]圖書館、學院、大學、公立學校、研究實驗室為城市+8%[ICON_RESEARCH]科研
+				[NEWLINE][ICON_BULLET]圖書館、學院、大學、公立學校、研究實驗室為城市+5%[ICON_RESEARCH]科研
 				[NEWLINE][ICON_BULLET]城市有通往比布魯斯的商路時，10%[ICON_GOLD]金錢轉化為[ICON_RESEARCH]科研
 				[NEWLINE][ICON_BULLET]城市每處有市民工作的伐木場+5%[ICON_GOLD]金錢
 			</Text>
@@ -17686,7 +17722,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_BYBLOS_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]圖書館、學院為城市+8%[ICON_RESEARCH]科研
+				[NEWLINE][ICON_BULLET]圖書館、學院為城市+5%[ICON_RESEARCH]科研
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_WELLINGTON_HELP">
@@ -17718,7 +17754,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]城市有通往開普敦的商路時，15%[ICON_GOLD]金錢轉化為[ICON_FOOD]食物
-				[NEWLINE][ICON_BULLET]燈塔、港口、海運碼頭、國際自由港為城市+10%[ICON_GOLD]金錢、5%[ICON_PRODUCTION]產能
+				[NEWLINE][ICON_BULLET]燈塔、港口、海運碼頭、國際自由港為城市+5%[ICON_GOLD]金錢、5%[ICON_PRODUCTION]產能
 				[NEWLINE]
 				[NEWLINE]朋友效果：
 				[NEWLINE][ICON_BULLET]城市有通往開普敦的商路時，6%[ICON_GOLD]金錢轉化為[ICON_FOOD]食物
@@ -17728,7 +17764,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]城市有通往開普敦的商路時，15%[ICON_GOLD]金錢轉化為[ICON_FOOD]食物
-				[NEWLINE][ICON_BULLET]燈塔、港口、海運碼頭、國際自由港為城市+10%[ICON_GOLD]金錢、5%[ICON_PRODUCTION]產能
+				[NEWLINE][ICON_BULLET]燈塔、港口、海運碼頭、國際自由港為城市+5%[ICON_GOLD]金錢、5%[ICON_PRODUCTION]產能
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_CAPE_TOWN_FRIEND_HELP">
@@ -17740,18 +17776,18 @@
 		<Row Tag="TXT_KEY_CSUA_GENOA_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]城市的[ICON_GOLD]銀行、[ICON_GOLD]證券交易所、[ICON_GOLD]金融公司額外提供+20%[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]城市的[ICON_GOLD]銀行、[ICON_GOLD]證券交易所、[ICON_GOLD]金融公司額外提供+10%[ICON_GOLD]金錢
 				[NEWLINE][ICON_BULLET]盟友的每條海上商路提高1%捐獻金錢獲得的[ICON_INFLUENCE]影響力
 				[NEWLINE][ICON_BULLET]盟友每擁有1個朋友城邦，全國+1%[ICON_RESEARCH]科研；每擁有1個盟友城邦，全國+2%[ICON_RESEARCH]科研
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]朋友城市的[ICON_GOLD]銀行、[ICON_GOLD]證券交易所、[ICON_GOLD]金融公司額外提供+8%[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]朋友城市的[ICON_GOLD]銀行、[ICON_GOLD]證券交易所、[ICON_GOLD]金融公司額外提供+5%[ICON_GOLD]金錢
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_GENOA_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]城市的[ICON_GOLD]銀行、[ICON_GOLD]證券交易所、[ICON_GOLD]金融公司額外提供+20%[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]城市的[ICON_GOLD]銀行、[ICON_GOLD]證券交易所、[ICON_GOLD]金融公司額外提供+10%[ICON_GOLD]金錢
 				[NEWLINE][ICON_BULLET]盟友的每條海上商路提高1%捐獻金錢獲得的[ICON_INFLUENCE]影響力
 				[NEWLINE][ICON_BULLET]盟友每擁有1個朋友城邦，全國+1%[ICON_RESEARCH]科研；每擁有1個盟友城邦，全國+2%[ICON_RESEARCH]科研
 			</Text>
@@ -17759,13 +17795,13 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_GENOA_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]朋友城市的[ICON_GOLD]銀行、[ICON_GOLD]證券交易所、[ICON_GOLD]金融公司額外提供+8%[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]朋友城市的[ICON_GOLD]銀行、[ICON_GOLD]證券交易所、[ICON_GOLD]金融公司額外提供+5%[ICON_GOLD]金錢
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_VANCOUVER_HELP">
 		<Text>
 			盟友效果：
-			[NEWLINE][ICON_BULLET]盟友每座沿海城市提供+3[ICON_HAPPINESS_1]全局快樂
+			[NEWLINE][ICON_BULLET]盟友每座沿海城市提供+2[ICON_HAPPINESS_1]全局快樂
 			[NEWLINE][ICON_BULLET]盟友每有2點快樂，全國+1%[ICON_FOOD]食物、+1%[ICON_TOURISM]魅力（各自上限50%）
 			[NEWLINE]
 			[NEWLINE]朋友效果：
@@ -17775,7 +17811,7 @@
 	<Row Tag="TXT_KEY_EFFECT_CSUA_VANCOUVER_ALLY_HELP">
 		<Text>
 			盟友效果：
-			[NEWLINE][ICON_BULLET]盟友每座沿海城市提供+3[ICON_HAPPINESS_1]全局快樂
+			[NEWLINE][ICON_BULLET]盟友每座沿海城市提供+2[ICON_HAPPINESS_1]全局快樂
 			[NEWLINE][ICON_BULLET]盟友每有2點快樂，全國+1%[ICON_FOOD]食物、+1%[ICON_TOURISM]魅力（各自上限50%）
 		</Text>
 	</Row>
@@ -17788,26 +17824,26 @@
 	<Row Tag="TXT_KEY_CSUA_YEREVAN_HELP">
 		<Text>
 			盟友效果：
-			[NEWLINE][ICON_BULLET]盟友每點識字率，全國[ICON_PRODUCTION]產能+1%
-			[NEWLINE][ICON_BULLET]盟友每處有市民工作的宗教聖地，提供+3[ICON_HAPPINESS_1]全局快樂，且其鄰近的改良地塊每處+1[ICON_CULTURE]文化
+			[NEWLINE][ICON_BULLET]盟友每2點識字率，全國[ICON_PRODUCTION]產能+1%
+			[NEWLINE][ICON_BULLET]盟友每處有市民工作的宗教聖地，提供+2[ICON_HAPPINESS_1]全局快樂，且其鄰近的改良地塊每處+1[ICON_CULTURE]文化
 			[NEWLINE][ICON_BULLET]盟友每誕生過一位大先知，全國+5%[ICON_PEACE]信仰
 			[NEWLINE]
 			[NEWLINE]朋友效果：
-			[NEWLINE][ICON_BULLET]朋友每2點識字率，全國[ICON_PRODUCTION]產能+1%
+			[NEWLINE][ICON_BULLET]朋友每4點識字率，全國[ICON_PRODUCTION]產能+1%
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_EFFECT_CSUA_YEREVAN_ALLY_HELP">
 		<Text>
 			盟友效果：
-			[NEWLINE][ICON_BULLET]盟友每點識字率，全國[ICON_PRODUCTION]產能+1%
-			[NEWLINE][ICON_BULLET]盟友每處有市民工作的宗教聖地，提供+3[ICON_HAPPINESS_1]全局快樂，且其鄰近的改良地塊每處+1[ICON_CULTURE]文化
+			[NEWLINE][ICON_BULLET]盟友每2點識字率，全國[ICON_PRODUCTION]產能+1%
+			[NEWLINE][ICON_BULLET]盟友每處有市民工作的宗教聖地，提供+2[ICON_HAPPINESS_1]全局快樂，且其鄰近的改良地塊每處+1[ICON_CULTURE]文化
 			[NEWLINE][ICON_BULLET]盟友每誕生過一位大先知，全國+5%[ICON_PEACE]信仰
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_EFFECT_CSUA_YEREVAN_FRIEND_HELP">
 		<Text>
 			朋友效果：
-			[NEWLINE][ICON_BULLET]朋友每2點識字率，全國[ICON_PRODUCTION]產能+1%
+			[NEWLINE][ICON_BULLET]朋友每4點識字率，全國[ICON_PRODUCTION]產能+1%
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CSUA_IFE_HELP">
@@ -17838,24 +17874,24 @@
 	<Row Tag="TXT_KEY_CSUA_VILNIUS_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友每擁有1個已解鎖的社會政策，全國+2%[ICON_GOLD]金錢、+1%[ICON_RESEARCH]科研
+				[NEWLINE][ICON_BULLET]盟友每擁有1個已解鎖的社會政策，全國+1%[ICON_GOLD]金錢、+1%[ICON_RESEARCH]科研
 				[NEWLINE][ICON_BULLET]盟友每擁有1[ICON_CITIZEN]人口，開啟[ICON_GOLDEN_AGE]黃金時代的閾值固定-1（在百分比扣減之前）
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]朋友每擁有1個已解鎖的社會政策，全國+1%[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]朋友每擁有2個已解鎖的社會政策，全國+1%[ICON_GOLD]金錢
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_VILNIUS_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友每擁有1個已解鎖的社會政策，全國+2%[ICON_GOLD]金錢、+1%[ICON_RESEARCH]科研
+				[NEWLINE][ICON_BULLET]盟友每擁有1個已解鎖的社會政策，全國+1%[ICON_GOLD]金錢、+1%[ICON_RESEARCH]科研
 				[NEWLINE][ICON_BULLET]盟友每擁有1[ICON_CITIZEN]人口，開啟[ICON_GOLDEN_AGE]黃金時代的閾值固定-1（在百分比扣減之前）
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_VILNIUS_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]朋友每擁有1個已解鎖的社會政策，全國+1%[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]朋友每擁有2個已解鎖的社會政策，全國+1%[ICON_GOLD]金錢
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PRODMOD_CITYSTATE_UA">
@@ -18058,18 +18094,18 @@
 		<Row Tag="TXT_KEY_CSUA_LAVENTA_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友每擁有1件傑作或文物，所有偉人點數積累速度+4%
+				[NEWLINE][ICON_BULLET]盟友每擁有1件傑作，所有偉人點數積累速度+3%
 				[NEWLINE][ICON_BULLET]盟友可花費[ICON_PEACE]信仰，購買1個空閒（未被佔用）的神系信條加入其為領袖的宗教（基礎500[ICON_PEACE]，每次購買價格翻倍，無上限）
 				[NEWLINE][ICON_BULLET]每次購買後，盟友對所有已見城邦提高其富餘快樂×0.5的影響力
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]朋友每擁有1件傑作或文物，所有偉人點數積累速度+2%
+				[NEWLINE][ICON_BULLET]朋友每擁有1件傑作，所有偉人點數積累速度+1%
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_LAVENTA_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友每擁有1件傑作或文物，所有偉人點數積累速度+4%
+				[NEWLINE][ICON_BULLET]盟友每擁有1件傑作，所有偉人點數積累速度+3%
 				[NEWLINE][ICON_BULLET]盟友可花費[ICON_PEACE]信仰，購買1個空閒（未被佔用）的神系信條加入其為領袖的宗教（基礎500[ICON_PEACE]，每次購買價格翻倍，無上限）
 				[NEWLINE][ICON_BULLET]每次購買後，盟友對所有已見城邦提高其富餘快樂×0.5的影響力
 			</Text>
@@ -18077,7 +18113,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_LAVENTA_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]朋友每擁有1件傑作或文物，所有偉人點數積累速度+2%
+				[NEWLINE][ICON_BULLET]朋友每擁有1件傑作，所有偉人點數積累速度+1%
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_PANTHEON_PURCHASE">
@@ -18102,7 +18138,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]宗教建築（佛塔、大教堂、清真寺、修道院、裁判所）為城市+10%[ICON_GOLD]金錢
-				[NEWLINE][ICON_BULLET]每回合向加德滿都的首次[ICON_GOLD]金錢捐獻返還50%[ICON_PEACE]信仰
+				[NEWLINE][ICON_BULLET]每回合向加德滿都的首次[ICON_GOLD]金錢捐獻返還33%[ICON_PEACE]信仰
 				[NEWLINE][ICON_BULLET]解鎖特殊建築珠穆朗瑪營地（僅可在鄰近山脈的城市建造；城市+50%[ICON_GOLD]金錢與[ICON_TOURISM]旅遊）
 				[NEWLINE]
 				[NEWLINE]朋友效果：
@@ -18113,7 +18149,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]宗教建築（佛塔、大教堂、清真寺、修道院、裁判所）為城市+10%[ICON_GOLD]金錢
-				[NEWLINE][ICON_BULLET]每回合向加德滿都的首次[ICON_GOLD]金錢捐獻返還50%[ICON_PEACE]信仰
+				[NEWLINE][ICON_BULLET]每回合向加德滿都的首次[ICON_GOLD]金錢捐獻返還33%[ICON_PEACE]信仰
 				[NEWLINE][ICON_BULLET]解鎖特殊建築珠穆朗瑪營地（僅可在鄰近山脈的城市建造；城市+50%[ICON_GOLD]金錢與[ICON_TOURISM]旅遊）
 			</Text>
 		</Row>
@@ -18133,13 +18169,13 @@
 			<Text>在鄰近山脈的城市建造珠穆朗瑪營地，可大幅提升該城市的金錢與旅遊產出。僅加德滿都的盟友可建造。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_KATHMANDU_DONATION_TT">
-			<Text>作為加德滿都的盟友，你每回合向加德滿都的首次[ICON_GOLD]金錢捐獻將返還50%的[ICON_PEACE]信仰。</Text>
+			<Text>作為加德滿都的盟友，你每回合向加德滿都的首次[ICON_GOLD]金錢捐獻將返還33%的[ICON_PEACE]信仰。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_GENEVA_HELP">
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]為領袖的宗教獲得「世界認可」：每有2個主要文明的主流宗教為該宗教，盟友+1[ICON_DIPLOMATIC_PRESTIGE]外交威望
-				[NEWLINE][ICON_BULLET]每有5座城市信仰該宗教，盟友每回合對所有已見面城邦+1[ICON_INFLUENCE]影響力
+				[NEWLINE][ICON_BULLET]每有8座城市信仰該宗教，盟友每回合對所有已見面城邦+1[ICON_INFLUENCE]影響力
 				[NEWLINE][ICON_BULLET]盟友每次誕生[ICON_PROPHET]大先知，獲得等同於其對日內瓦影響力×2的[ICON_GOLD]金錢
 				[NEWLINE]
 				[NEWLINE]朋友效果：
@@ -18150,7 +18186,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]為領袖的宗教獲得「世界認可」：每有2個主要文明的主流宗教為該宗教，盟友+1[ICON_DIPLOMATIC_PRESTIGE]外交威望
-				[NEWLINE][ICON_BULLET]每有5座城市信仰該宗教，盟友每回合對所有已見面城邦+1[ICON_INFLUENCE]影響力
+				[NEWLINE][ICON_BULLET]每有8座城市信仰該宗教，盟友每回合對所有已見面城邦+1[ICON_INFLUENCE]影響力
 				[NEWLINE][ICON_BULLET]盟友每次誕生[ICON_PROPHET]大先知，獲得等同於其對日內瓦影響力×2的[ICON_GOLD]金錢
 			</Text>
 		</Row>
@@ -18373,7 +18409,7 @@
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友城市每處有人工作的海關提高20%[ICON_GOLD]金錢產出
 				[NEWLINE][ICON_BULLET]額外為盟友提供20[ICON_RES_OIL]石油
-				[NEWLINE][ICON_BULLET]每單位富餘[ICON_RES_OIL]石油提高1%國際商路[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]盟友的每2單位富餘[ICON_RES_OIL]石油提高1%國際商路[ICON_GOLD]金錢（從其他玩家購買的石油不計入）
 				[NEWLINE]
 				[NEWLINE]朋友效果：
 				[NEWLINE][ICON_BULLET]朋友城市每處有人工作的海關提高8%[ICON_GOLD]金錢產出
@@ -18384,7 +18420,7 @@
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友城市每處有人工作的海關提高20%[ICON_GOLD]金錢產出
 				[NEWLINE][ICON_BULLET]額外為盟友提供20[ICON_RES_OIL]石油
-				[NEWLINE][ICON_BULLET]每單位富餘[ICON_RES_OIL]石油提高1%國際商路[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]盟友的每2單位富餘[ICON_RES_OIL]石油提高1%國際商路[ICON_GOLD]金錢（從其他玩家購買的石油不計入）
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_HORMUZ_FRIEND_HELP">
@@ -18478,7 +18514,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友的首都以及第二首都+50%[ICON_CULTURE]文化
-				[NEWLINE][ICON_BULLET]盟友每誕生過一位偉人，全國[ICON_RESEARCH]科研和[ICON_PRODUCTION]產能+1%
+				[NEWLINE][ICON_BULLET]盟友每誕生過2位偉人，全國[ICON_RESEARCH]科研和[ICON_PRODUCTION]產能+1%
 				[NEWLINE]
 				[NEWLINE]朋友效果：
 				[NEWLINE][ICON_BULLET]朋友的首都以及第二首都+20%[ICON_CULTURE]文化
@@ -18488,7 +18524,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友的首都以及第二首都+50%[ICON_CULTURE]文化
-				[NEWLINE][ICON_BULLET]盟友每誕生過一位偉人，全國[ICON_RESEARCH]科研和[ICON_PRODUCTION]產能+1%
+				[NEWLINE][ICON_BULLET]盟友每誕生過2位偉人，全國[ICON_RESEARCH]科研和[ICON_PRODUCTION]產能+1%
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_BRATISLAVA_FRIEND_HELP">
@@ -18548,18 +18584,18 @@
 		<Row Tag="TXT_KEY_CSUA_BUCHAREST_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友每擁有一座世界奇觀，全國[ICON_CULTURE]文化與[ICON_TOURISM]魅力產出+4%
+				[NEWLINE][ICON_BULLET]盟友每擁有一座世界奇觀，全國[ICON_CULTURE]文化與[ICON_TOURISM]魅力產出+2%
 				[NEWLINE][ICON_BULLET]盟友每[ICON_TEAM_4]接收一個國際移民，國際移民接收速率+5%（上限+100%）；每[ICON_TEAM_2]離開一個國際移民，國際移民離開速率-5%（上限-90%）
 				[NEWLINE][ICON_BULLET]盟友每有一個派駐他國的[ICON_SPY]外交官，全國[ICON_PRODUCTION]產能與[ICON_RESEARCH]科研+5%
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]朋友每擁有一座世界奇觀，全國[ICON_CULTURE]文化與[ICON_TOURISM]魅力產出+2%
+				[NEWLINE][ICON_BULLET]朋友每擁有一座世界奇觀，全國[ICON_CULTURE]文化與[ICON_TOURISM]魅力產出+1%
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_BUCHAREST_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友每擁有一座世界奇觀，全國[ICON_CULTURE]文化與[ICON_TOURISM]魅力產出+4%
+				[NEWLINE][ICON_BULLET]盟友每擁有一座世界奇觀，全國[ICON_CULTURE]文化與[ICON_TOURISM]魅力產出+2%
 				[NEWLINE][ICON_BULLET]盟友每[ICON_TEAM_4]接收一個國際移民，國際移民接收速率+5%（上限+100%）；每[ICON_TEAM_2]離開一個國際移民，國際移民離開速率-5%（上限-90%）
 				[NEWLINE][ICON_BULLET]盟友每有一個派駐他國的[ICON_SPY]外交官，全國[ICON_PRODUCTION]產能與[ICON_RESEARCH]科研+5%
 			</Text>
@@ -18567,7 +18603,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_BUCHAREST_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]朋友每擁有一座世界奇觀，全國[ICON_CULTURE]文化與[ICON_TOURISM]魅力產出+2%
+				[NEWLINE][ICON_BULLET]朋友每擁有一座世界奇觀，全國[ICON_CULTURE]文化與[ICON_TOURISM]魅力產出+1%
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CO_SP_MOVE_IN_CSUA_YOU">
@@ -18644,43 +18680,43 @@
 		<Row Tag="TXT_KEY_CSUA_SINGAPORE_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]每座大型城市（26）使全國+10%[ICON_GOLD]金錢與[ICON_RESEARCH]科研
-				[NEWLINE][ICON_BULLET]每座特大城市（40）使全國+20%[ICON_PRODUCTION]產能
-				[NEWLINE][ICON_BULLET]每座[ICON_CITYBANNER_CITY_LV1]一級城市使城市數帶來的額外[ICON_RESEARCH]科研成本降低2%
+				[NEWLINE][ICON_BULLET]每座大型城市（26）使全國+5%[ICON_GOLD]金錢與[ICON_RESEARCH]科研
+				[NEWLINE][ICON_BULLET]每座巨型城市（60）使全國+10%[ICON_PRODUCTION]產能
+				[NEWLINE][ICON_BULLET]每座[ICON_CITYBANNER_CITY_LV1]一級城市使城市數帶來的額外[ICON_RESEARCH]科研成本降低1%
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]每座大型城市（26）使全國+4%[ICON_GOLD]金錢與[ICON_RESEARCH]科研
+				[NEWLINE][ICON_BULLET]每座大型城市（26）使全國+2%[ICON_GOLD]金錢與[ICON_RESEARCH]科研
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_SINGAPORE_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]每座大型城市（26）使全國+10%[ICON_GOLD]金錢與[ICON_RESEARCH]科研
-				[NEWLINE][ICON_BULLET]每座特大城市（40）使全國+20%[ICON_PRODUCTION]產能
-				[NEWLINE][ICON_BULLET]每座[ICON_CITYBANNER_CITY_LV1]一級城市使城市數帶來的額外[ICON_RESEARCH]科研成本降低2%
+				[NEWLINE][ICON_BULLET]每座大型城市（26）使全國+5%[ICON_GOLD]金錢與[ICON_RESEARCH]科研
+				[NEWLINE][ICON_BULLET]每座巨型城市（60）使全國+10%[ICON_PRODUCTION]產能
+				[NEWLINE][ICON_BULLET]每座[ICON_CITYBANNER_CITY_LV1]一級城市使城市數帶來的額外[ICON_RESEARCH]科研成本降低1%
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_SINGAPORE_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]每座大型城市（26）使全國+4%[ICON_GOLD]金錢與[ICON_RESEARCH]科研
+				[NEWLINE][ICON_BULLET]每座大型城市（26）使全國+2%[ICON_GOLD]金錢與[ICON_RESEARCH]科研
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_TYRE_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]每處碼頭、船塢使全國+4%[ICON_PRODUCTION]產能
+				[NEWLINE][ICON_BULLET]每處碼頭、船塢使全國+3%[ICON_PRODUCTION]產能
 				[NEWLINE][ICON_BULLET]沿海城市受到的傷害降低40%
 				[NEWLINE][ICON_BULLET]每座與原始首都不同大陸的城市使全國+5%[ICON_GOLD]金錢
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]每處碼頭、船塢使全國+2%[ICON_PRODUCTION]產能
+				[NEWLINE][ICON_BULLET]每處碼頭、船塢使全國+1%[ICON_PRODUCTION]產能
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_TYRE_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]每處碼頭、船塢使全國+4%[ICON_PRODUCTION]產能
+				[NEWLINE][ICON_BULLET]每處碼頭、船塢使全國+3%[ICON_PRODUCTION]產能
 				[NEWLINE][ICON_BULLET]沿海城市受到的傷害降低40%
 				[NEWLINE][ICON_BULLET]每座與原始首都不同大陸的城市使全國+5%[ICON_GOLD]金錢
 			</Text>
@@ -18688,7 +18724,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_TYRE_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]每處碼頭、船塢使全國+2%[ICON_PRODUCTION]產能
+				[NEWLINE][ICON_BULLET]每處碼頭、船塢使全國+1%[ICON_PRODUCTION]產能
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EUPANEL_CSUA_DAMAGE_REDUCTION_SP">
@@ -18748,18 +18784,18 @@
 		<Row Tag="TXT_KEY_CSUA_UR_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友每擁有1座世界奇觀，全局[ICON_HAPPINESS_1]快樂+2
+				[NEWLINE][ICON_BULLET]盟友每擁有1座世界奇觀，全局[ICON_HAPPINESS_1]快樂+2（上限50）
 				[NEWLINE][ICON_BULLET]盟友每擁有1件傑作或文物，全國[ICON_CULTURE]文化+2%
 				[NEWLINE][ICON_BULLET]盟友的國家奇觀將為所在城市提供5%[ICON_PRODUCTION]產能與[ICON_RESEARCH]科研加成
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]朋友每擁有1座世界奇觀，全局[ICON_HAPPINESS_1]快樂+1
+				[NEWLINE][ICON_BULLET]朋友每擁有1座世界奇觀，全局[ICON_HAPPINESS_1]快樂+1（上限50）
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_UR_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友每擁有1座世界奇觀，全局[ICON_HAPPINESS_1]快樂+2
+				[NEWLINE][ICON_BULLET]盟友每擁有1座世界奇觀，全局[ICON_HAPPINESS_1]快樂+2（上限50）
 				[NEWLINE][ICON_BULLET]盟友每擁有1件傑作或文物，全國[ICON_CULTURE]文化+2%
 				[NEWLINE][ICON_BULLET]盟友的國家奇觀將為所在城市提供5%[ICON_PRODUCTION]產能與[ICON_RESEARCH]科研加成
 			</Text>
@@ -18767,7 +18803,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_UR_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]朋友每擁有1座世界奇觀，全局[ICON_HAPPINESS_1]快樂+1
+				[NEWLINE][ICON_BULLET]朋友每擁有1座世界奇觀，全局[ICON_HAPPINESS_1]快樂+1（上限50）
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_UI_ALLY">
@@ -18786,7 +18822,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友同時發出陸路與海路[ICON_INTERNATIONAL_TRADE]國際商路的城市，+12%[ICON_GOLD]金錢、[ICON_CULTURE]文化、[ICON_FOOD]食物
-				[NEWLINE][ICON_BULLET]盟友每座沿海城市，全國+3%[ICON_FOOD]食物和[ICON_PRODUCTION]產能
+				[NEWLINE][ICON_BULLET]盟友每座沿海城市，全國+2%[ICON_FOOD]食物和[ICON_PRODUCTION]產能
 				[NEWLINE]
 				[NEWLINE]朋友效果：
 				[NEWLINE][ICON_BULLET]朋友同時發出陸路與海路[ICON_INTERNATIONAL_TRADE]國際商路的城市，+6%[ICON_GOLD]金錢、[ICON_CULTURE]文化、[ICON_FOOD]食物
@@ -18796,7 +18832,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友同時發出陸路與海路[ICON_INTERNATIONAL_TRADE]國際商路的城市，+12%[ICON_GOLD]金錢、[ICON_CULTURE]文化、[ICON_FOOD]食物
-				[NEWLINE][ICON_BULLET]盟友每座沿海城市，全國+3%[ICON_FOOD]食物和[ICON_PRODUCTION]產能
+				[NEWLINE][ICON_BULLET]盟友每座沿海城市，全國+2%[ICON_FOOD]食物和[ICON_PRODUCTION]產能
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MOMBASA_FRIEND_HELP">
@@ -18809,7 +18845,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友每有一條通往城邦的[ICON_INTERNATIONAL_TRADE]國際商路，全國+5%[ICON_GOLD]金錢
-				[NEWLINE][ICON_BULLET]盟友發出[ICON_INTERNATIONAL_TRADE]國際商路的城市，其20%的[ICON_GOLD]金錢將轉化為[ICON_CULTURE]文化
+				[NEWLINE][ICON_BULLET]盟友發出[ICON_INTERNATIONAL_TRADE]國際商路的城市，其5%的[ICON_GOLD]金錢將轉化為[ICON_CULTURE]文化
 				[NEWLINE][ICON_BULLET]盟友的科研協定若因對方宣戰而中斷，將按其已投入的科研量獲得2倍獎勵
 				[NEWLINE]
 				[NEWLINE]朋友效果：
@@ -18820,7 +18856,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友每有一條通往城邦的[ICON_INTERNATIONAL_TRADE]國際商路，全國+5%[ICON_GOLD]金錢
-				[NEWLINE][ICON_BULLET]盟友發出[ICON_INTERNATIONAL_TRADE]國際商路的城市，其20%的[ICON_GOLD]金錢將轉化為[ICON_CULTURE]文化
+				[NEWLINE][ICON_BULLET]盟友發出[ICON_INTERNATIONAL_TRADE]國際商路的城市，其5%的[ICON_GOLD]金錢將轉化為[ICON_CULTURE]文化
 				[NEWLINE][ICON_BULLET]盟友的科研協定若因對方宣戰而中斷，將按其已投入的科研量獲得2倍獎勵
 			</Text>
 		</Row>
@@ -18834,7 +18870,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]其他文明計算對盟友的文化勝利進度時，盟友的累積[ICON_CULTURE]文化值額外+50%
-				[NEWLINE][ICON_BULLET]每有一個文明對盟友的影響程度為默默無聞，盟友全國+3%[ICON_PRODUCTION]產能和[ICON_FOOD]食物（上限+40%）
+				[NEWLINE][ICON_BULLET]每有一個文明對盟友的影響程度為默默無聞，盟友全國+3%[ICON_PRODUCTION]產能和[ICON_FOOD]食物（上限+25%）
 				[NEWLINE][ICON_BULLET]盟友購買城牆、軍營、城堡、軍械所、兵工廠、軍事基地時，全部存活陸軍+10經驗
 				[NEWLINE]
 				[NEWLINE]朋友效果：
@@ -18845,7 +18881,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]其他文明計算對盟友的文化勝利進度時，盟友的累積[ICON_CULTURE]文化值額外+50%
-				[NEWLINE][ICON_BULLET]每有一個文明對盟友的影響程度為默默無聞，盟友全國+3%[ICON_PRODUCTION]產能和[ICON_FOOD]食物（上限+40%）
+				[NEWLINE][ICON_BULLET]每有一個文明對盟友的影響程度為默默無聞，盟友全國+3%[ICON_PRODUCTION]產能和[ICON_FOOD]食物（上限+25%）
 				[NEWLINE][ICON_BULLET]盟友購買城牆、軍營、城堡、軍械所、兵工廠、軍事基地時，全部存活陸軍+10經驗
 			</Text>
 		</Row>
@@ -18938,18 +18974,18 @@
 		<Row Tag="TXT_KEY_CSUA_MBANZA_KONGO_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友每有一座城市，全國[ICON_PRODUCTION]軍事單位組建速度+10%
+				[NEWLINE][ICON_BULLET]盟友每有一座城市，全國[ICON_PRODUCTION]軍事單位組建速度+5%
 				[NEWLINE][ICON_BULLET]盟友每座城市額外提供4[ICON_RES_MANPOWER]人力
 				[NEWLINE][ICON_BULLET]盟友在對抗科技數量更多的文明時，每個科技數量差距+10%[ICON_STRENGTH]戰鬥力
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]朋友每有一座城市，全國[ICON_PRODUCTION]軍事單位組建速度+4%
+				[NEWLINE][ICON_BULLET]朋友每有一座城市，全國[ICON_PRODUCTION]軍事單位組建速度+2%
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MBANZA_KONGO_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友每有一座城市，全國[ICON_PRODUCTION]軍事單位組建速度+10%
+				[NEWLINE][ICON_BULLET]盟友每有一座城市，全國[ICON_PRODUCTION]軍事單位組建速度+5%
 				[NEWLINE][ICON_BULLET]盟友每座城市額外提供4[ICON_RES_MANPOWER]人力
 				[NEWLINE][ICON_BULLET]盟友在對抗科技數量更多的文明時，每個科技數量差距+10%[ICON_STRENGTH]戰鬥力
 			</Text>
@@ -18957,7 +18993,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MBANZA_KONGO_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]朋友每有一座城市，全國[ICON_PRODUCTION]軍事單位組建速度+4%
+				[NEWLINE][ICON_BULLET]朋友每有一座城市，全國[ICON_PRODUCTION]軍事單位組建速度+2%
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EUPANEL_BONUS_CSUA_ALLY">
@@ -18968,18 +19004,18 @@
 		<Row Tag="TXT_KEY_CSUA_RAGUSA_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]蓄水池、引水渠、自來水系統、醫院、污水處理廠、醫學實驗室為城市+8%[ICON_FOOD]食物
+				[NEWLINE][ICON_BULLET]蓄水池、引水渠、自來水系統、醫院、污水處理廠、醫學實驗室為城市+5%[ICON_FOOD]食物
 				[NEWLINE][ICON_BULLET]這些建築各為城市額外+2[ICON_HAPPINESS_1]本地快樂
 				[NEWLINE][ICON_BULLET]城市可以獲得的[ICON_HAPPINESS_1]本地快樂上限+20%
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]蓄水池、引水渠、自來水系統、醫院、污水處理廠、醫學實驗室為城市+3%[ICON_FOOD]食物
+				[NEWLINE][ICON_BULLET]蓄水池、引水渠、自來水系統、醫院、污水處理廠、醫學實驗室為城市+2%[ICON_FOOD]食物
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_RAGUSA_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]蓄水池、引水渠、自來水系統、醫院、污水處理廠、醫學實驗室為城市+8%[ICON_FOOD]食物
+				[NEWLINE][ICON_BULLET]蓄水池、引水渠、自來水系統、醫院、污水處理廠、醫學實驗室為城市+5%[ICON_FOOD]食物
 				[NEWLINE][ICON_BULLET]這些建築各為城市額外+2[ICON_HAPPINESS_1]本地快樂
 				[NEWLINE][ICON_BULLET]城市可以獲得的[ICON_HAPPINESS_1]本地快樂上限+20%
 			</Text>
@@ -18987,47 +19023,47 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_RAGUSA_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]蓄水池、引水渠、自來水系統、醫院、污水處理廠、醫學實驗室為城市+3%[ICON_FOOD]食物
+				[NEWLINE][ICON_BULLET]蓄水池、引水渠、自來水系統、醫院、污水處理廠、醫學實驗室為城市+2%[ICON_FOOD]食物
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_KABUL_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友的城市發出的陸地商路[ICON_GOLD]金錢+50%，若坐落於丘陵則再+50%
+				[NEWLINE][ICON_BULLET]盟友的城市發出的陸地商路[ICON_GOLD]金錢+40%，若坐落於丘陵則再+40%
 				[NEWLINE][ICON_BULLET]盟友每有一條通往其他文明的陸上國際商路，全國[ICON_CULTURE]文化和[ICON_PEACE]信仰+1%（隨時代提高）
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]朋友的城市發出的陸地商路[ICON_GOLD]金錢+20%，若坐落於丘陵則再+20%
+				[NEWLINE][ICON_BULLET]朋友的城市發出的陸地商路[ICON_GOLD]金錢+15%，若坐落於丘陵則再+15%
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_KABUL_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友的城市發出的陸地商路[ICON_GOLD]金錢+50%，若坐落於丘陵則再+50%
+				[NEWLINE][ICON_BULLET]盟友的城市發出的陸地商路[ICON_GOLD]金錢+40%，若坐落於丘陵則再+40%
 				[NEWLINE][ICON_BULLET]盟友每有一條通往其他文明的陸上國際商路，全國[ICON_CULTURE]文化和[ICON_PEACE]信仰+1%（隨時代提高）
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_KABUL_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]朋友的城市發出的陸地商路[ICON_GOLD]金錢+20%，若坐落於丘陵則再+20%
+				[NEWLINE][ICON_BULLET]朋友的城市發出的陸地商路[ICON_GOLD]金錢+15%，若坐落於丘陵則再+15%
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_MILAN_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友每有2點來自[ICON_GOLD]奢侈品的[ICON_HAPPINESS_1]快樂，全國[ICON_TOURISM]魅力和[ICON_GOLD]金錢+1%
+				[NEWLINE][ICON_BULLET]盟友每有3點來自[ICON_GOLD]奢侈品的[ICON_HAPPINESS_1]快樂，全國[ICON_TOURISM]魅力和[ICON_GOLD]金錢+1%（上限+100%）
 				[NEWLINE][ICON_BULLET]盟友的單位對抗沒有膛線科技的敵人時，受到傷害-25%
 				[NEWLINE][ICON_BULLET]盟友的工坊額外為城市提供+15%[ICON_GOLD]金錢
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]朋友每有4點來自[ICON_GOLD]奢侈品的[ICON_HAPPINESS_1]快樂，全國[ICON_TOURISM]魅力和[ICON_GOLD]金錢+1%
+				[NEWLINE][ICON_BULLET]朋友每有5點來自[ICON_GOLD]奢侈品的[ICON_HAPPINESS_1]快樂，全國[ICON_TOURISM]魅力和[ICON_GOLD]金錢+1%
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MILAN_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友每有2點來自[ICON_GOLD]奢侈品的[ICON_HAPPINESS_1]快樂，全國[ICON_TOURISM]魅力和[ICON_GOLD]金錢+1%
+				[NEWLINE][ICON_BULLET]盟友每有3點來自[ICON_GOLD]奢侈品的[ICON_HAPPINESS_1]快樂，全國[ICON_TOURISM]魅力和[ICON_GOLD]金錢+1%（上限+100%）
 				[NEWLINE][ICON_BULLET]盟友的單位對抗沒有膛線科技的敵人時，受到傷害-25%
 				[NEWLINE][ICON_BULLET]盟友的工坊額外為城市提供+15%[ICON_GOLD]金錢
 			</Text>
@@ -19035,7 +19071,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MILAN_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]朋友每有4點來自[ICON_GOLD]奢侈品的[ICON_HAPPINESS_1]快樂，全國[ICON_TOURISM]魅力和[ICON_GOLD]金錢+1%
+				[NEWLINE][ICON_BULLET]朋友每有5點來自[ICON_GOLD]奢侈品的[ICON_HAPPINESS_1]快樂，全國[ICON_TOURISM]魅力和[ICON_GOLD]金錢+1%
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EUPANEL_CSUA_UNIT_DAMAGE_REDUCTION_SP">
@@ -19069,8 +19105,8 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友每有1[ICON_INTERNATIONAL_TRADE]商路上限，陸地商路距離+10%
-				[NEWLINE][ICON_BULLET]盟友通往非鄰國的[ICON_INTERNATIONAL_TRADE]商路，+100%[ICON_GOLD]金錢
-				[NEWLINE][ICON_BULLET]盟友既未發出也未接收[ICON_INTERNATIONAL_TRADE]國際商路的城市，+20%[ICON_CULTURE]文化、[ICON_PEACE]信仰
+				[NEWLINE][ICON_BULLET]盟友通往非鄰國的[ICON_INTERNATIONAL_TRADE]商路，+50%[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]盟友既未發出也未接收[ICON_INTERNATIONAL_TRADE]國際商路的城市，+10%[ICON_CULTURE]文化、[ICON_PEACE]信仰
 				[NEWLINE]
 				[NEWLINE]朋友效果：
 				[NEWLINE][ICON_BULLET]朋友每有1[ICON_INTERNATIONAL_TRADE]商路上限，陸地商路距離+4%
@@ -19080,8 +19116,8 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友每有1[ICON_INTERNATIONAL_TRADE]商路上限，陸地商路距離+10%
-				[NEWLINE][ICON_BULLET]盟友通往非鄰國的[ICON_INTERNATIONAL_TRADE]商路，+100%[ICON_GOLD]金錢
-				[NEWLINE][ICON_BULLET]盟友既未發出也未接收[ICON_INTERNATIONAL_TRADE]國際商路的城市，+20%[ICON_CULTURE]文化、[ICON_PEACE]信仰
+				[NEWLINE][ICON_BULLET]盟友通往非鄰國的[ICON_INTERNATIONAL_TRADE]商路，+50%[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]盟友既未發出也未接收[ICON_INTERNATIONAL_TRADE]國際商路的城市，+10%[ICON_CULTURE]文化、[ICON_PEACE]信仰
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_KYZYL_FRIEND_HELP">
@@ -19190,7 +19226,7 @@
 			<Text>以城邦名義譴責</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_DENOUNCE_TT">
-			<Text>消耗 {1_Num} [ICON_AID_POINT]援建點數，讓該城邦譴責一個你已經譴責的文明。[NEWLINE][ICON_BULLET]目標對所有城邦的影響力下降5%[NEWLINE][ICON_BULLET]只能用在你已經公開譴責的文明上</Text>
+			<Text>讓該城邦譴責一個你已經譴責的文明。消耗的[ICON_AID_POINT]援建點數取決於目標與該城邦的[ICON_INFLUENCE]影響力：目標影響力高於你時加價，低於你時減價（與現有折扣疊加後，總修正幅度在-50%到+100%之間）。[NEWLINE][ICON_BULLET]目標對所有城邦的影響力下降{2_Num}%[NEWLINE][ICON_BULLET]只能用在你已經公開譴責的文明上</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_PEACE">
 			<Text>請城邦斡旋協議停戰</Text>
@@ -19213,30 +19249,18 @@
 		<Row Tag="TXT_KEY_AID_CHOICE_DENOUNCE_TITLE">
 			<Text>選擇譴責目標</Text>
 		</Row>
+		<Row Tag="TXT_KEY_AID_CHOICE_DENOUNCE_COST_HINT">
+			<Text>實際花費取決於目標與該城邦的影響力，見各文明後的標註</Text>
+		</Row>
+		<Row Tag="TXT_KEY_AID_CHOICE_DENOUNCE_COST_ITEM">
+			<Text>{1_Str}（{2_Num}[ICON_AID_POINT]）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_AID_CHOICE_DENOUNCE_INSUFFICIENT">
+			<Text>需要 {1_Num} [ICON_AID_POINT]援建點數，你只有 {2_Num} 點</Text>
+		</Row>
 		<Row Tag="TXT_KEY_AID_CHOICE_PEACE_TITLE">
 			<Text>選擇協議停戰對象</Text>
 		</Row>
-		<Replace Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED">
-			<Text>{1}對你進行了譴責，你的國際影響力大幅下降了。</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED">
-			<Text>被城邦譴責</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_ACTOR">
-			<Text>你讓{1}譴責了{2}，{2}對所有城邦的影響力下降了5%。</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_ACTOR">
-			<Text>城邦譴責</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_THIRD">
-			<Text>{1}譴責了{2}，{2}對所有城邦的影響力下降了5%。</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_THIRD">
-			<Text>城邦譴責</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_SPY">
-			<Text>[NEWLINE]根據情報分析，此次譴責是受了{1}的脅迫。</Text>
-		</Replace>
 		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_PERMANENT_VOTE">
 			<Text>你在{1}購買了一個永久世界議會席位，聯合國投票永久 +1。</Text>
 		</Row>
@@ -19513,6 +19537,9 @@
 		<Row Tag="TXT_KEY_POP_CSTATE_BUYOUT_DISABLED_AID_TT">
 			<Text>你可以花費{1_BuyoutCost}[ICON_GOLD]金錢和 {2_AidPoints} [ICON_AID_POINT]援建點數來和城邦聯姻，使城邦及其所有單位成為你文明的一部分。這不會像征服城邦那樣帶來外交和不滿度懲罰，但是會失去城邦的獎勵和城邦在聯合國投給你的選票。[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]你需要在該城邦累積 {2_AidPoints} [ICON_AID_POINT]援建點數才能吞併該城邦，目前只有 {3_HavePoints} 點。[ENDCOLOR]</Text>
 		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_BUYOUT_DISABLED_AID_REQUIRED_TT">
+			<Text>[NEWLINE][COLOR_WARNING_TEXT]您還需要在該城邦累積 {1_AidPoints} [ICON_AID_POINT]援建點數才能吞併該城邦，目前有 {2_HavePoints} 點。[ENDCOLOR]</Text>
+		</Row>
 		<Row Tag="TXT_KEY_DEMOGRAPHICS_FULL_RANK_BUTTON">
 			<Text>完整排名</Text>
 		</Row>
@@ -19545,6 +19572,18 @@
 		</Row>
 		<Row Tag="TXT_KEY_RESOLUTION_IMO_HELP">
 			<Text>所有文明的海洋國際商路額外+20%[ICON_GOLD]金錢（與海運本身的加成疊加）。城邦、野蠻人以及分數低於平均值的文明不能劫掠商船，即使處於戰爭狀態。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESOLUTION_NON_ALIGNED_MOVEMENT">
+			<Text>不結盟運動</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESOLUTION_NON_ALIGNED_MOVEMENT_HELP">
+			<Text>不結盟運動主張各國不加入任何軍事集團，拒絕被大國裹挾。[NEWLINE][NEWLINE]如果決議通過，所有城邦成為盟友所需的[ICON_INFLUENCE]影響力下限提高30%；所有文明對城邦的[ICON_INFLUENCE]影響力下降速度提高25%。[NEWLINE][NEWLINE]廢除該決議後，上述效果消失。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESOLUTION_DIPLOMATIC_ISOLATION">
+			<Text>外交孤立</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESOLUTION_DIPLOMATIC_ISOLATION_HELP">
+			<Text>針對一個主要文明。決議生效期間，該文明每次被城邦譴責時，其[ICON_INFLUENCE]影響力損失比例額外提高2個百分點（例如3%變為5%）；該文明成為城邦盟友所需的[ICON_INFLUENCE]影響力門檻提高10%。[NEWLINE][NEWLINE]廢除該決議後，上述效果消失。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_WORLD_BANK_INTEREST">
 			<Text>世界銀行支付了 [ICON_GOLD]+{1_Num} 的國庫利息。</Text>
@@ -19614,6 +19653,12 @@
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_8_HELP">
 			<Text>2026.12.14 SPv11.0[NEWLINE]一.bug修復[NEWLINE]1.修復了連續讀檔/SL會壞檔的問題[NEWLINE]2.現在在軍事城邦指定贈送精英單位後，其他軍事城邦不會提前贈送無獎勵的該單位了[NEWLINE]3.修復了部分文本為英文的bug[NEWLINE]4.修復了部分顯卡踩遺跡後遺跡模型不消失、城市移除地貌貼圖不更新的問題[NEWLINE]5.修復了部分衍生模組開局選項異常的問題[NEWLINE]6.修復了部分情況下地塊價值估算異常的問題[NEWLINE]二.快樂系統修改[NEWLINE]1.城市名稱條下方新增城市本地快樂詳情界面[NEWLINE]2.新增數個來源的本地不滿，大幅提高後期本地快樂壓力：[NEWLINE]a.宗教動盪：只在有主流宗教的城市產生，數值為非主流宗教信眾人數x非主流宗教數量x15%[NEWLINE]b.階級分化：只在同時有地塊人口和專家人口的直轄城市產生，數值為非專家人口x非失業專家人口/總人口x時代x10%[NEWLINE]c.崗位不足：每個失業人口+1本地不滿[NEWLINE]d.族裔衝突，只在獲得國際移民的直轄城市產生，國際移民進入城市的15個回合內，會增加城市的本地不滿，數值為當前起效的國際移民數量x城市人口總數x10%[NEWLINE]三.宗教建築重構[NEWLINE]1.所有宗教建築的初始價格統一為200信仰，基礎產出統一為1快樂1信仰1文化[NEWLINE]2.修道院額外效果為：本城市偉人點數+25%，本城市藝術家+1信仰[NEWLINE]3.宗教裁判所額外效果為：本城市每個宗教+2信仰，城市因為宗教動盪產生的不滿減半[NEWLINE]4.佛塔額外效果為：本城市階級分化產生的本地不滿 -40%[NEWLINE]5.大教堂額外效果為：黃金時代長度+3%[NEWLINE]6.清真寺額外效果為：本城市族裔衝突產生的本地不滿 -50%[NEWLINE]四.零星變動[NEWLINE]1.新增神系信條：母親河，沿河城市+1食物+1信仰，沿河地塊+1金錢[NEWLINE]2.新增神系信條：山神廟林，森林地塊+1信仰，鋸木廠-1信仰+2金錢[NEWLINE]3.維騰貝格UA增強：購買信條次數上限調整為4，每次購買價格x10[NEWLINE]4.優化了64位補丁下的遊戲性能[NEWLINE]五.sp64helper更新[NEWLINE]1.新增高級設置和日誌變動按鈕[NEWLINE]2.現在默認安裝的64位補丁不再連續寫入大量日誌的轉存儲文件[NEWLINE]3.建議更新前完整刪除Logs、SP64和兩個緩存文件夾[NEWLINE]4.啟動前請打開sp64helper確認補丁狀態為開啟/關閉而不是部分開啟[NEWLINE]5.部分修復了sp64helper會被某些殺毒軟件禁用的問題</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_9">
+			<Text>V11.1 更新說明</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_9_HELP">
+			<Text>2026.12.26 SPv11.1[NEWLINE]一.城邦UA削弱[NEWLINE]數值類城邦UA大幅削弱，產出轉化類城邦UA的轉化來源不再計入來自城邦UA的百分比加成。[NEWLINE]二.AI城邦策略增強[NEWLINE]對AI的資源使用傾向上進行了調整，現在AI會更積極地爭奪城邦，降低了AI使用譴責的頻率，城邦譴責的點數花費提高到25.[NEWLINE]三.降低贊助政策權重[NEWLINE]新增了全局的每回合影響力，以削減贊助的每回合影響力的獨一性，具體見下：[NEWLINE]1.商業型城邦新增：有商路通往該城邦的文明，每回合對其影響力+1[NEWLINE]2.海洋型城邦新增：新城市建立10回合內，每回合對其影響力+1（只刷新回合計時，不累加影響力或者回合數）[NEWLINE]3.宗教型城邦新增：主流宗教與該城邦相同的文明，每回合對其影響力+1[NEWLINE]4.軍事型城邦新增：該城邦畏懼的文明，每回合對其影響力+1[NEWLINE]5.文化型城邦新增：解鎖新政策的5回合內，每回合對其影響力+1[NEWLINE]四.重新啟用新版本增加的城邦任務[NEWLINE]五.bug修復[NEWLINE]1.修復了部分UI和文本錯誤[NEWLINE]2.對非環繞地圖提高兼容性[NEWLINE]3.修復了部分情況下羅馬和奧地利UA失效的問題[NEWLINE]4.修復了解放城邦可能導致的閃退bug</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_QUEST_CONTEST_WORLD_WONDERS">
 			<Text>{3_MinorCivName:textkey}的民眾渴望親眼見證人類文明的宏偉造物，以此作為評斷一個民族智慧的標尺。誰能在{2_TurnsDuration}回合內建成最多的[ICON_GOLDEN_AGE]世界奇觀，便能獲得他們的[ICON_INFLUENCE]友誼與豐厚的賞金。[COLOR_POSITIVE_TEXT]剩餘{1_TurnsRemaining}回合。[ENDCOLOR]</Text>
@@ -20001,6 +20046,42 @@
 		</Replace>
 		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER">
 			<Text>我們兩國之間的貿易還有很大潛力。簽下這份貿易協定，雙方的國際商路都能獲得更多金錢。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_AFRAID_1">
+			<Text>軍事對抗並非唯一的溝通語言。我提議建立一份貿易協定：穩定的商路與可預期的關稅，能為我們創造雙贏的交換。坦白說，維持經濟上的聯繫也是我尋求安全感的一種方式。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_AFRAID_2">
+			<Text>你的強大賦予了你極高的選擇權。而我所做的，是提供一份體面的貿易方案——它能建立起一條非軍事的紐帶。這對我的生存至關重要，對你的繁榮亦有裨益。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_AFRAID_3">
+			<Text>我不願讓我們的關係僅僅局限於軍備競賽。一份公平且長期的貿易協定，讓我們能在無需兵戎相見的前提下各取所需。請務必認真考慮這份方案。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_FRIENDLY_1">
+			<Text>友誼不應只停留在言辭中，更應體現在實實在在的成果裡。一份貿易協定能讓兩國的商人和工匠都從中獲益——那是我們共同未來的具體藍圖。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_FRIENDLY_2">
+			<Text>朋友之間最好的互動是彼此成就。我提議：你的資源對接我的市場，你的技藝融入我的渠道。讓繁榮成為我們關係的基石，而非僅僅是美好的祝願。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_FRIENDLY_3">
+			<Text>為了讓我們的合作更進一步，貿易協定正是最佳的答案。它讓兩國的利益深度交織，使和平不再僅僅是一種選擇，而變成了一種必然的需求。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_NEUTRAL_1">
+			<Text>這是一份標準的、互惠的貿易協定。你有我需要的，我有你渴求的。將交換固定下來對雙方來說都是更高效的做法。若有興趣，我們可以進入具體條款。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_NEUTRAL_2">
+			<Text>我不打算把這份協議包裝成複雜的友誼象徵。它只是為了降低壁壘、穩定商路並確保雙贏——這對我們兩國都有好處。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_NEUTRAL_3">
+			<Text>貿易往往比對抗更具性價比。我提議簽署這份協定，將商業關係建立在明確的規則之上。不需要額外的熱情，只需要雙方嚴格遵守條款。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_HOSTILE_1">
+			<Text>我不喜歡你，但你的市場極具價值。這份貿易協定嚴格限定在商業範疇內，不帶任何政治暗示——它能讓雙方拿到所需物資。這不是和解，只是一筆雙贏的賬。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_HOSTILE_2">
+			<Text>打壓與貿易並不矛盾。我提議一份條款清晰、邊界明確的協議：誰也別想從中讀出友誼的意味。你拿走你的，我拿走我的。剩下的，我們繼續各懷戒心。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_HOSTILE_3">
+			<Text>別誤會：提出貿易協定並非因為我對你放鬆了警惕。恰恰相反，我認為將經濟聯繫擺在明面上，比讓走私和猜忌填補空白要高效得多。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_MISC_PLAYERS_SIGN_TRADE_AGREEMENT">
 			<Text>{1}與{2}簽訂了貿易協定！</Text>

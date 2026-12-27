@@ -642,6 +642,7 @@ function OnDisplay()
 	local iBuyoutCost = pPlayer:GetBuyoutCost(iActivePlayer);
 	local iAnnexAidCost = pActivePlayer:GetAidPointCost(AidPointActionTypes.AID_POINT_ACTION_ANNEX_CITY_STATE);
 	local iAnnexAidPoints = pPlayer:GetEconomicAidPoints(iActivePlayer);
+	local bAnnexAidShort = iAnnexAidCost > 0 and iAnnexAidPoints < iAnnexAidCost
 	local strButtonLabel = Locale.ConvertTextKey( "TXT_KEY_POP_CSTATE_BUYOUT");
 	local strToolTip = Locale.ConvertTextKey( "TXT_KEY_POP_CSTATE_BUYOUT_TT", iBuyoutCost, iAnnexAidCost );
 	if (pPlayer:CanMajorBuyout(iActivePlayer) and not bWar) then
@@ -653,12 +654,18 @@ function OnDisplay()
 			strToolTip = Locale.ConvertTextKey("TXT_KEY_POP_CSTATE_BUYOUT_DISABLED_TT", GameDefines.MINOR_CIV_BUYOUT_TURNS, iBuyoutCost);
 		elseif (pPlayer:GetAlliedTurns() < GameDefines.MINOR_CIV_BUYOUT_TURNS) then
 			strToolTip = Locale.ConvertTextKey("TXT_KEY_POP_CSTATE_BUYOUT_DISABLED_ALLY_TT", GameDefines.MINOR_CIV_BUYOUT_TURNS, pPlayer:GetAlliedTurns(), iBuyoutCost);
-		elseif (iAnnexAidCost > 0 and iAnnexAidPoints < iAnnexAidCost) then
+		elseif bAnnexAidShort then
 			-- Everything else is satisfied and only the aid points are short: say exactly that,
 			-- instead of falling through to the generic "must be allied for N turns" text.
 			strToolTip = Locale.ConvertTextKey("TXT_KEY_POP_CSTATE_BUYOUT_DISABLED_AID_TT", iBuyoutCost, iAnnexAidCost, iAnnexAidPoints);
 		else
 			strToolTip = Locale.ConvertTextKey("TXT_KEY_POP_CSTATE_BUYOUT_DISABLED_TT", GameDefines.MINOR_CIV_BUYOUT_TURNS, iBuyoutCost);
+		end
+		-- The base-game disabled tooltips only talk about alliance turns and Gold. When the
+		-- button is locked by one of those, still state the additional aid-point shortfall.
+		if (bAnnexAidShort and (pPlayer:GetAlly() ~= iActivePlayer
+			or pPlayer:GetAlliedTurns() < GameDefines.MINOR_CIV_BUYOUT_TURNS)) then
+			strToolTip = strToolTip .. Locale.ConvertTextKey("TXT_KEY_POP_CSTATE_BUYOUT_DISABLED_AID_REQUIRED_TT", iAnnexAidCost, iAnnexAidPoints);
 		end
 		--antonjs: todo: disable button entirely, in case bWar doesn't update in time for the callback to disallow buyout in wartime
 		Controls.BuyoutButton:SetHide(false);
@@ -963,6 +970,7 @@ local function GetAidSpendRow(action, pPlayer, pActivePlayer, iActivePlayer, iPo
 		sTT = Locale.Lookup(action.HelpTag, iCost, iTurns)
 	elseif (sType == "AID_POINT_ACTION_DENOUNCE") then
 		local bAny = false
+		local bAffordable = false
 		local iMinorTeam = pPlayer:GetTeam()
 		for i = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
 			if (i ~= iActivePlayer and Players[i]:IsAlive() and pActivePlayer:IsDenouncedPlayer(i)
@@ -971,10 +979,23 @@ local function GetAidSpendRow(action, pPlayer, pActivePlayer, iActivePlayer, iPo
 				-- Skip targets still on the (target, city-state) cooldown
 				and Game.CanMinorCivDenounceWithAidPoints(iActivePlayer, g_iMinorCivID, i)) then
 				bAny = true
-				break
+				-- The price depends on the target's influence relative to ours: check every candidate.
+				if (iPoints >= Game.GetMinorCivDenounceAidPointCost(iActivePlayer, g_iMinorCivID, i)) then
+					bAffordable = true
+					break
+				end
 			end
 		end
 		bVisible = (bVisible and bAny)
+		bEnabled = bAffordable
+		-- No single price on the row: the actual cost is target-dependent and shown in the picker.
+		sText = Locale.Lookup(action.TextTag)
+		-- The influence loss is era-scaled: keep the action tooltip in sync with the current share.
+		local iLossPercent = 5
+		if Game.GetMinorCivDenounceInfluenceLossPercent ~= nil then
+			iLossPercent = Game.GetMinorCivDenounceInfluenceLossPercent()
+		end
+		sTT = Locale.Lookup(action.HelpTag, iCost, iLossPercent)
 	elseif (sType == "AID_POINT_ACTION_PEACE") then
 		local bAny = false
 		local iMinorTeam = pPlayer:GetTeam()
