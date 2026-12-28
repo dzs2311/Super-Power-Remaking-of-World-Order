@@ -69,6 +69,7 @@ AssignStartingPlots = {};
 -- draws a narrow river channel through the tile centre with land banks.
 -- Deterministic (no random), same on every client.
 SP_GreatRiversPlaced = SP_GreatRiversPlaced or false;
+SP_GreatRiverUpstreamPlots = SP_GreatRiverUpstreamPlots or {};
 function SP_PlaceGreatRivers()
 	print("SP_GR: enter");
 	if SP_GreatRiversPlaced then
@@ -189,6 +190,8 @@ function SP_PlaceGreatRivers()
 	-- by the three plots that meet there, including across the map wrap seam.
 	local incoming, edgesAt, outlets = {}, {}, {};
 	local waterSize = {};
+	-- A wide-water mouth: small ponds/lakes are not a destination for a Great River.
+	local kMinMouthWater = 20;
 	local function waterBodySize(p)
 		local k = key(p);
 		if waterSize[k] then return waterSize[k] end
@@ -233,9 +236,9 @@ function SP_PlaceGreatRivers()
 			if candidates[k] then
 				edgesAt[k] = edgesAt[k] or {};
 				edgesAt[k][edge] = true;
-				-- A mouth must be a downstream stock vertex on a real shoreline.
-				-- Water components of fewer than eight tiles are not a destination.
-				if toward:IsWater() and waterBodySize(toward) >= 8 then
+				-- A mouth must be a downstream stock vertex on a real shoreline
+				-- with a wide water body (at least kMinMouthWater tiles).
+				if toward:IsWater() and waterBodySize(toward) >= kMinMouthWater then
 					edge.water = toward;
 					outlets[k] = outlets[k] or {};
 					outlets[k][#outlets[k] + 1] = edge;
@@ -271,7 +274,10 @@ function SP_PlaceGreatRivers()
 			if not usedEdge[up] then
 				local usedOwner = used[key(up.owner)];
 				local usedOther = used[key(up.other)];
-				if not usedOwner and not usedOther then
+				-- The upstream source must be a real thin river, not a city plot.
+				if not usedOwner and not usedOther
+				   and not up.owner:IsCity() and not up.other:IsCity()
+				   and up.owner:GetOwner() == -1 and up.other:GetOwner() == -1 then
 					return up;
 				end
 			end
@@ -466,6 +472,11 @@ function SP_PlaceGreatRivers()
 			local source = c.trace.source;
 			sourceBanks[key(source.owner)] = true;
 			sourceBanks[key(source.other)] = true;
+			-- Keep city-states off the upstream endpoint and both banks of the
+			-- thin-river source, so the upstream stays a thin river in play.
+			SP_GreatRiverUpstreamPlots[key(c.chain[#c.chain])] = true;
+			SP_GreatRiverUpstreamPlots[key(source.owner)] = true;
+			SP_GreatRiverUpstreamPlots[key(source.other)] = true;
 			chains = chains + 1;
 			local up = c.chain[#c.chain];
 			local water = c.trace.outlet;
@@ -7172,6 +7183,9 @@ function AssignStartingPlots:CanPlaceCityStateAt(x, y, area_ID, force_it, ignore
 	end
 	local plotType = plot:GetPlotType()
 	if plotType == PlotTypes.PLOT_OCEAN or plotType == PlotTypes.PLOT_MOUNTAIN then
+		return false
+	end
+	if SP_GreatRiverUpstreamPlots and SP_GreatRiverUpstreamPlots[x + y * iW] then
 		return false
 	end
 	local terrainType = plot:GetTerrainType()
