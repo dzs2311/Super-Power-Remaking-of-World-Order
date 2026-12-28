@@ -264,15 +264,14 @@ function SP_PlaceGreatRivers()
 		if d == DirectionTypes.DIRECTION_NORTHEAST and a:IsNEOfRiver() then return true end
 		return false;
 	end
-	-- A valid Great River must still have a stock river upstream. If that edge
-	-- touches this chain we can preserve just it while removing converted edges;
-	-- if both its plots stay outside the chain it survives on its own.
+	-- The inlet is a corner. Both banks of its upstream edge must
+	-- remain outside the chain so no Great River plot owns a thin edge.
 	local function stockSourceAt(edge, used, usedEdge)
 		for _, up in ipairs(incoming[edge.from] or {}) do
 			if not usedEdge[up] then
 				local usedOwner = used[key(up.owner)];
 				local usedOther = used[key(up.other)];
-				if not (usedOwner and usedOther) then
+				if not usedOwner and not usedOther then
 					return up;
 				end
 			end
@@ -431,12 +430,12 @@ function SP_PlaceGreatRivers()
 	print("SP_GR: best chains=" .. table.concat(topChains, ","));
 	local chains = 0;
 	local chosenKey = {};
-	local preservedRiver = {};
+	local sourceBanks = {};
 	for _, c in ipairs(chainCands) do
 		if chains >= maxChains then break end
 		local fits = true;
 		for _, p in ipairs(c.chain) do
-			if chosenKey[key(p)] then
+			if chosenKey[key(p)] or sourceBanks[key(p)] then
 				fits = false;
 				break;
 			end
@@ -465,7 +464,8 @@ function SP_PlaceGreatRivers()
 				chosen[#chosen + 1] = p;
 			end
 			local source = c.trace.source;
-			preservedRiver[key(source.owner) .. ":" .. source.riverBit] = true;
+			sourceBanks[key(source.owner)] = true;
+			sourceBanks[key(source.other)] = true;
 			chains = chains + 1;
 			local up = c.chain[#c.chain];
 			local water = c.trace.outlet;
@@ -478,16 +478,11 @@ function SP_PlaceGreatRivers()
 	print("SP_GR: chosen=" .. #chosen .. " grounds=" .. chains .. " min=" .. minChain ..
 	      " branches=0 policy=single-stem-stock-source");
 	local chosenSet = {};
-	local function keepRiverEdge(p, bit)
-		return preservedRiver[key(p) .. ":" .. bit] == true;
-	end
 	for _, p in ipairs(chosen) do
 		chosenSet[key(p)] = true;
-		-- Replace converted edges by the centre channel, but keep the single
-		-- verified stock edge that continues upstream from this chain.
-		if not keepRiverEdge(p, 1) then p:SetWOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION) end
-		if not keepRiverEdge(p, 2) then p:SetNWOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION) end
-		if not keepRiverEdge(p, 4) then p:SetNEOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION) end
+		p:SetWOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION)
+		p:SetNWOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION)
+		p:SetNEOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION)
 		p:SetFeatureType(-1, -1);
 		p:SetImprovementType(-1);
 		p:SetRouteType(-1);
@@ -500,19 +495,19 @@ function SP_PlaceGreatRivers()
 			if q then
 				if q:IsWOfRiver() then
 					local a = Map.PlotDirection(x, y, DirectionTypes.DIRECTION_EAST);
-					if a and chosenSet[key(a)] and not keepRiverEdge(q, 1) then
+					if a and chosenSet[key(a)] then
 						q:SetWOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION);
 					end
 				end
 				if q:IsNWOfRiver() then
 					local a = Map.PlotDirection(x, y, DirectionTypes.DIRECTION_SOUTHEAST);
-					if a and chosenSet[key(a)] and not keepRiverEdge(q, 2) then
+					if a and chosenSet[key(a)] then
 						q:SetNWOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION);
 					end
 				end
 				if q:IsNEOfRiver() then
 					local a = Map.PlotDirection(x, y, DirectionTypes.DIRECTION_SOUTHWEST);
-					if a and chosenSet[key(a)] and not keepRiverEdge(q, 4) then
+					if a and chosenSet[key(a)] then
 						q:SetNEOfRiver(false, FlowDirectionTypes.NO_FLOWDIRECTION);
 					end
 				end
