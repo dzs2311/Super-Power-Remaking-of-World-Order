@@ -596,12 +596,27 @@ function AddFeatures()
 	end
 end
 
+-- Great River plots are land with a water channel. Ships can enter them, so a
+-- goody hut there would be consumed by a passing ship and needlessly rebuild
+-- the river's decal layer. Keep goodies off those plots.
+local SP_GREAT_RIVER_FEATURE_ID = nil;
+for feature in GameInfo.Features() do
+	if feature.Type == "FEATURE_SP_GREAT_RIVER" then
+		SP_GREAT_RIVER_FEATURE_ID = feature.ID;
+		break;
+	end
+end
+
 function CanPlaceGoodyAt(improvement, plot)
 
 	local improvementID = improvement.ID;
 	local NO_TEAM = -1;
 	local NO_RESOURCE = -1;
 	local NO_IMPROVEMENT = -1;
+
+	if (SP_GREAT_RIVER_FEATURE_ID ~= nil and plot:GetFeatureType() == SP_GREAT_RIVER_FEATURE_ID) then
+		return false;
+	end
 	
 	if (not plot:CanHaveImprovement(improvementID, NO_TEAM)) then
 		return false;

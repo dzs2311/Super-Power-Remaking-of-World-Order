@@ -426,11 +426,6 @@ Some Imgaes and Visual Elements are from the game: ACE Combat (published by Namc
       <Action>
         <Set>OnModActivated</Set>
         <Type>UpdateDatabase</Type>
-        <FileName>Gameplay/SQL/Terrian/SP_GreatRiver.sql</FileName>
-      </Action>
-      <Action>
-        <Set>OnModActivated</Set>
-        <Type>UpdateDatabase</Type>
         <FileName>Gameplay/SQL/Units/Unit_ScalingFromOwnedImprovements_DML.sql</FileName>
       </Action>
       <Action>
@@ -743,10 +738,6 @@ Some Imgaes and Visual Elements are from the game: ACE Combat (published by Namc
     <Content Include="Gameplay/Lua/SPInit.lua">
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
-    </Content>
-    <Content Include="Gameplay/Lua/GreatRiverLocator.lua">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
     <Content Include="Gameplay/Lua/AI/NewHandicap.lua">
       <SubType>Lua</SubType>
@@ -1169,10 +1160,6 @@ Some Imgaes and Visual Elements are from the game: ACE Combat (published by Namc
       <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
     <Content Include="Gameplay\SQL\Terrian\HandicapInfo_Goodies.sql">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>False</ImportIntoVFS>
-    </Content>
-    <Content Include="Gameplay\SQL\Terrian\SP_GreatRiver.sql">
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
