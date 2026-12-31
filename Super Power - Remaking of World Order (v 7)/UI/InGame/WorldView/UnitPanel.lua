@@ -1306,7 +1306,7 @@ function TipHandler(control)
 	end
 
 	-- Feature data
-	local iFeature = unit:GetPlot():GetFeatureType();
+	local iFeature = pPlot:GetFeatureType();
 	local pFeature = GameInfo.Features[iFeature];
 	local strFeatureType;
 	if (pFeature) then
@@ -2105,6 +2105,16 @@ function TipHandler(control)
 		local key = #riverSites > 1 and "TXT_KEY_SPGR_BANK_PICK" or "TXT_KEY_SPGR_BANK_SINGLE"
 		strToolTip = strToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey(key)
 		if #riverSites > 1 then strBuildTurnsString = "" end
+		-- Show each legal target, including the current bank for repairs.
+		for _, index in ipairs(riverSites) do
+			local site = Map.GetPlotByIndex(index)
+			local existing = site:GetRevealedImprovementType(iActiveTeam, false)
+			local old = existing >= 0 and GameInfo.Improvements[existing]
+			local label = Locale.ConvertTextKey("TXT_KEY_SPGR_SITE") .. " (" .. site:GetX() .. ", " .. site:GetY() .. ")"
+			if old then label = label .. "  " .. Locale.ConvertTextKey(old.Description) end
+			if old and pImprovement then label = label .. " > " .. Locale.ConvertTextKey(pImprovement.Description) end
+			strToolTip = strToolTip .. "[NEWLINE][ICON_BULLET]" .. label
+		end
 	end
 	if (strToolTip and strToolTip ~= "") then
 		tipControlTable.UnitActionHelp:SetText(strToolTip);

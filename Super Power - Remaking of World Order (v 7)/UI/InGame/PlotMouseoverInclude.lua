@@ -258,6 +258,12 @@ function GetImprovementString(plot)
 		end
 		local convertedKey = GetImprovementText(iImprovementType);	
 		improvementStr = improvementStr .. convertedKey;
+		local info = GameInfo.Improvements[iImprovementType]
+		if info and info.Civilopedia == "TXT_KEY_" .. info.Type .. "_PEDIA" and
+			(info.Type == "IMPROVEMENT_SP_FERRY" or info.GreatRiverBridge == true or info.GreatRiverBridge == 1) then
+			local tag = plot:IsImprovementPillaged() and "TXT_KEY_SPGR_DAMAGED" or ("TXT_KEY_" .. info.Type .. "_ROLL")
+			improvementStr = improvementStr .. "[NEWLINE]" .. Memoize_LocaleLookup(tag)
+		end
 		if plot:IsImprovementPillaged() then
 			improvementStr = improvementStr .." " .. Memoize_LocaleLookup("TXT_KEY_PLOTROLL_PILLAGED")
 		else
