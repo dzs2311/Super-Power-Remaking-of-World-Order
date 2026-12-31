@@ -211,6 +211,38 @@ end
 --------------------------------------------------------------------------------
 -- Refresh unit actions
 --------------------------------------------------------------------------------
+-- Use the normal build buttons. The DLL owns legality and rechecks the target on execution.
+local function RiverBuildTargets(unit, action, cache)
+	if not unit or not action or action.SubType ~= ActionSubTypes.ACTIONSUBTYPE_BUILD then return end
+	local build = GameInfo.Builds[action.MissionData]
+	if not build then return end
+	local imp = build.ImprovementType and GameInfo.Improvements[build.ImprovementType]
+	if not (build.Repair == true or build.Repair == 1 or (imp and
+		(imp.GreatRiverBridge == 1 or imp.GreatRiverBridge == true or imp.GreatRiverFerry == 1 or imp.GreatRiverFerry == true))) then return end
+	cache = cache or {}
+	if not cache.plots then
+		cache.plots = {}
+		local river = GameInfoTypes.FEATURE_SP_GREAT_RIVER
+		local bank = unit:GetPlot()
+		if not river or not bank or bank:GetFeatureType() == river or bank:IsWater() then return end
+		cache.bank = bank
+		for d = 0, 5 do
+			local p = Map.PlotDirection(bank:GetX(), bank:GetY(), d)
+			if p and p:GetFeatureType() == river then cache.plots[#cache.plots + 1] = p end
+		end
+	end
+	local bank = cache.bank
+	local sites = {}
+	for _, p in ipairs(cache.plots) do
+		if unit:CanBuild(p, build.ID, 0, 1, 1) then
+			sites[#sites + 1] = p:GetPlotIndex()
+		end
+	end
+	if #sites == 0 then return end
+	if unit:CanBuild(bank, build.ID, 0, 1) then sites[#sites + 1] = bank:GetPlotIndex() end
+	return sites
+end
+
 function UpdateUnitActions(unit)
 
 	g_PrimaryIM:ResetInstances();
@@ -283,6 +315,7 @@ function UpdateUnitActions(unit)
 	-- SP64: one batch test instead of a Game.CanHandleAction call per action for every selection change
 	-- (the engine's interface state is read once per batch). Falls back to the per-action call on a DLL
 	-- without Game.CanHandleActions.
+	local riverCache = {}
 	local actionsCould, actionsNow;
 	if (Game.CanHandleActions ~= nil) then
 		actionsCould = Game.CanHandleActions(nil, true);
@@ -331,7 +364,8 @@ function UpdateUnitActions(unit)
 		end
 
 		-- test CanHandleAction w/ visible flag (ie COULD train if ... )
-		if (bShowActionButton and action.Visible and CanHandleActionCould(iAction))
+		local riverSites = bShowActionButton and action.Visible and RiverBuildTargets(unit, action, riverCache)
+		if (bShowActionButton and action.Visible and (riverSites or CanHandleActionCould(iAction)))
 		then
 			local instance;
 			local extraXOffset = 0;
@@ -393,7 +427,7 @@ function UpdateUnitActions(unit)
 			end
 
 			-- test w/o visible flag (ie can train right now)
-			if not CanHandleActionNow(iAction) then
+			if not riverSites and not CanHandleActionNow(iAction) then
 				bDisabled = true;
 				instance.UnitActionButton:SetAlpha(0.4);
 				instance.UnitActionButton:SetDisabled(true);
@@ -647,8 +681,10 @@ function UpdateUnitActions(unit)
 		local thisBuild = GameInfo.Builds[buildType];
 		--print("thisBuild.Type:"..tostring(thisBuild.Type));
 		local civilianUnitStr = Locale.ConvertTextKey(thisBuild.Description);
-		local iTurnsLeft = unit:GetPlot():GetBuildTurnsLeft(buildType, Game.GetActivePlayer(), 0, 0) + 1;
-		local iTurnsTotal = unit:GetPlot():GetBuildTurnsTotal(buildType);
+		local targetIndex = unit:GetBuildType(1)
+		local site = targetIndex >= 0 and Map.GetPlotByIndex(targetIndex) or unit:GetPlot()
+		local iTurnsLeft = site:GetBuildTurnsLeft(buildType, Game.GetActivePlayer(), 0, 0) + 1;
+		local iTurnsTotal = site:GetBuildTurnsTotal(buildType);
 		if (iTurnsLeft < 4000 and iTurnsLeft > 0) then
 			civilianUnitStr = civilianUnitStr .. " (" .. tostring(iTurnsLeft) .. ")";
 		end
@@ -1175,6 +1211,13 @@ function OnUnitActionClicked(action)
 		if (GameInfoActions[action].SubType == ActionSubTypes.ACTIONSUBTYPE_PROMOTION) then
 			Events.AudioPlay2DSound("AS2D_INTERFACE_UNIT_PROMOTION");
 		end
+		local info = GameInfoActions[action]
+		local sites = RiverBuildTargets(UI.GetHeadSelectedUnit(), info)
+		if sites then
+			LuaEvents.SPGRChooseBuild(info.MissionData, sites)
+			return
+		end
+		LuaEvents.SPGRStopBuildSelection()
 		Game.HandleAction(action);
 	end
 end
@@ -1234,7 +1277,8 @@ function TipHandler(control)
 	local iActiveTeam = Game.GetActiveTeam();
 	local pActiveTeam = Teams[iActiveTeam];
 
-	local pPlot = unit:GetPlot();
+	local riverSites = RiverBuildTargets(unit, action)
+	local pPlot = riverSites and Map.GetPlotByIndex(riverSites[1]) or unit:GetPlot();
 
 	local bBuild = false;
 
@@ -1296,7 +1340,7 @@ function TipHandler(control)
 	local strActionHelp = "";
 
 	-- Not able to perform action
-	if not Game.CanHandleAction(iAction) then
+	if not riverSites and not Game.CanHandleAction(iAction) then
 		bDisabled = true;
 	end
 
@@ -1944,7 +1988,7 @@ function TipHandler(control)
 
 		-- Are we building anything right now?
 		local iCurrentBuildID = unit:GetBuildType();
-		if (iCurrentBuildID == -1 or iBuildID ~= iCurrentBuildID) then
+		if (iCurrentBuildID == -1 or iBuildID ~= iCurrentBuildID or unit:GetBuildType(1) ~= pPlot:GetPlotIndex()) then
 			iExtraBuildRate = unit:WorkRate(true, iBuildID);
 		end
 
@@ -2057,6 +2101,11 @@ function TipHandler(control)
 	end
 
 	-- Tooltip
+	if riverSites then
+		local key = #riverSites > 1 and "TXT_KEY_SPGR_BANK_PICK" or "TXT_KEY_SPGR_BANK_SINGLE"
+		strToolTip = strToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey(key)
+		if #riverSites > 1 then strBuildTurnsString = "" end
+	end
 	if (strToolTip and strToolTip ~= "") then
 		tipControlTable.UnitActionHelp:SetText(strToolTip);
 	end

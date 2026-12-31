@@ -784,7 +784,56 @@ end
 ----------------------------------------------------------------
 -- Input handling 
 ----------------------------------------------------------------
+-- Only capture map input while a multi-target build button is active.
+local riverOrder
+local function StopRiverBuildSelection()
+	if not riverOrder then return end
+	for index in pairs(riverOrder.sites) do
+		local p = Map.GetPlotByIndex(index)
+		if p then Events.SerialEventHexHighlight(ToHexFromGrid(Vector2(p:GetX(), p:GetY())), false, turn1Color, pathBorderStyle) end
+	end
+	riverOrder = nil
+end
+local function SendRiverBuild(p)
+	local order = riverOrder
+	local unit = UI.GetHeadSelectedUnit()
+	StopRiverBuildSelection()
+	if not order or not unit or not p or not order.sites[p:GetPlotIndex()] or
+		unit:GetOwner() ~= Game.GetActivePlayer() or unit:GetID() ~= order.id or
+		unit:GetPlot():GetPlotIndex() ~= order.origin or unit:MovesLeft() <= 0 then return end
+	local remote = p:GetPlotIndex() ~= order.origin
+	if not unit:CanBuild(p, order.build, 0, 1, remote and 1 or 0) then return end
+	-- CvUnit::BANK_BUILD_TARGET, encoded in the existing network mission and save queue.
+	local data = remote and (1073741824 + p:GetPlotIndex()) or -1
+	Game.SelectionListGameNetMessage(GameMessageTypes.GAMEMESSAGE_PUSH_MISSION,
+		MissionTypes.MISSION_BUILD, order.build, data, 0, false, false)
+end
+LuaEvents.SPGRChooseBuild.Add(function(build, sites)
+	StopRiverBuildSelection()
+	local unit = UI.GetHeadSelectedUnit()
+	if not unit or unit:GetOwner() ~= Game.GetActivePlayer() then return end
+	riverOrder = { id = unit:GetID(), origin = unit:GetPlot():GetPlotIndex(), build = build, sites = {} }
+	for _, index in ipairs(sites) do
+		riverOrder.sites[index] = true
+		local p = Map.GetPlotByIndex(index)
+		if #sites > 1 then Events.SerialEventHexHighlight(ToHexFromGrid(Vector2(p:GetX(), p:GetY())), true, turn1Color, pathBorderStyle) end
+	end
+	if #sites == 1 then SendRiverBuild(Map.GetPlotByIndex(sites[1])) end
+end)
+LuaEvents.SPGRStopBuildSelection.Add(StopRiverBuildSelection)
+Events.ActivePlayerTurnEnd.Add(StopRiverBuildSelection)
+Events.GameplaySetActivePlayer.Add(StopRiverBuildSelection)
+Events.UnitSelectionChanged.Add(StopRiverBuildSelection)
+
 function InputHandler( uiMsg, wParam, lParam )
+	if riverOrder then
+		if uiMsg == MouseEvents.LButtonDown or uiMsg == MouseEvents.RButtonDown then return true end
+		if uiMsg == MouseEvents.LButtonUp then SendRiverBuild(Map.GetPlot(UI.GetMouseOverHex())) return true end
+		if uiMsg == MouseEvents.RButtonUp or (uiMsg == KeyEvents.KeyDown and wParam == Keys.VK_ESCAPE) then
+			StopRiverBuildSelection()
+			return true
+		end
+	end
 	if uiMsg == MouseEvents.RButtonDown then
 		rButtonDown = true;
 	elseif uiMsg == MouseEvents.RButtonUp then
