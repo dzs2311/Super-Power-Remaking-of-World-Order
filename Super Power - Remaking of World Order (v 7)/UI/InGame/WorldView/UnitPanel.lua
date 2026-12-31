@@ -218,7 +218,7 @@ local function RiverBuildTargets(unit, action, cache)
 	if not build then return end
 	local imp = build.ImprovementType and GameInfo.Improvements[build.ImprovementType]
 	if not (build.Repair == true or build.Repair == 1 or (imp and
-		(imp.GreatRiverBridge == 1 or imp.GreatRiverBridge == true or imp.GreatRiverFerry == 1 or imp.GreatRiverFerry == true))) then return end
+		(imp.Type == "IMPROVEMENT_SPGR_FISHING" or imp.GreatRiverBridge == 1 or imp.GreatRiverBridge == true or imp.GreatRiverFerry == 1 or imp.GreatRiverFerry == true))) then return end
 	cache = cache or {}
 	if not cache.plots then
 		cache.plots = {}
