@@ -2811,6 +2811,31 @@ function AssignStartingPlots:IterateThroughCandidatePlotList(plot_list, region_t
 	return election_results
 end
 ------------------------------------------------------------------------------
+local function isGreatRiverStart(plot)
+	local id = GameInfoTypes.FEATURE_SP_GREAT_RIVER
+	return id ~= nil and id >= 0 and plot:GetFeatureType() == id
+end
+
+-- Vanilla emergency starts terraform the SW corner. Preserve a channel there.
+local function safeForcedCorner(self, west, south, width, height)
+	if not isGreatRiverStart(Map.GetPlot(west, south)) then return west, south end
+	local w, h = Map.GetGridSize()
+	for pass = 1, 2 do
+		local dx = pass == 1 and width or w
+		local dy = pass == 1 and height or h
+		for row = 0, dy - 1 do
+			for col = 0, dx - 1 do
+				local x, y = (west + col) % w, (south + row) % h
+				local p = Map.GetPlot(x, y)
+				if not isGreatRiverStart(p) and not p:IsNaturalWonder() and not self.playerCollisionData[y * w + x + 1] then
+					return x, y
+				end
+			end
+		end
+	end
+	error("No unoccupied non-river plot for forced start")
+end
+
 function AssignStartingPlots:FindStart(region_number)
 	-- This function attempts to choose a start position for a single region.
 	-- This function returns two boolean flags, indicating the success level of the operation.
@@ -2885,7 +2910,7 @@ function AssignStartingPlots:FindStart(region_number)
 			local plotIndex = y * iW + x + 1;
 			local plot = Map.GetPlot(x, y);
 			local plotType = plot:GetPlotType()
-			if plotType == PlotTypes.PLOT_HILLS or plotType == PlotTypes.PLOT_LAND then -- Could host a city.
+			if (plotType == PlotTypes.PLOT_HILLS or plotType == PlotTypes.PLOT_LAND) and not isGreatRiverStart(plot) then -- Could host a city.
 				-- Check if plot is two away from salt water.
 				if self.plotDataIsNextToCoast[plotIndex] == true then
 					table.insert(two_plots_from_ocean, plotIndex);
@@ -3105,6 +3130,7 @@ function AssignStartingPlots:FindStart(region_number)
 	else
 		-- This region cannot have a start and something has gone way wrong.
 		-- We'll force a one tile grass island in the SW corner of the region and put the start there.
+		iWestX, iSouthY = safeForcedCorner(self, iWestX, iSouthY, iWidth, iHeight)
 		local forcePlot = Map.GetPlot(iWestX, iSouthY);
 		bSuccessFlag = true;
 		bForcedPlacementFlag = true;
@@ -3152,6 +3178,7 @@ function AssignStartingPlots:FindCoastalStart(region_number)
 		if bSuccessFlag == false then
 			-- This region cannot have a start and something has gone way wrong.
 			-- We'll force a one tile grass island in the SW corner of the region and put the start there.
+			iWestX, iSouthY = safeForcedCorner(self, iWestX, iSouthY, iWidth, iHeight)
 			local forcePlot = Map.GetPlot(iWestX, iSouthY);
 			bForcedPlacementFlag = true;
 			if GameInfo.Features[forcePlot:GetFeatureType()] == nil or not GameInfo.Features[forcePlot:GetFeatureType()].NaturalWonder then
@@ -3217,7 +3244,7 @@ function AssignStartingPlots:FindCoastalStart(region_number)
 			if self.plotDataIsCoastal[plotIndex] == true then -- This plot is a land plot next to an ocean.
 				local plot = Map.GetPlot(x, y);
 				local plotType = plot:GetPlotType()
-				if plotType ~= PlotTypes.PLOT_MOUNTAIN then -- Not a mountain plot.
+				if (plotType ~= PlotTypes.PLOT_MOUNTAIN) and not isGreatRiverStart(plot) then -- Not a mountain plot.
 					local area_of_plot = plot:GetArea();
 					if area_of_plot == iAreaID or iAreaID == -1 then -- This plot is a member, so it goes on at least one candidate list.
 						--
@@ -3433,6 +3460,7 @@ function AssignStartingPlots:FindCoastalStart(region_number)
 		if bSuccessFlag == false then
 			-- This region cannot have a start and something has gone way wrong.
 			-- We'll force a one tile grass island in the SW corner of the region and put the start there.
+			iWestX, iSouthY = safeForcedCorner(self, iWestX, iSouthY, iWidth, iHeight)
 			local forcePlot = Map.GetPlot(iWestX, iSouthY);
 			bSuccessFlag = false;
 			bForcedPlacementFlag = true;
@@ -3487,7 +3515,7 @@ function AssignStartingPlots:FindStartWithoutRegardToAreaID(region_number, bMust
 			local y = region_y + iSouthY;
 			local plot = Map.GetPlot(x, y);
 			local plotType = plot:GetPlotType()
-			if plotType == PlotTypes.PLOT_HILLS or plotType == PlotTypes.PLOT_LAND then -- Land plot, process it.
+			if (plotType == PlotTypes.PLOT_HILLS or plotType == PlotTypes.PLOT_LAND) and not isGreatRiverStart(plot) then -- Land plot, process it.
 				iNumLandPlots = iNumLandPlots + 1;
 				local iArea = plot:GetArea();
 				local plotFertility = self:MeasureStartPlacementFertilityOfPlot(x, y, false); -- Check for coastal land is disabled.
@@ -3517,7 +3545,7 @@ function AssignStartingPlots:FindStartWithoutRegardToAreaID(region_number, bMust
 			local i = y * iW + x + 1;
 			local plot = Map.GetPlot(x, y);
 			local plotType = plot:GetPlotType()
-			if plotType == PlotTypes.PLOT_HILLS or plotType == PlotTypes.PLOT_LAND then -- Land plot, process it.
+			if (plotType == PlotTypes.PLOT_HILLS or plotType == PlotTypes.PLOT_LAND) and not isGreatRiverStart(plot) then -- Land plot, process it.
 				local iArea = plot:GetArea();
 				if self.plotDataIsCoastal[i] == true then
 					table.insert(land_area_plot_lists[iArea], i);
@@ -3612,6 +3640,7 @@ function AssignStartingPlots:FindStartWithoutRegardToAreaID(region_number, bMust
 	else
 		-- Somehow, this region has had no eligible plots of any kind.
 		-- We'll force a one tile grass island in the SW corner of the region and put the start there.
+		iWestX, iSouthY = safeForcedCorner(self, iWestX, iSouthY, iWidth, iHeight)
 		local forcePlot = Map.GetPlot(iWestX, iSouthY);
 		bSuccessFlag = false;
 		bForcedPlacementFlag = true;
@@ -6723,6 +6752,7 @@ function AssignStartingPlots:CanPlaceCityStateAt(x, y, area_ID, force_it, ignore
 	if area ~= area_ID and area_ID ~= -1 then
 		return false
 	end
+	if isGreatRiverStart(plot) then return false end
 	local plotType = plot:GetPlotType()
 	if plotType == PlotTypes.PLOT_OCEAN or plotType == PlotTypes.PLOT_MOUNTAIN then
 		return false
@@ -6978,8 +7008,10 @@ function AssignStartingPlots:PlaceCityStateInRegion(city_state_number, region_nu
 				elseif terrainType == TerrainTypes.TERRAIN_SNOW then
 					iPlotScore = iPlotScore * 3;
 				end
-				table.insert(fallback_plots, plotIndex);
-				table.insert(fallback_scores, iPlotScore);
+				if not isGreatRiverStart(plot) then
+					table.insert(fallback_plots, plotIndex);
+					table.insert(fallback_scores, iPlotScore);
+				end
 			end
 		end
 		for loop, iPlotScore in ipairs(fallback_scores) do
