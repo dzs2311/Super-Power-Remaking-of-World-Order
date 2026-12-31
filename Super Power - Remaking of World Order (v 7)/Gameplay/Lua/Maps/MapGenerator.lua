@@ -558,8 +558,9 @@ function AddLakes()
 	
 	local numLakesAdded = 0;
 	local lakePlotRand = GameDefines.LAKE_PLOT_RAND;
+	local channel = GameInfoTypes.FEATURE_SP_GREAT_RIVER;
 	for i, plot in Plots() do
-		if not plot:IsWater() then
+		if not plot:IsWater() and not (channel and channel >= 0 and plot:GetFeatureType() == channel) then
 			if not plot:IsCoastalLand() then
 				if not plot:IsRiver() then
 					local r = Map.Rand(lakePlotRand, "MapGenerator AddLakes");

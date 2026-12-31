@@ -3764,7 +3764,7 @@ function AssignStartingPlots:AttemptToPlaceBonusResourceAtPlot(x, y, bAllowOasis
 		--print("Placement failed, plot was nil.");
 		return false
 	end
-	if plot:GetResourceType(-1) ~= -1 then
+	if isGreatRiverStart(plot) or plot:GetResourceType(-1) ~= -1 then
 		--print("Plot already had a resource.");
 		return false
 	end
@@ -3847,7 +3847,7 @@ function AssignStartingPlots:AttemptToPlaceHillsAtPlot(x, y)
 		--print("Placement failed, plot was nil.");
 		return false
 	end
-	if plot:GetResourceType(-1) ~= -1 then
+	if isGreatRiverStart(plot) or plot:GetResourceType(-1) ~= -1 then
 		--print("Placement failed, plot had a resource.");
 		return false
 	end
@@ -3879,7 +3879,7 @@ function AssignStartingPlots:AttemptToPlaceSmallStrategicAtPlot(x, y)
 		--print("Placement failed, plot was nil.");
 		return false
 	end
-	if plot:GetResourceType(-1) ~= -1 then
+	if isGreatRiverStart(plot) or plot:GetResourceType(-1) ~= -1 then
 		--print("Plot already had a resource.");
 		return false
 	end
@@ -4068,7 +4068,7 @@ function AssignStartingPlots:AttemptToPlaceStoneAtGrassPlot(x, y)
 		--print("Placement failed, plot was nil.");
 		return false
 	end
-	if plot:GetResourceType(-1) ~= -1 then
+	if isGreatRiverStart(plot) or plot:GetResourceType(-1) ~= -1 then
 		--print("Plot already had a resource.");
 		return false
 	end
@@ -4557,7 +4557,7 @@ function AssignStartingPlots:NormalizeStartLocation(region_number)
 					end
 					-- We've arrived at the correct x and y for the current plot.
 					local plot = Map.GetPlot(realX, realY);
-					if plot:GetResourceType(-1) == -1 then -- No resource here, safe to proceed.
+					if not isGreatRiverStart(plot) and plot:GetResourceType(-1) == -1 then -- No resource here, safe to proceed.
 						local plotType = plot:GetPlotType()
 						local terrainType = plot:GetTerrainType()
 						local featureType = plot:GetFeatureType()
@@ -5569,6 +5569,14 @@ end
 -- Start of functions tied to PlaceNaturalWonders()
 ------------------------------------------------------------------------------
 function AssignStartingPlots:ExaminePlotForNaturalWondersEligibility(x, y)
+	-- Multi-tile wonders can terraform their neighbours.
+	if isGreatRiverStart(Map.GetPlot(x, y)) then return false end
+	if GameInfoTypes.FEATURE_SP_GREAT_RIVER then
+		for d = 0, 5 do
+			local adjacent = Map.PlotDirection(x, y, d)
+			if adjacent and isGreatRiverStart(adjacent) then return false end
+		end
+	end
 	-- This function checks only for eligibility requirements applicable to all 
 	-- Natural Wonders. If a candidate plot passes all such checks, we will move
 	-- on to checking it against specific needs for each particular NW.
@@ -7580,7 +7588,7 @@ function AssignStartingPlots:GenerateGlobalResourcePlotLists()
 			-- Check if plot has a civ start, CS start, or Natural Wonder
 			if self.playerCollisionData[i] == true then
 				-- Do not process this plot!
-			elseif plot:GetResourceType(-1) ~= -1 then
+			elseif isGreatRiverStart(plot) or plot:GetResourceType(-1) ~= -1 then
 				-- Plot has a resource already, do not include it.
 			else
 				-- Process this plot for inclusion in the plot lists.
@@ -8066,7 +8074,7 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 						local x = (plotIndex - 1) % iW;
 						local y = (plotIndex - x - 1) / iW;
 						local res_plot = Map.GetPlot(x, y)
-						if res_plot:GetResourceType(-1) == -1
+						if not isGreatRiverStart(res_plot) and res_plot:GetResourceType(-1) == -1
 						and (GameInfo.Features[res_plot:GetFeatureType()] == nil or not GameInfo.Features[res_plot:GetFeatureType()].NaturalWonder)
 						then -- Placing this strategic resource in this plot.
 							local res_addition = 0;
@@ -8088,7 +8096,7 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 						local x = (plotIndex - 1) % iW;
 						local y = (plotIndex - x - 1) / iW;
 						local res_plot = Map.GetPlot(x, y)
-						if res_plot:GetResourceType(-1) == -1
+						if not isGreatRiverStart(res_plot) and res_plot:GetResourceType(-1) == -1
 						and (GameInfo.Features[res_plot:GetFeatureType()] == nil or not GameInfo.Features[res_plot:GetFeatureType()].NaturalWonder)
 						then -- Placing this luxury resource in this plot.
 							local res_addition = 0;
@@ -8107,7 +8115,7 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 						local x = (plotIndex - 1) % iW;
 						local y = (plotIndex - x - 1) / iW;
 						local res_plot = Map.GetPlot(x, y)
-						if res_plot:GetResourceType(-1) == -1
+						if not isGreatRiverStart(res_plot) and res_plot:GetResourceType(-1) == -1
 						and (GameInfo.Features[res_plot:GetFeatureType()] == nil or not GameInfo.Features[res_plot:GetFeatureType()].NaturalWonder)
 						then -- Placing this bonus resource in this plot.
 							local res_addition = 0;
@@ -8133,7 +8141,7 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 						local x = (plotIndex - 1) % iW;
 						local y = (plotIndex - x - 1) / iW;
 						local res_plot = Map.GetPlot(x, y)
-						if res_plot:GetResourceType(-1) == -1 then
+						if not isGreatRiverStart(res_plot) and res_plot:GetResourceType(-1) == -1 then
 							lowest_impact = self.strategicData[plotIndex];
 							best_plot = plotIndex;
 						end
@@ -8143,7 +8151,7 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 						local x = (plotIndex - 1) % iW;
 						local y = (plotIndex - x - 1) / iW;
 						local res_plot = Map.GetPlot(x, y)
-						if res_plot:GetResourceType(-1) == -1 then
+						if not isGreatRiverStart(res_plot) and res_plot:GetResourceType(-1) == -1 then
 							lowest_impact = self.luxuryData[plotIndex];
 							best_plot = plotIndex;
 						end
@@ -8153,7 +8161,7 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 						local x = (plotIndex - 1) % iW;
 						local y = (plotIndex - x - 1) / iW;
 						local res_plot = Map.GetPlot(x, y)
-						if res_plot:GetResourceType(-1) == -1 then
+						if not isGreatRiverStart(res_plot) and res_plot:GetResourceType(-1) == -1 then
 							lowest_impact = self.bonusData[plotIndex];
 							best_plot = plotIndex;
 						end
@@ -8238,7 +8246,7 @@ function AssignStartingPlots:PlaceSpecificNumberOfResources(resource_ID, quantit
 						local x = (plotIndex - 1) % iW;
 						local y = (plotIndex - x - 1) / iW;
 						local res_plot = Map.GetPlot(x, y)
-						if res_plot:GetResourceType(-1) == -1
+						if not isGreatRiverStart(res_plot) and res_plot:GetResourceType(-1) == -1
 						and (GameInfo.Features[res_plot:GetFeatureType()] == nil or not GameInfo.Features[res_plot:GetFeatureType()].NaturalWonder)
 						then -- Placing this resource in this plot.
 							res_plot:SetResourceType(resource_ID, quantity);
@@ -8263,7 +8271,7 @@ function AssignStartingPlots:PlaceSpecificNumberOfResources(resource_ID, quantit
 					local x = (plotIndex - 1) % iW;
 					local y = (plotIndex - x - 1) / iW;
 					local res_plot = Map.GetPlot(x, y)
-					if res_plot:GetResourceType(-1) == -1
+					if not isGreatRiverStart(res_plot) and res_plot:GetResourceType(-1) == -1
 					and (GameInfo.Features[res_plot:GetFeatureType()] == nil or not GameInfo.Features[res_plot:GetFeatureType()].NaturalWonder)
 					then -- Placing this resource in this plot.
 						res_plot:SetResourceType(resource_ID, quantity);
@@ -8780,7 +8788,7 @@ function AssignStartingPlots:GetListOfAllowableLuxuriesAtCitySite(x, y, radius)
 					--[[ MOD.Barathor: Fixed: Check to make sure this plot doesn't already contain a resource!
 						 This corrects a rare bug that occurs and denies some civs their 2nd bonus luxury type, since 
 						 it would mark a tile's resource options to "true" when there's already a regional luxury present. ]]
-					if plot:GetResourceType(-1) == -1 then	
+					if not isGreatRiverStart(plot) and plot:GetResourceType(-1) == -1 then
 						-- Check this plot for luxury placement eligibility. Set allowed luxuries to true.
 						--[[ MOD.Barathor: Updated all conditions below.  Also added expansion and mod luxuries.
 							 This function is used for placing luxuries at city-states and second types at civ starts. ]]
@@ -10047,7 +10055,7 @@ function AssignStartingPlots:PlaceMarble()
 				local x = (plotIndex - 1) % iW;
 				local y = (plotIndex - x - 1) / iW;
 				local res_plot = Map.GetPlot(x, y)
-				if res_plot:GetResourceType(-1) == -1
+				if not isGreatRiverStart(res_plot) and res_plot:GetResourceType(-1) == -1
 				and (GameInfo.Features[res_plot:GetFeatureType()] == nil or not GameInfo.Features[res_plot:GetFeatureType()].NaturalWonder)
 				then -- Placing this resource in this plot.
 					res_plot:SetResourceType(self.marble_ID, 1);
@@ -10097,7 +10105,7 @@ function AssignStartingPlots:PlaceSmallQuantitiesOfStrategics(frequency, plot_li
 					local x = (plotIndex - 1) % iW;
 					local y = (plotIndex - x - 1) / iW;
 					local res_plot = Map.GetPlot(x, y)
-					if res_plot:GetResourceType(-1) == -1 then
+					if not isGreatRiverStart(res_plot) and res_plot:GetResourceType(-1) == -1 then
 						-- Placing a small strategic resource here. Need to determine what type to place.
 						local selected_ID = -1;
 						local selected_quantity = 2;
@@ -10261,7 +10269,7 @@ function AssignStartingPlots:PlaceFish(frequency, plot_list)
 					local x = (plotIndex - 1) % iW;
 					local y = (plotIndex - x - 1) / iW;
 					local res_plot = Map.GetPlot(x, y)
-					if res_plot:GetResourceType(-1) == -1 then
+					if not isGreatRiverStart(res_plot) and res_plot:GetResourceType(-1) == -1 then
 						-- Placing fish here. First decide impact radius of this fish.
 						local fish_radius = Map.Rand(7, "Fish Radius - Place Fish LUA");
 						if fish_radius > 5 then
@@ -10328,7 +10336,7 @@ function AssignStartingPlots:PlaceSexyBonusAtCivStarts()
 					-- We've arrived at the correct x and y for the current plot.
 					local plot = Map.GetPlot(realX, realY);
 					local featureType = plot:GetFeatureType()
-					if plot:GetResourceType(-1) == -1 and featureType ~= FeatureTypes.FEATURE_OASIS then -- No resource or Oasis here, safe to proceed.
+					if not isGreatRiverStart(plot) and plot:GetResourceType(-1) == -1 and featureType ~= FeatureTypes.FEATURE_OASIS then -- No resource or Oasis here, safe to proceed.
 						local plotType = plot:GetPlotType()
 						local terrainType = plot:GetTerrainType()
 						local plotIndex = realY * iW + realX + 1;
@@ -10481,7 +10489,7 @@ function AssignStartingPlots:AddExtraBonusesToHillsRegions()
 				if plotType == PlotTypes.PLOT_LAND or plotType == PlotTypes.PLOT_HILLS then
 					-- Check plot for region membership. Only process this plot if it is a member.
 					if (area_of_plot == iAreaID) or (iAreaID == -1) then
-						if plot:GetResourceType(-1) == -1 then
+						if not isGreatRiverStart(plot) and plot:GetResourceType(-1) == -1 then
 							if featureType == FeatureTypes.FEATURE_JUNGLE then
 								table.insert(jungles, plotIndex);
 							elseif featureType == FeatureTypes.FEATURE_FOREST then
