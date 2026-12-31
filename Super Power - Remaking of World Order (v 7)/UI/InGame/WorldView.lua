@@ -786,11 +786,40 @@ end
 ----------------------------------------------------------------
 -- Only capture map input while a multi-target build button is active.
 local riverOrder
+-- GUHB draws each hex separately and accepts a tint, unlike MovementRangeBorder.
+local riverOutline = Vector4(1, 0.02, 0.76, 1)
+local riverFocus = Vector4(1, 1, 1, 1)
+local function RiverOutline(p, show, focused)
+	local hex = ToHexFromGrid(Vector2(p:GetX(), p:GetY()))
+	Events.SerialEventHexHighlight(hex, show, focused and riverFocus or riverOutline, "GUHB")
+end
+local function HoverRiverSite()
+	if not riverOrder then return end
+	local p = Map.GetPlot(UI.GetMouseOverHex())
+	local index = p and p:GetPlotIndex()
+	if not riverOrder.markers[index] then index = nil end
+	if index == riverOrder.hover then return end
+	if riverOrder.hover then
+		local old = Map.GetPlotByIndex(riverOrder.hover)
+		if old then
+			RiverOutline(old, false, true)
+			RiverOutline(old, true, false)
+		end
+	end
+	riverOrder.hover = index
+	if index then
+		RiverOutline(p, false, false)
+		RiverOutline(p, true, true)
+	end
+end
 local function StopRiverBuildSelection()
 	if not riverOrder then return end
-	for index in pairs(riverOrder.sites) do
+	for index in pairs(riverOrder.markers) do
 		local p = Map.GetPlotByIndex(index)
-		if p then Events.SerialEventHexHighlight(ToHexFromGrid(Vector2(p:GetX(), p:GetY())), false, turn1Color, pathBorderStyle) end
+		if p then
+			RiverOutline(p, false, index == riverOrder.hover)
+			Events.GenericWorldAnchor(GenericWorldAnchorTypes.WORLD_ANCHOR_WORKER, false, p:GetX(), p:GetY(), riverOrder.build)
+		end
 	end
 	riverOrder = nil
 end
@@ -812,13 +841,18 @@ LuaEvents.SPGRChooseBuild.Add(function(build, sites)
 	StopRiverBuildSelection()
 	local unit = UI.GetHeadSelectedUnit()
 	if not unit or unit:GetOwner() ~= Game.GetActivePlayer() then return end
-	riverOrder = { id = unit:GetID(), origin = unit:GetPlot():GetPlotIndex(), build = build, sites = {} }
+	riverOrder = { id = unit:GetID(), origin = unit:GetPlot():GetPlotIndex(), build = build, sites = {}, markers = {} }
 	for _, index in ipairs(sites) do
 		riverOrder.sites[index] = true
 		local p = Map.GetPlotByIndex(index)
-		if #sites > 1 then Events.SerialEventHexHighlight(ToHexFromGrid(Vector2(p:GetX(), p:GetY())), true, turn1Color, pathBorderStyle) end
+		if #sites > 1 and p then
+			-- Use the native build icon so the river and banks remain visible.
+			riverOrder.markers[index] = true
+			RiverOutline(p, true, false)
+			Events.GenericWorldAnchor(GenericWorldAnchorTypes.WORLD_ANCHOR_WORKER, true, p:GetX(), p:GetY(), build)
+		end
 	end
-	if #sites == 1 then SendRiverBuild(Map.GetPlotByIndex(sites[1])) end
+	if #sites == 1 then SendRiverBuild(Map.GetPlotByIndex(sites[1])) else HoverRiverSite() end
 end)
 LuaEvents.SPGRStopBuildSelection.Add(StopRiverBuildSelection)
 Events.ActivePlayerTurnEnd.Add(StopRiverBuildSelection)
@@ -867,6 +901,7 @@ end
 Events.UIPathFinderUpdate.Add( OnUIPathFinderUpdate );
 
 function OnMouseMoveHex( hexX, hexY )
+	HoverRiverSite()
 	--local pPlot = Map.GetPlot( hexX, hexY);
 	local interfaceMode = UI.GetInterfaceMode();	
 	if (interfaceMode == InterfaceModeTypes.INTERFACEMODE_SELECTION and rButtonDown) or (interfaceMode == InterfaceModeTypes.INTERFACEMODE_MOVE_TO) then
