@@ -682,7 +682,6 @@ Some Imgaes and Visual Elements are from the game: ACE Combat (published by Namc
     <Folder Include="UI\Art\Models\Improvements\CoastalCity" />
     <Folder Include="UI\Art\Models\Improvements\Kuna" />
     <Folder Include="UI\Art\Models\Features" />
-    <Folder Include="UI\Art\Models\Features\GreatRiver" />
     <Folder Include="UI\Art\Models\Improvements\Necropolis\" />
     <Folder Include="UI\Art\Models\Improvements\Tunnel\" />
     <Folder Include="UI\Art\Models\Units Extra" />
@@ -5800,22 +5799,6 @@ Some Imgaes and Visual Elements are from the game: ACE Combat (published by Namc
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
     <Content Include="UI\Art\Models\Improvements\CoastalCity\PolyWaterCity_W.gr2">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>True</ImportIntoVFS>
-    </Content>
-    <Content Include="UI\Art\Models\Features\GreatRiver\SPGreatRiver.fxsxml">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>True</ImportIntoVFS>
-    </Content>
-    <Content Include="UI\Art\Models\Features\GreatRiver\SPGreatRiver.gr2">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>True</ImportIntoVFS>
-    </Content>
-    <Content Include="UI\Art\Models\Features\GreatRiver\SPGreatRiver_DIFF.dds">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>True</ImportIntoVFS>
-    </Content>
-    <Content Include="UI\Art\Models\Features\GreatRiver\blacksref_sref.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>

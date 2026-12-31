@@ -1,5 +1,0 @@
-﻿<Asset>
-  <Mesh file="SPGreatRiver.gr2" source="Max" />
-  <Texture file="SPGreatRiver_DIFF.dds" source="Max" />
-  <Texture file="blacksref_sref.dds" source="Max" />
-</Asset>
