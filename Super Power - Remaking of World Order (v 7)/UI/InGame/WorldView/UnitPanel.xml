@@ -134,6 +134,7 @@
             <TextureBar Anchor="C,C" Offset="0,0" Size="46.45" Texture="assets/UI/Art/UnitPanel/WorkerMeter.dds" Direction="Up" ID="WorkerProgressBar" Hidden="0" />
           </Box>
           <Image Anchor="C,C" Offset="0,0" Size="45,45" ID="WorkerProgressIcon" />
+          <Button Anchor="C,C" Size="45,45" ID="RiverSiteButton" Hidden="1" />
         </Grid>
       </Box>
     </Grid>

@@ -184,8 +184,13 @@ function UpdateDisplay()
         elseif (buildType ~= -1) then -- this is a worker who is actively building something
             local thisBuild = GameInfo.Builds[buildType];
             local civilianUnitStr = Locale.ConvertTextKey(thisBuild.Description);
-            local iTurnsLeft = unit:GetPlot():GetBuildTurnsLeft(buildType, 0, 0);
-            local iTurnsTotal = unit:GetPlot():GetBuildTurnsTotal(buildType);
+            local index = unit:GetBuildType(1)
+            local site = index >= 0 and Map.GetPlotByIndex(index) or unit:GetPlot()
+            local iTurnsLeft = site:GetBuildTurnsLeft(buildType, unit:GetOwner(), 0, 0)
+            if site:GetPlotIndex() ~= unit:GetPlot():GetPlotIndex() then
+                iTurnsLeft = math.max(1, iTurnsLeft + (unit:MovesLeft() > 0 and 1 or 0))
+                civilianUnitStr = civilianUnitStr .. " (" .. site:GetX() .. ", " .. site:GetY() .. ")"
+            end
             if (iTurnsLeft < 4000 and iTurnsLeft > 0) then
                 civilianUnitStr = civilianUnitStr .. " (" .. tostring(iTurnsLeft) .. ")";
             end

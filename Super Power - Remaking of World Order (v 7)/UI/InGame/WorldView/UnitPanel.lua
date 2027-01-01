@@ -232,15 +232,26 @@ local function RiverBuildTargets(unit, action, cache)
 		end
 	end
 	local bank = cache.bank
-	local sites = {}
+	local sites, blocked = {}, {}
 	for _, p in ipairs(cache.plots) do
 		if unit:CanBuild(p, build.ID, 0, 1, 1) then
 			sites[#sites + 1] = p:GetPlotIndex()
+		elseif imp and p:GetOwner() == unit:GetOwner() and p:IsVisible(Game.GetActiveTeam(), false) then
+			blocked[#blocked + 1] = p:GetPlotIndex()
 		end
 	end
-	if #sites == 0 then return end
+	if #sites == 0 then
+		if #blocked > 0 then
+			if not cache.builds then
+				cache.builds = {}
+				for row in GameInfo.Unit_Builds{UnitType=GameInfo.Units[unit:GetUnitType()].Type} do cache.builds[row.BuildType] = true end
+			end
+			if cache.builds[build.Type] then return nil, blocked end
+		end
+		return
+	end
 	if unit:CanBuild(bank, build.ID, 0, 1) then sites[#sites + 1] = bank:GetPlotIndex() end
-	return sites
+	return sites, blocked
 end
 
 function UpdateUnitActions(unit)
@@ -364,8 +375,9 @@ function UpdateUnitActions(unit)
 		end
 
 		-- test CanHandleAction w/ visible flag (ie COULD train if ... )
-		local riverSites = bShowActionButton and action.Visible and RiverBuildTargets(unit, action, riverCache)
-		if (bShowActionButton and action.Visible and (riverSites or CanHandleActionCould(iAction)))
+		local riverSites, blockedSites
+		if bShowActionButton and action.Visible then riverSites, blockedSites = RiverBuildTargets(unit, action, riverCache) end
+		if (bShowActionButton and action.Visible and (riverSites or blockedSites or CanHandleActionCould(iAction)))
 		then
 			local instance;
 			local extraXOffset = 0;
@@ -398,7 +410,7 @@ function UpdateUnitActions(unit)
 					buttonOffsetX + extraXOffset,
 					math.floor(numBuildActions / numberOfButtonsPerRow) * buttonSize + buttonPadding + buttonOffsetY);
 				numBuildActions = numBuildActions + 1;
-				if recommendedBuild == nil and unit:IsActionRecommended(iAction) then
+				if (riverSites or not blockedSites) and recommendedBuild == nil and unit:IsActionRecommended(iAction) then
 
 					recommendedBuild = iAction;
 
@@ -427,7 +439,7 @@ function UpdateUnitActions(unit)
 			end
 
 			-- test w/o visible flag (ie can train right now)
-			if not riverSites and not CanHandleActionNow(iAction) then
+			if not riverSites and (blockedSites or not CanHandleActionNow(iAction)) then
 				bDisabled = true;
 				instance.UnitActionButton:SetAlpha(0.4);
 				instance.UnitActionButton:SetDisabled(true);
@@ -676,6 +688,7 @@ function UpdateUnitActions(unit)
 		g_bWorkerActionPanelOpen = false;
 	end
 
+	Controls.RiverSiteButton:SetHide(true)
 	local buildType = unit:GetBuildType();
 	if (buildType ~= -1) then -- this is a worker who is actively building something
 		local thisBuild = GameInfo.Builds[buildType];
@@ -683,15 +696,27 @@ function UpdateUnitActions(unit)
 		local civilianUnitStr = Locale.ConvertTextKey(thisBuild.Description);
 		local targetIndex = unit:GetBuildType(1)
 		local site = targetIndex >= 0 and Map.GetPlotByIndex(targetIndex) or unit:GetPlot()
-		local iTurnsLeft = site:GetBuildTurnsLeft(buildType, Game.GetActivePlayer(), 0, 0) + 1;
-		local iTurnsTotal = site:GetBuildTurnsTotal(buildType);
+		local remote = site:GetPlotIndex() ~= unit:GetPlot():GetPlotIndex()
+		local iTurnsLeft = site:GetBuildTurnsLeft(buildType, unit:GetOwner(), 0, 0) + 1
+		local percent
+		if remote then
+			if unit:MovesLeft() <= 0 then iTurnsLeft = math.max(1, iTurnsLeft - 1) end
+			local total = site:GetBuildTime(buildType, unit:GetOwner())
+			percent = math.min(1, site:GetBuildProgress(buildType) / math.max(1, total))
+			civilianUnitStr = civilianUnitStr .. " " .. math.floor(100 * percent) .. "%"
+			Controls.RiverSiteButton:SetHide(false)
+			Controls.RiverSiteButton:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_SPGR_LOCATE") ..
+				" (" .. site:GetX() .. ", " .. site:GetY() .. ")")
+		else
+			local total = math.max(1, site:GetBuildTurnsTotal(buildType))
+			percent = math.max(0, (total - (iTurnsLeft - 1)) / total)
+		end
 		if (iTurnsLeft < 4000 and iTurnsLeft > 0) then
 			civilianUnitStr = civilianUnitStr .. " (" .. tostring(iTurnsLeft) .. ")";
 		end
 		IconHookup(thisBuild.IconIndex, 45, thisBuild.IconAtlas, Controls.WorkerProgressIcon);
 		Controls.WorkerProgressLabel:SetText(civilianUnitStr);
 		Controls.WorkerProgressLabel:SetToolTipString(civilianUnitStr);
-		local percent = (iTurnsTotal - (iTurnsLeft - 1)) / iTurnsTotal;
 		Controls.WorkerProgressBar:SetPercent(percent);
 		Controls.WorkerProgressIconFrame:SetHide(false);
 		Controls.WorkerProgressFrame:SetHide(false);
@@ -1121,6 +1146,14 @@ end
 Controls.UnitNameButton:RegisterCallback(Mouse.eLClick, OnUnitNameClicked);
 Controls.UnitPortraitButton:RegisterCallback(Mouse.eLClick, OnUnitNameClicked);
 
+Controls.RiverSiteButton:RegisterCallback(Mouse.eLClick, function()
+	local unit = UI.GetHeadSelectedUnit()
+	if not unit or unit:GetOwner() ~= Game.GetActivePlayer() or unit:GetBuildType() < 0 then return end
+	local index = unit:GetBuildType(1)
+	local plot = index >= 0 and Map.GetPlotByIndex(index)
+	if plot and index ~= unit:GetPlot():GetPlotIndex() then UI.LookAt(plot, 0) end
+end)
+
 
 
 function OnUnitRClicked()
@@ -1206,19 +1239,77 @@ local g_iPortraitSize = 256;
 --------------------------------------------------------------------------------
 -- UnitAction<idx> was clicked.
 --------------------------------------------------------------------------------
+local function RiverBlockedReason(unit, site, build)
+	local tech = build.PrereqTech and GameInfo.Technologies[build.PrereqTech]
+	if tech and not Teams[Game.GetActiveTeam()]:GetTeamTechs():HasTech(tech.ID) then
+		return Locale.ConvertTextKey("TXT_KEY_SPGR_NEED_TECH") .. " " .. Locale.ConvertTextKey(tech.Description)
+	end
+	for d = -1, 5 do
+		local p = d < 0 and site or Map.PlotDirection(site:GetX(), site:GetY(), d)
+		if p and p:IsVisible(Game.GetActiveTeam(), false) then
+			for j = 0, p:GetNumUnits() - 1 do
+				local other = p:GetUnit(j)
+				if other and other:GetOwner() == unit:GetOwner() and other:GetID() ~= unit:GetID()
+					and other:GetBuildType() >= 0 and other:GetBuildType() ~= build.ID
+					and other:GetBuildType(1) == site:GetPlotIndex() then
+					return Locale.ConvertTextKey("TXT_KEY_SPGR_CONFLICT")
+				end
+			end
+		end
+	end
+	local reason = site.GetRiverBuildPreview and site:GetRiverBuildPreview(build.ID, false)
+	if reason then return Locale.ConvertTextKey(reason) end
+	if unit:CanBuild(site, build.ID, 0, 0, 1) then return Locale.ConvertTextKey("TXT_KEY_SPGR_FUNDS") end
+	return Locale.ConvertTextKey("TXT_KEY_SPGR_INVALID")
+end
+
+local function RiverSiteLine(unit, site, build, blocked)
+	local line = "[NEWLINE][ICON_BULLET](" .. site:GetX() .. ", " .. site:GetY() .. ") "
+	if blocked then return line .. "[COLOR_WARNING_TEXT]" .. RiverBlockedReason(unit, site, build) .. "[ENDCOLOR]" end
+	local oldID = site:GetRevealedImprovementType(Game.GetActiveTeam(), false)
+	local old = oldID >= 0 and GameInfo.Improvements[oldID]
+	local target = build.ImprovementType and GameInfo.Improvements[build.ImprovementType]
+	if old then line = line .. Locale.ConvertTextKey(old.Description) .. (target and " > " or "") end
+	if target then line = line .. Locale.ConvertTextKey(target.Description) end
+	local extra = 0
+	if unit:GetBuildType() ~= build.ID or unit:GetBuildType(1) ~= site:GetPlotIndex() then extra = unit:WorkRate(true, build.ID) end
+	-- CvUnit::build applies two work ticks only when starting at zero.
+	local now = site:GetBuildProgress(build.ID) == 0 and extra * 2 or extra
+	local turns = site:GetBuildTurnsLeft(build.ID, unit:GetOwner(), now, extra)
+	if turns < 4000 then line = line .. " · " .. Locale.ConvertTextKey("TXT_KEY_BUILD_NUM_TURNS", turns + 1) end
+	if site.GetRiverBuildPreview then
+		local _, gross = site:GetRiverBuildPreview(build.ID, true)
+		if gross then
+			local upkeep = (target or old).GoldMaintenance or 0
+			line = line .. "[NEWLINE]    " .. Locale.ConvertTextKey("TXT_KEY_SPGR_ESTIMATE") .. " " ..
+				tostring(gross/100) .. "[ICON_GOLD] - " .. upkeep .. "[ICON_GOLD] = " .. tostring((gross - upkeep*100)/100) .. "[ICON_GOLD]"
+		end
+	end
+	return line
+end
+
 function OnUnitActionClicked(action)
 	if bOkayToProcess then
 		if (GameInfoActions[action].SubType == ActionSubTypes.ACTIONSUBTYPE_PROMOTION) then
 			Events.AudioPlay2DSound("AS2D_INTERFACE_UNIT_PROMOTION");
 		end
 		local info = GameInfoActions[action]
-		local sites = RiverBuildTargets(UI.GetHeadSelectedUnit(), info)
+		local unit = UI.GetHeadSelectedUnit()
+		local sites, blocked = RiverBuildTargets(unit, info)
 		if sites then
-			LuaEvents.SPGRChooseBuild(info.MissionData, sites)
+			local lines = {}
+			local build = GameInfo.Builds[info.MissionData]
+			for _, index in ipairs(sites) do
+				lines[index] = RiverSiteLine(unit, Map.GetPlotByIndex(index), build, false)
+			end
+			for _, index in ipairs(blocked or {}) do
+				lines[index] = RiverSiteLine(unit, Map.GetPlotByIndex(index), build, true)
+			end
+			LuaEvents.SPGRChooseBuild(info.MissionData, sites, lines)
 			return
 		end
 		LuaEvents.SPGRStopBuildSelection()
-		Game.HandleAction(action);
+		if not blocked then Game.HandleAction(action) end
 	end
 end
 
@@ -1277,8 +1368,9 @@ function TipHandler(control)
 	local iActiveTeam = Game.GetActiveTeam();
 	local pActiveTeam = Teams[iActiveTeam];
 
-	local riverSites = RiverBuildTargets(unit, action)
-	local pPlot = riverSites and Map.GetPlotByIndex(riverSites[1]) or unit:GetPlot();
+	local riverSites, blockedSites = RiverBuildTargets(unit, action)
+	local riverTargets = riverSites or blockedSites
+	local pPlot = riverTargets and Map.GetPlotByIndex(riverTargets[1]) or unit:GetPlot();
 
 	local bBuild = false;
 
@@ -2101,19 +2193,18 @@ function TipHandler(control)
 	end
 
 	-- Tooltip
-	if riverSites then
-		local key = "TXT_KEY_SPGR_BANK_PICK"
-		strToolTip = strToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey(key)
-		if #riverSites > 1 then strBuildTurnsString = "" end
-		-- Show each legal target, including the current bank for repairs.
-		for _, index in ipairs(riverSites) do
-			local site = Map.GetPlotByIndex(index)
-			local existing = site:GetRevealedImprovementType(iActiveTeam, false)
-			local old = existing >= 0 and GameInfo.Improvements[existing]
-			local label = Locale.ConvertTextKey("TXT_KEY_SPGR_SITE") .. " (" .. site:GetX() .. ", " .. site:GetY() .. ")"
-			if old then label = label .. "  " .. Locale.ConvertTextKey(old.Description) end
-			if old and pImprovement then label = label .. " > " .. Locale.ConvertTextKey(pImprovement.Description) end
-			strToolTip = strToolTip .. "[NEWLINE][ICON_BULLET]" .. label
+	if riverTargets then
+		strBuildTurnsString = ""
+		if riverSites then
+			strToolTip = strToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_SPGR_BANK_PICK")
+			for _, index in ipairs(riverSites) do
+				strToolTip = strToolTip .. RiverSiteLine(unit, Map.GetPlotByIndex(index), pBuild, false)
+			end
+		else
+			strToolTip = pBuild.Help and Locale.ConvertTextKey(pBuild.Help) or ""
+		end
+		for _, index in ipairs(blockedSites or {}) do
+			strToolTip = strToolTip .. RiverSiteLine(unit, Map.GetPlotByIndex(index), pBuild, true)
 		end
 	end
 	if (strToolTip and strToolTip ~= "") then

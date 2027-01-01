@@ -822,6 +822,7 @@ local function StopRiverBuildSelection()
 		end
 	end
 	riverOrder = nil
+	LuaEvents.SPGRSiteHelp()
 end
 local function SendRiverBuild(p)
 	local order = riverOrder
@@ -837,7 +838,7 @@ local function SendRiverBuild(p)
 	Game.SelectionListGameNetMessage(GameMessageTypes.GAMEMESSAGE_PUSH_MISSION,
 		MissionTypes.MISSION_BUILD, order.build, data, 0, false, false)
 end
-LuaEvents.SPGRChooseBuild.Add(function(build, sites)
+LuaEvents.SPGRChooseBuild.Add(function(build, sites, lines)
 	StopRiverBuildSelection()
 	local unit = UI.GetHeadSelectedUnit()
 	if not unit or unit:GetOwner() ~= Game.GetActivePlayer() then return end
@@ -852,7 +853,12 @@ LuaEvents.SPGRChooseBuild.Add(function(build, sites)
 			Events.GenericWorldAnchor(GenericWorldAnchorTypes.WORLD_ANCHOR_WORKER, true, p:GetX(), p:GetY(), build)
 		end
 	end
-	if next(riverOrder.markers) then HoverRiverSite() else StopRiverBuildSelection() end
+	if next(riverOrder.markers) then
+		LuaEvents.SPGRSiteHelp(lines)
+		HoverRiverSite()
+	else
+		StopRiverBuildSelection()
+	end
 end)
 LuaEvents.SPGRStopBuildSelection.Add(StopRiverBuildSelection)
 Events.ActivePlayerTurnEnd.Add(StopRiverBuildSelection)

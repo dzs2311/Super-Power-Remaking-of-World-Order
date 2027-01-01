@@ -111,6 +111,12 @@ ContextPtr:SetUpdate( OnUpdate );
 
 -------------------------------------------------
 -------------------------------------------------
+local riverSiteHelp
+LuaEvents.SPGRSiteHelp.Add(function(lines)
+	riverSiteHelp = lines
+	Reset()
+end)
+
 function Level1Tip()
 	
 	local TextString = "";
@@ -140,25 +146,37 @@ function Level1Tip()
 			end
 		end
 
-		-- under construction display
-		local UnderConstructionStr = "";
-		for pBuildInfo in GameInfo.Builds() do
-			if (plot:GetBuildProgress(pBuildInfo.ID) > 0) then
-				local iTurnsLeft = plot:GetBuildTurnsLeft(pBuildInfo.ID, 0, 0) + 1;
-				if (iTurnsLeft < 4000 and iTurnsLeft > 0) then
-					if (bFirstEntry) then
-						bFirstEntry = false;
-					else
-						TextString = TextString .. "[NEWLINE]";
-					end
-					local convertedKey = Locale.ConvertTextKey(pBuildInfo.Description);
-					UnderConstructionStr = UnderConstructionStr .. Locale.ConvertTextKey("TXT_KEY_WORKER_BUILD_PROGRESS", iTurnsLeft, convertedKey);
-				end
-			end
+		local preview = riverSiteHelp and riverSiteHelp[plot:GetPlotIndex()]
+		if preview and plot:IsVisible(iActiveTeam, false) then
+			TextString = TextString .. (bFirstEntry and preview:gsub("^%[NEWLINE%]", "") or preview)
+			bFirstEntry = false
 		end
 
-		if (UnderConstructionStr ~= "") then
-			TextString = TextString .. UnderConstructionStr;
+		-- under construction display
+		local river = plot:GetFeatureType() == GameInfoTypes.FEATURE_SP_GREAT_RIVER
+		local owner = Game.GetActivePlayer()
+		if not river or (plot:GetOwner() == owner and plot:IsVisible(iActiveTeam, false)) then
+			for build in GameInfo.Builds() do
+				local progress = plot:GetBuildProgress(build.ID)
+				if progress > 0 then
+					local turns = plot:GetBuildTurnsLeft(build.ID, owner, 0, 0)
+					local name = Locale.ConvertTextKey(build.Description)
+					local line
+					if river then
+						local total = math.max(1, plot:GetBuildTime(build.ID, owner))
+						local pct = math.min(100, math.floor(100 * progress / total))
+						local eta = turns >= 4000 and Locale.ConvertTextKey("TXT_KEY_SPGR_PAUSED") or
+							Locale.ConvertTextKey("TXT_KEY_BUILD_NUM_TURNS", math.max(1, turns))
+						line = name .. " · " .. pct .. "% · " .. eta
+					elseif turns < 3999 then
+						line = Locale.ConvertTextKey("TXT_KEY_WORKER_BUILD_PROGRESS", turns + 1, name)
+					end
+					if line then
+						TextString = TextString .. (bFirstEntry and "" or "[NEWLINE]") .. line
+						bFirstEntry = false
+					end
+				end
+			end
 		end
 
 		--local player = Players[Game.GetActivePlayer()];
