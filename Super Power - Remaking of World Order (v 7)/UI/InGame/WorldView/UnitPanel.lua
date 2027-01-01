@@ -13,7 +13,7 @@ end
 
 local g_PrimaryIM    = InstanceManager:new("UnitAction", "UnitActionButton", Controls.PrimaryStack);
 local g_SecondaryIM  = InstanceManager:new("UnitAction", "UnitActionButton", Controls.SecondaryStack);
-local g_SecondaryAIM = InstanceManager:new("UnitAction", "UnitActionButton", Controls.SecondaryAStack);
+local g_SecondaryAIM = InstanceManager:new("UnitAction", "UnitActionButton", Controls.SecondaryAStack or Controls.SecondaryStack);
 local g_BuildIM      = InstanceManager:new("UnitAction", "UnitActionButton", Controls.WorkerActionPanel);
 local g_PromotionIM  = InstanceManager:new("UnitAction", "UnitActionButton", Controls.WorkerActionPanel);
 
@@ -22,7 +22,7 @@ local g_EarnedPromotionIM = InstanceManager:new("EarnedPromotionInstance", "Unit
 
 ----------------------SP two Rows of Promotions-------------------
 local g_EarnedPromotionIM2 = InstanceManager:new("EarnedPromotionInstance", "UnitPromotionImage",
-	Controls.EarnedPromotionStack2);
+	Controls.EarnedPromotionStack2 or Controls.EarnedPromotionStack);
 ----------------------SP two Rows of Promotions END-------------------
 
 
@@ -139,7 +139,7 @@ function OnSecondaryButton()
 
 	if g_SecondaryOpen then
 		Controls.SecondaryStack:SetHide(false);
-		Controls.SecondaryAStack:SetHide(false);
+		if Controls.SecondaryAStack then Controls.SecondaryAStack:SetHide(false) end
 		Controls.SecondaryStretchy:SetHide(false);
 		Controls.SecondaryImageOpen:SetHide(true);
 		Controls.SecondaryImageClosed:SetHide(false);
@@ -147,7 +147,7 @@ function OnSecondaryButton()
 
 	else
 		Controls.SecondaryStack:SetHide(true);
-		Controls.SecondaryAStack:SetHide(true);
+		if Controls.SecondaryAStack then Controls.SecondaryAStack:SetHide(true) end
 		Controls.SecondaryStretchy:SetHide(true);
 		Controls.SecondaryImageOpen:SetHide(false);
 		Controls.SecondaryImageClosed:SetHide(true);
@@ -628,27 +628,24 @@ function UpdateUnitActions(unit)
 	if (numSecondaryActions == 0 and numSecondaryAActions == 0) then
 		Controls.SecondaryStretchy:SetHide(true);
 	end
-	if (numSecondaryActions == 0) then
+	if numSecondaryActions == 0 and (Controls.SecondaryAStack or numSecondaryAActions == 0) then
 		Controls.SecondaryStack:SetHide(true);
-	elseif (numSecondaryActions > 0 and g_SecondaryOpen) then
+	elseif g_SecondaryOpen then
 		Controls.SecondaryStack:SetHide(false);
 	end
-	if (numSecondaryAActions == 0) then
-		Controls.SecondaryAStack:SetHide(true)
-	elseif (numSecondaryAActions > 0 and g_SecondaryOpen) then
-		Controls.SecondaryAStack:SetHide(false)
-	end
-
 	Controls.SecondaryStack:CalculateSize();
 	Controls.SecondaryStack:ReprocessAnchoring();
-	Controls.SecondaryAStack:CalculateSize();
-	Controls.SecondaryAStack:ReprocessAnchoring();
-
-	local stackASize = Controls.SecondaryAStack:GetSize();
 	stackSize = Controls.SecondaryStack:GetSize();
 	stretchySize = Controls.SecondaryStretchy:GetSize();
-	Controls.SecondaryAStack:SetOffsetY(Controls.SecondaryStack:GetOffsetY() + stackSize.y + 2);
-	Controls.SecondaryStretchy:SetSizeVal(stretchySize.x, stackASize.y + stackSize.y + 290);
+	local extraHeight = 0
+	if Controls.SecondaryAStack then
+		Controls.SecondaryAStack:SetHide(numSecondaryAActions == 0 or not g_SecondaryOpen)
+		Controls.SecondaryAStack:CalculateSize()
+		Controls.SecondaryAStack:ReprocessAnchoring()
+		extraHeight = Controls.SecondaryAStack:GetSize().y
+		Controls.SecondaryAStack:SetOffsetY(Controls.SecondaryStack:GetOffsetY() + stackSize.y + 2)
+	end
+	Controls.SecondaryStretchy:SetSizeVal(stretchySize.x, extraHeight + stackSize.y + 290);
 
 	--Controls.BuildStack:CalculateSize();
 	--Controls.BuildStack:ReprocessAnchoring();
@@ -688,7 +685,7 @@ function UpdateUnitActions(unit)
 		g_bWorkerActionPanelOpen = false;
 	end
 
-	Controls.RiverSiteButton:SetHide(true)
+	if Controls.RiverSiteButton then Controls.RiverSiteButton:SetHide(true) end
 	local buildType = unit:GetBuildType();
 	if (buildType ~= -1) then -- this is a worker who is actively building something
 		local thisBuild = GameInfo.Builds[buildType];
@@ -704,9 +701,13 @@ function UpdateUnitActions(unit)
 			local total = site:GetBuildTime(buildType, unit:GetOwner())
 			percent = math.min(1, site:GetBuildProgress(buildType) / math.max(1, total))
 			civilianUnitStr = civilianUnitStr .. " " .. math.floor(100 * percent) .. "%"
-			Controls.RiverSiteButton:SetHide(false)
-			Controls.RiverSiteButton:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_SPGR_LOCATE") ..
-				" (" .. site:GetX() .. ", " .. site:GetY() .. ")")
+			local coords = " (" .. site:GetX() .. ", " .. site:GetY() .. ")"
+			if Controls.RiverSiteButton then
+				Controls.RiverSiteButton:SetHide(false)
+				Controls.RiverSiteButton:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_SPGR_LOCATE") .. coords)
+			else
+				civilianUnitStr = civilianUnitStr .. coords
+			end
 		else
 			local total = math.max(1, site:GetBuildTurnsTotal(buildType))
 			percent = math.max(0, (total - (iTurnsLeft - 1)) / total)
@@ -881,7 +882,7 @@ function UpdateCityPortrait(city)
 	Controls.PrimaryStack:SetHide(true);
 	Controls.PrimaryStretchy:SetHide(true);
 	Controls.SecondaryStack:SetHide(true);
-	Controls.SecondaryAStack:SetHide(true);
+	if Controls.SecondaryAStack then Controls.SecondaryAStack:SetHide(true) end
 	Controls.SecondaryStretchy:SetHide(true);
 	Controls.SecondaryImageOpen:SetHide(false);
 	Controls.SecondaryImageClosed:SetHide(true);
@@ -1146,13 +1147,17 @@ end
 Controls.UnitNameButton:RegisterCallback(Mouse.eLClick, OnUnitNameClicked);
 Controls.UnitPortraitButton:RegisterCallback(Mouse.eLClick, OnUnitNameClicked);
 
-Controls.RiverSiteButton:RegisterCallback(Mouse.eLClick, function()
+-- Alternate HUD layouts can supply an older UnitPanel.xml without the overlay.
+local function LocateRiverSite()
 	local unit = UI.GetHeadSelectedUnit()
 	if not unit or unit:GetOwner() ~= Game.GetActivePlayer() or unit:GetBuildType() < 0 then return end
 	local index = unit:GetBuildType(1)
 	local plot = index >= 0 and Map.GetPlotByIndex(index)
 	if plot and index ~= unit:GetPlot():GetPlotIndex() then UI.LookAt(plot, 0) end
-end)
+end
+if Controls.RiverSiteButton then
+	Controls.RiverSiteButton:RegisterCallback(Mouse.eLClick, LocateRiverSite)
+end
 
 
 
@@ -1200,7 +1205,7 @@ function OnInfoPaneDirty()
 		Controls.PrimaryStack:SetHide(true);
 		Controls.PrimaryStretchy:SetHide(true);
 		Controls.SecondaryStack:SetHide(true);
-		Controls.SecondaryAStack:SetHide(true);
+		if Controls.SecondaryAStack then Controls.SecondaryAStack:SetHide(true) end
 		Controls.SecondaryStretchy:SetHide(true);
 		Controls.SecondaryImageOpen:SetHide(false);
 		Controls.SecondaryImageClosed:SetHide(true);

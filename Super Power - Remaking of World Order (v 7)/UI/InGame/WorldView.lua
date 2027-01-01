@@ -865,21 +865,9 @@ Events.ActivePlayerTurnEnd.Add(StopRiverBuildSelection)
 Events.GameplaySetActivePlayer.Add(StopRiverBuildSelection)
 Events.UnitSelectionChanged.Add(StopRiverBuildSelection)
 
--- Initial unit creation can precede the animation controller. Replay only
--- live bank projects once the load screen closes, without sending missions.
-Events.LoadScreenClose.Add(function()
-	StopRiverBuildSelection()
-	for id = 0, GameDefines.MAX_CIV_PLAYERS - 1 do
-		local player = Players[id]
-		if player and player:IsAlive() then
-			for unit in player:Units() do
-				if unit.RefreshBankWorkAnimation and unit:GetBuildType() >= 0 then
-					unit:RefreshBankWorkAnimation()
-				end
-			end
-		end
-	end
-end)
+-- setupGraphical supplies the saved work state. Reposting it here also
+-- restarts the client's impact effects even when the worker is already active.
+Events.LoadScreenClose.Add(StopRiverBuildSelection)
 
 function InputHandler( uiMsg, wParam, lParam )
 	if riverOrder then
