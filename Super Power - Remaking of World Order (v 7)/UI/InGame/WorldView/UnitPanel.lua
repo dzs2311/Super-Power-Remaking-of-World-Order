@@ -2102,7 +2102,7 @@ function TipHandler(control)
 
 	-- Tooltip
 	if riverSites then
-		local key = #riverSites > 1 and "TXT_KEY_SPGR_BANK_PICK" or "TXT_KEY_SPGR_BANK_SINGLE"
+		local key = "TXT_KEY_SPGR_BANK_PICK"
 		strToolTip = strToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey(key)
 		if #riverSites > 1 then strBuildTurnsString = "" end
 		-- Show each legal target, including the current bank for repairs.

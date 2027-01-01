@@ -784,7 +784,7 @@ end
 ----------------------------------------------------------------
 -- Input handling 
 ----------------------------------------------------------------
--- Only capture map input while a multi-target build button is active.
+-- Only capture map input while choosing a build site, even for a single legal hex.
 local riverOrder
 -- GUHB draws each hex separately and accepts a tint, unlike MovementRangeBorder.
 local riverOutline = Vector4(1, 0.02, 0.76, 1)
@@ -826,9 +826,9 @@ end
 local function SendRiverBuild(p)
 	local order = riverOrder
 	local unit = UI.GetHeadSelectedUnit()
+	if not order or not p or not order.sites[p:GetPlotIndex()] then return end
 	StopRiverBuildSelection()
-	if not order or not unit or not p or not order.sites[p:GetPlotIndex()] or
-		unit:GetOwner() ~= Game.GetActivePlayer() or unit:GetID() ~= order.id or
+	if not unit or unit:GetOwner() ~= Game.GetActivePlayer() or unit:GetID() ~= order.id or
 		unit:GetPlot():GetPlotIndex() ~= order.origin or unit:MovesLeft() <= 0 then return end
 	local remote = p:GetPlotIndex() ~= order.origin
 	if not unit:CanBuild(p, order.build, 0, 1, remote and 1 or 0) then return end
@@ -845,19 +845,35 @@ LuaEvents.SPGRChooseBuild.Add(function(build, sites)
 	for _, index in ipairs(sites) do
 		riverOrder.sites[index] = true
 		local p = Map.GetPlotByIndex(index)
-		if #sites > 1 and p then
+		if p and not riverOrder.markers[index] then
 			-- Use the native build icon so the river and banks remain visible.
 			riverOrder.markers[index] = true
 			RiverOutline(p, true, false)
 			Events.GenericWorldAnchor(GenericWorldAnchorTypes.WORLD_ANCHOR_WORKER, true, p:GetX(), p:GetY(), build)
 		end
 	end
-	if #sites == 1 then SendRiverBuild(Map.GetPlotByIndex(sites[1])) else HoverRiverSite() end
+	if next(riverOrder.markers) then HoverRiverSite() else StopRiverBuildSelection() end
 end)
 LuaEvents.SPGRStopBuildSelection.Add(StopRiverBuildSelection)
 Events.ActivePlayerTurnEnd.Add(StopRiverBuildSelection)
 Events.GameplaySetActivePlayer.Add(StopRiverBuildSelection)
 Events.UnitSelectionChanged.Add(StopRiverBuildSelection)
+
+-- Initial unit creation can precede the animation controller. Replay only
+-- live bank projects once the load screen closes, without sending missions.
+Events.LoadScreenClose.Add(function()
+	StopRiverBuildSelection()
+	for id = 0, GameDefines.MAX_CIV_PLAYERS - 1 do
+		local player = Players[id]
+		if player and player:IsAlive() then
+			for unit in player:Units() do
+				if unit.RefreshBankWorkAnimation and unit:GetBuildType() >= 0 then
+					unit:RefreshBankWorkAnimation()
+				end
+			end
+		end
+	end
+end)
 
 function InputHandler( uiMsg, wParam, lParam )
 	if riverOrder then
