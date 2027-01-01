@@ -254,6 +254,67 @@ local function RiverBuildTargets(unit, action, cache)
 	return sites, blocked
 end
 
+-- Resolve grouped actions once per panel refresh. Recompute on click/hover:
+-- a different adjacent crossing can have a different legal upgrade.
+local function BuildChoices(unit, could, now, cache)
+	local choices, groups = {}, {}
+	for id = 0, #GameInfoActions do
+		local action = GameInfoActions[id]
+		local build = action.Visible and action.SubType == ActionSubTypes.ACTIONSUBTYPE_BUILD and GameInfo.Builds[action.MissionData]
+		if build and build.BuildGroup and build.BuildGroup ~= "" then
+			choices[id] = false
+			local tech = build.PrereqTech and GameInfo.Technologies[build.PrereqTech]
+			if not tech or Teams[Game.GetActiveTeam()]:GetTeamTechs():HasTech(tech.ID) then
+				local sites, blocked = RiverBuildTargets(unit, action, cache)
+				if sites or blocked or could(id) then
+					local key = build.BuildGroup
+					groups[key] = groups[key] or {}
+					table.insert(groups[key], {id=id, build=build, sites=sites, blocked=blocked,
+						enabled=sites ~= nil or (not blocked and now(id))})
+				end
+			end
+		end
+	end
+	for _, group in pairs(groups) do
+		table.sort(group, function(a,b)
+			if a.enabled ~= b.enabled then return a.enabled end
+			local x,y = a.build.BuildGroupPriority, b.build.BuildGroupPriority
+			if x ~= y then return x > y end
+			return a.id < b.id
+		end)
+		local best = group[1]
+		choices[best.id] = best
+		if best.sites then
+			local sites, byPlot, blocked = {}, {}, {}
+			for _, entry in ipairs(group) do
+				for _, index in ipairs(entry.sites or {}) do
+					if not byPlot[index] then
+						byPlot[index] = entry.build.ID
+						sites[#sites+1] = index
+					end
+				end
+			end
+			for _, index in ipairs(best.blocked or {}) do
+				if not byPlot[index] then blocked[#blocked+1] = index end
+			end
+			best.sites, best.blocked, best.byPlot = sites, blocked, byPlot
+		end
+	end
+	return choices
+end
+
+local function ActionSites(unit, id)
+	local action = GameInfoActions[id]
+	local build = action.SubType == ActionSubTypes.ACTIONSUBTYPE_BUILD and GameInfo.Builds[action.MissionData]
+	if unit and build and build.BuildGroup and build.BuildGroup ~= "" then
+		local choice = BuildChoices(unit, function(i) return Game.CanHandleAction(i,0,1) end,
+			function(i) return Game.CanHandleAction(i) end, {})[id]
+		if not choice then return nil, nil, nil, true end
+		return choice.sites, choice.blocked, choice.byPlot
+	end
+	return RiverBuildTargets(unit, action)
+end
+
 function UpdateUnitActions(unit)
 
 	g_PrimaryIM:ResetInstances();
@@ -344,6 +405,7 @@ function UpdateUnitActions(unit)
 		end
 		return Game.CanHandleAction(iAction);
 	end
+	local choices = bUnitHasMovesLeft and BuildChoices(unit, CanHandleActionCould, CanHandleActionNow, riverCache) or {}
 	-- loop over all the game actions
 	for iAction = 0, #GameInfoActions, 1 do
 		local action = GameInfoActions[iAction];
@@ -376,7 +438,14 @@ function UpdateUnitActions(unit)
 
 		-- test CanHandleAction w/ visible flag (ie COULD train if ... )
 		local riverSites, blockedSites
-		if bShowActionButton and action.Visible then riverSites, blockedSites = RiverBuildTargets(unit, action, riverCache) end
+		local choice = choices[iAction]
+		if choice == false then
+			bShowActionButton = false
+		elseif choice then
+			riverSites, blockedSites = choice.sites, choice.blocked
+		elseif bShowActionButton and action.Visible then
+			riverSites, blockedSites = RiverBuildTargets(unit, action, riverCache)
+		end
 		if (bShowActionButton and action.Visible and (riverSites or blockedSites or CanHandleActionCould(iAction)))
 		then
 			local instance;
@@ -420,7 +489,7 @@ function UpdateUnitActions(unit)
 					Controls.RecommendedActionButton:SetVoid1(iAction);
 					Controls.RecommendedActionButton:SetToolTipCallback(TipHandler);
 					local text = action.TextKey or action.Type or "Action" .. (buttonIndex - 1);
-					local convertedKey = Locale.ConvertTextKey(text);
+					local convertedKey = Locale.ConvertTextKey(choice and choice.build.BuildGroup or text);
 					if bIsBNW == true then
 						local foo = Locale.Lookup("TXT_KEY_UPANEL_RECOMMENDED");
 						Controls.RecommendedActionLabel:SetText(foo .. "[NEWLINE]" .. convertedKey);
@@ -1300,17 +1369,18 @@ function OnUnitActionClicked(action)
 		end
 		local info = GameInfoActions[action]
 		local unit = UI.GetHeadSelectedUnit()
-		local sites, blocked = RiverBuildTargets(unit, info)
+		local sites, blocked, byPlot, stale = ActionSites(unit, action)
+		if stale then return end
 		if sites then
 			local lines = {}
 			local build = GameInfo.Builds[info.MissionData]
 			for _, index in ipairs(sites) do
-				lines[index] = RiverSiteLine(unit, Map.GetPlotByIndex(index), build, false)
+				lines[index] = RiverSiteLine(unit, Map.GetPlotByIndex(index), byPlot and GameInfo.Builds[byPlot[index]] or build, false)
 			end
 			for _, index in ipairs(blocked or {}) do
 				lines[index] = RiverSiteLine(unit, Map.GetPlotByIndex(index), build, true)
 			end
-			LuaEvents.SPGRChooseBuild(info.MissionData, sites, lines)
+			LuaEvents.SPGRChooseBuild(info.MissionData, sites, lines, byPlot)
 			return
 		end
 		LuaEvents.SPGRStopBuildSelection()
@@ -1373,7 +1443,8 @@ function TipHandler(control)
 	local iActiveTeam = Game.GetActiveTeam();
 	local pActiveTeam = Teams[iActiveTeam];
 
-	local riverSites, blockedSites = RiverBuildTargets(unit, action)
+	local riverSites, blockedSites, byPlot, stale = ActionSites(unit, iAction)
+	if stale then return end
 	local riverTargets = riverSites or blockedSites
 	local pPlot = riverTargets and Map.GetPlotByIndex(riverTargets[1]) or unit:GetPlot();
 
@@ -2203,7 +2274,7 @@ function TipHandler(control)
 		if riverSites then
 			strToolTip = strToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_SPGR_BANK_PICK")
 			for _, index in ipairs(riverSites) do
-				strToolTip = strToolTip .. RiverSiteLine(unit, Map.GetPlotByIndex(index), pBuild, false)
+				strToolTip = strToolTip .. RiverSiteLine(unit, Map.GetPlotByIndex(index), byPlot and GameInfo.Builds[byPlot[index]] or pBuild, false)
 			end
 		else
 			strToolTip = pBuild.Help and Locale.ConvertTextKey(pBuild.Help) or ""
@@ -2218,6 +2289,7 @@ function TipHandler(control)
 
 	-- Title
 	local text = action.TextKey or action.Type or "Action" .. (buttonIndex - 1);
+	if bBuild and pBuild and pBuild.BuildGroup and pBuild.BuildGroup ~= "" then text = pBuild.BuildGroup end
 	local strTitleString = "[COLOR_POSITIVE_TEXT]" .. Locale.ConvertTextKey(text) .. "[ENDCOLOR]" .. strBuildTurnsString;
 	tipControlTable.UnitActionText:SetText(strTitleString);
 

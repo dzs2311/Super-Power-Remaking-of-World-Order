@@ -818,7 +818,7 @@ local function StopRiverBuildSelection()
 		local p = Map.GetPlotByIndex(index)
 		if p then
 			RiverOutline(p, false, index == riverOrder.hover)
-			Events.GenericWorldAnchor(GenericWorldAnchorTypes.WORLD_ANCHOR_WORKER, false, p:GetX(), p:GetY(), riverOrder.build)
+			Events.GenericWorldAnchor(GenericWorldAnchorTypes.WORLD_ANCHOR_WORKER, false, p:GetX(), p:GetY(), riverOrder.sites[index])
 		end
 	end
 	riverOrder = nil
@@ -832,25 +832,26 @@ local function SendRiverBuild(p)
 	if not unit or unit:GetOwner() ~= Game.GetActivePlayer() or unit:GetID() ~= order.id or
 		unit:GetPlot():GetPlotIndex() ~= order.origin or unit:MovesLeft() <= 0 then return end
 	local remote = p:GetPlotIndex() ~= order.origin
-	if not unit:CanBuild(p, order.build, 0, 1, remote and 1 or 0) then return end
+	local build = order.sites[p:GetPlotIndex()]
+	if not unit:CanBuild(p, build, 0, 1, remote and 1 or 0) then return end
 	-- CvUnit::BANK_BUILD_TARGET, encoded in the existing network mission and save queue.
 	local data = remote and (1073741824 + p:GetPlotIndex()) or -1
 	Game.SelectionListGameNetMessage(GameMessageTypes.GAMEMESSAGE_PUSH_MISSION,
-		MissionTypes.MISSION_BUILD, order.build, data, 0, false, false)
+		MissionTypes.MISSION_BUILD, build, data, 0, false, false)
 end
-LuaEvents.SPGRChooseBuild.Add(function(build, sites, lines)
+LuaEvents.SPGRChooseBuild.Add(function(build, sites, lines, byPlot)
 	StopRiverBuildSelection()
 	local unit = UI.GetHeadSelectedUnit()
 	if not unit or unit:GetOwner() ~= Game.GetActivePlayer() then return end
-	riverOrder = { id = unit:GetID(), origin = unit:GetPlot():GetPlotIndex(), build = build, sites = {}, markers = {} }
+	riverOrder = { id = unit:GetID(), origin = unit:GetPlot():GetPlotIndex(), sites = {}, markers = {} }
 	for _, index in ipairs(sites) do
-		riverOrder.sites[index] = true
+		riverOrder.sites[index] = byPlot and byPlot[index] or build
 		local p = Map.GetPlotByIndex(index)
 		if p and not riverOrder.markers[index] then
 			-- Use the native build icon so the river and banks remain visible.
 			riverOrder.markers[index] = true
 			RiverOutline(p, true, false)
-			Events.GenericWorldAnchor(GenericWorldAnchorTypes.WORLD_ANCHOR_WORKER, true, p:GetX(), p:GetY(), build)
+			Events.GenericWorldAnchor(GenericWorldAnchorTypes.WORLD_ANCHOR_WORKER, true, p:GetX(), p:GetY(), riverOrder.sites[index])
 		end
 	end
 	if next(riverOrder.markers) then
