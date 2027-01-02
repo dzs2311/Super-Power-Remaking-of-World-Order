@@ -1338,8 +1338,15 @@ local function RiverBlockedReason(unit, site, build)
 end
 
 local function WaterworkPreview(site, build)
-	if not build or not build.ImprovementType then return end
-	local imp = GameInfo.Improvements[build.ImprovementType]
+	if not build then return end
+	local repair = build.Repair == true or build.Repair == 1
+	local imp = build.ImprovementType and GameInfo.Improvements[build.ImprovementType]
+	if repair then
+		if not site.GetSuppliedWaterworkYields or not site:IsImprovementPillaged() then return end
+		local kind = site:GetImprovementType()
+		imp = kind >= 0 and GameInfo.Improvements[kind]
+		if not imp or (imp.RiverWaterwork ~= 1 and imp.RiverWaterwork ~= 2) then return end
+	end
 	if not imp then return end
 	local role = tonumber(imp.RiverWaterwork) or 0
 	if role == 0 and imp.Type ~= "IMPROVEMENT_SPGR_DAM" then return end
@@ -1350,10 +1357,21 @@ local function WaterworkPreview(site, build)
 	end
 	local oldID = site:GetImprovementType()
 	local old = oldID >= 0 and GameInfo.Improvements[oldID]
+	local repairSupply = 0
+	if repair and role == 2 then
+		for dir = 0, 5 do
+			local p = Map.PlotDirection(site:GetX(), site:GetY(), dir)
+			if p and p:IsVisible(Game.GetActiveTeam(), false) and p:GetOwner() == owner and p:IsWaterworkSupplied() then
+				repairSupply = select(4, site:GetSuppliedWaterworkYields(0)) or 0
+				break
+			end
+		end
+	end
 	local before, after = {}, {}
 	for y = 0, YieldTypes.NUM_YIELD_TYPES - 1 do
 		local current = site:CalculateYield(y)
 		local projected = site:GetYieldWithBuild(build.ID, y, false, owner)
+		if y == YieldTypes.YIELD_PRODUCTION then projected = projected + repairSupply end
 		if current ~= projected then
 			local icon = GameInfo.Yields[y].IconString
 			before[#before+1] = current .. icon
@@ -1361,29 +1379,72 @@ local function WaterworkPreview(site, build)
 		end
 	end
 	local lines = {}
-	if old then lines[#lines+1] = label("REPLACE") .. " " .. Locale.ConvertTextKey(old.Description) end
+	if old and not repair then lines[#lines+1] = label("REPLACE") .. " " .. Locale.ConvertTextKey(old.Description) end
 	local delta = #before > 0 and (table.concat(before, " ") .. " > " .. table.concat(after, " ")) or label("SAME")
 	lines[#lines+1] = label(role == 4 and "CANAL" or "TILE") .. " " .. delta
 	lines[#lines+1] = label("COST") .. " " .. (old and old.GoldMaintenance or 0) .. " > " .. (imp.GoldMaintenance or 0) .. "[ICON_GOLD]"
 	if (role == 1 or role == 2) and site.GetWaterworkAdjacency then
 		local all, used = {0,0,0}, {0,0,0}
 		local count, worked = 0, 0
-		for dir = 0, 5 do
-			local p = Map.PlotDirection(site:GetX(), site:GetY(), dir)
-			if p then
-				local food, production, gold = p:GetWaterworkAdjacency(build.ID)
-				if food and food + production + gold > 0 then
-					local city = p:GetWorkingCity()
-					local active = p:IsCity() or (city and city:GetOwner() == owner and city:IsWorkingPlot(p))
-					count = count + 1
-					if active then worked = worked + 1 end
-					for i, value in ipairs({food, production, gold}) do
-						all[i] = all[i] + value
-						if active then used[i] = used[i] + value end
+		-- One queue per candidate. Merge overlapping recipients before asking
+		-- the DLL for marginal yields, including shared farms and city tiles.
+		local queue, seen, recipients = {site}, {[site:GetPlotIndex()]=true}, {}
+		local head, supplied = 1, role == 1
+		while head <= #queue do
+			local source = queue[head]
+			local mask = head == 1 and role or 2
+			for dir = 0, 5 do
+				local p = Map.PlotDirection(source:GetX(), source:GetY(), dir)
+				if p and p:IsVisible(Game.GetActiveTeam(), false) and p:GetOwner() == owner then
+					local index = p:GetPlotIndex()
+					if index ~= site:GetPlotIndex() then
+						local entry = recipients[index] or {plot=p, mask=mask}
+						recipients[index] = entry
+						if entry.mask ~= mask then entry.mask = 3 end
+						if site.GetSuppliedWaterworkYields and not seen[index] then
+							seen[index] = true
+							local kind = p:GetImprovementType()
+							local info = kind >= 0 and GameInfo.Improvements[kind]
+							local neighbor = info and tonumber(info.RiverWaterwork)
+							if (neighbor == 1 or neighbor == 2) and not p:IsImprovementPillaged() then
+								if p:IsWaterworkSupplied() then
+									supplied = true
+								elseif neighbor == 2 then
+									entry.restored = true
+									queue[#queue+1] = p
+								end
+							end
+						end
 					end
 				end
 			end
+			head = head + 1
 		end
+		if repair and not supplied then
+			lines[#lines+1] = label("NOFEED")
+			return "[NEWLINE]    " .. table.concat(lines, "[NEWLINE]    ")
+		end
+		for _, entry in pairs(recipients) do
+			local p = entry.plot
+			local food, production, gold, restored
+			if site.GetSuppliedWaterworkYields then
+				food, production, gold, restored = p:GetSuppliedWaterworkYields(entry.mask)
+				if entry.restored and restored then production = production + restored end
+			else
+				food, production, gold = p:GetWaterworkAdjacency(build.ID)
+			end
+			if food and food + production + gold > 0 then
+				local city = p:GetWorkingCity()
+				local active = p:IsCity() or (city and city:GetOwner() == owner and city:IsWorkingPlot(p))
+				count = count + 1
+				if active then worked = worked + 1 end
+				for i, value in ipairs({food, production, gold}) do
+					all[i] = all[i] + value
+					if active then used[i] = used[i] + value end
+				end
+			end
+		end
+		if #queue > 1 then lines[#lines+1] = label("RESTORED", #queue-1) end
 		local function gains(values)
 			local parts = {}
 			for i, icon in ipairs({"[ICON_FOOD]", "[ICON_PRODUCTION]", "[ICON_GOLD]"}) do
@@ -1391,7 +1452,7 @@ local function WaterworkPreview(site, build)
 			end
 			return table.concat(parts, " ")
 		end
-		lines[#lines+1] = label("ADJ", count) .. " " .. gains(all)
+		lines[#lines+1] = label(#queue > 1 and "NETWORK" or "ADJ", count) .. " " .. gains(all)
 		if count > 0 then lines[#lines+1] = label("USED", worked) .. " " .. gains(used) end
 	end
 	return "[NEWLINE]    " .. table.concat(lines, "[NEWLINE]    ")
@@ -2237,6 +2298,11 @@ function TipHandler(control)
 		-- estimate for all waterworks in the picker.
 		local perSite = riverTargets and pImprovement and
 			((tonumber(pImprovement.RiverWaterwork) or 0) > 0 or pImprovement.Type == "IMPROVEMENT_SPGR_DAM")
+		if riverTargets and pBuild and (pBuild.Repair == true or pBuild.Repair == 1) and pPlot.GetSuppliedWaterworkYields then
+			local kind = pPlot:GetImprovementType()
+			local old = kind >= 0 and GameInfo.Improvements[kind]
+			perSite = old and (old.RiverWaterwork == 1 or old.RiverWaterwork == 2)
+		end
 		if estimate then
 			strBuildYieldString = strBuildYieldString .. estimate
 		elseif not perSite then
