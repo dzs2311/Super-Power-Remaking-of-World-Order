@@ -2788,11 +2788,16 @@ function AssignStartingPlots:IterateThroughCandidatePlotList(plot_list, region_t
 	local found_fallback = false;
 	local bestFallbackScore = -5000;
 	local bestFallbackIndex;
+	local bankScore,bankIndex
+	local preferBank = SPGR_BankBias and SPGR_IsBankCandidate and not self.bTeamGame
 	-- Process list of candidate plots.
 	for loop, plotIndex in ipairs(plot_list) do
 		local score, meets_minimums = self:EvaluateCandidatePlot(plotIndex, region_type)
 		-- Test current plot against best known plot.
 		if meets_minimums == true then
+			if preferBank and (not bankScore or score>bankScore) and SPGR_IsBankCandidate(plotIndex) then
+				bankScore,bankIndex=score,plotIndex
+			end
 			found_eligible = true;
 			if score > bestPlotScore then
 				bestPlotScore = score;
@@ -2805,6 +2810,10 @@ function AssignStartingPlots:IterateThroughCandidatePlotList(plot_list, region_t
 				bestFallbackIndex = plotIndex;
 			end
 		end
+	end
+	-- Keep the same region and eligibility class; never promote a fallback.
+	if bankScore and bankScore*100 >= bestPlotScore*95 then
+		bestPlotScore,bestPlotIndex=bankScore,bankIndex
 	end
 	-- returns table containing six variables: boolean, integer, integer, boolean, integer, integer
 	local election_results = {found_eligible, bestPlotScore, bestPlotIndex, found_fallback, bestFallbackScore, bestFallbackIndex};
@@ -4916,6 +4925,15 @@ function AssignStartingPlots:BalanceAndAssign()
 		return
 	end
 
+	-- Preserve scenario starts. Optional add-on matches normalized, unlocked sites only.
+	local riverLocks
+	if SPGR_MatchStarts and not self.bTeamGame and Game.GetCustomOption("GAMEOPTION_SP_GREAT_RIVER")==1 then
+		riverLocks={}
+		for _,id in ipairs(self.player_ID_list) do
+			if Players[id]:GetStartingPlot() then riverLocks[id]=true end
+		end
+	end
+
 	-- If the process reaches here, civ-specific start-location biases are enabled. Handle them now.
 	-- Create a randomized list of all regions. As a region gets assigned, we'll remove it from the list.
 	local all_regions = {};
@@ -4961,7 +4979,7 @@ function AssignStartingPlots:BalanceAndAssign()
 				table.insert(civs_priority_coastal_start, playerNum);
 			end
 		else
-			local bNeedsRiverStart = CivNeedsRiverStart(civType)
+			local bNeedsRiverStart = CivNeedsRiverStart(civType) or (riverLocks and SPGR_NeedsRiverStart and SPGR_NeedsRiverStart(civType))
 			if bNeedsRiverStart == true then
 				--print("- - - - - - - needs River Start!"); print("-");
 				iNumRiverCivs = iNumRiverCivs + 1;
@@ -5167,6 +5185,7 @@ function AssignStartingPlots:BalanceAndAssign()
 			if iNumRegionsNearRiverStart > 0 then
 				shuffled_near_river_regions = GetShuffledCopyOfTable(regions_with_near_river_start);
 			end
+			if riverLocks and SPGR_OrderRiverStarts then SPGR_OrderRiverStarts(self, riverLocks, shuffled_river_civs, shuffled_river_regions) end
 			for loop, playerNum in ipairs(shuffled_river_civs) do
 				if loop > iNumRiverCivs - iNumUnassignableRiverStarts then
 					--print("Ran out of River and Near-River start locations to assign to River Bias.");
@@ -5560,6 +5579,7 @@ function AssignStartingPlots:BalanceAndAssign()
 	-- If this is a team game (any team has more than one Civ in it) then make 
 	-- sure team members start near each other if possible. (This may scramble 
 	-- Civ biases in some cases, but there is no cure).
+	if riverLocks then SPGR_MatchStarts(self,riverLocks) end
 	if self.bTeamGame == true then
 		self:NormalizeTeamLocations()
 	end
