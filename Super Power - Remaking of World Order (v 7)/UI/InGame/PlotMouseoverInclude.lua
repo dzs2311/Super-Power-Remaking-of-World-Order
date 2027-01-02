@@ -259,10 +259,17 @@ function GetImprovementString(plot)
 		local convertedKey = GetImprovementText(iImprovementType);	
 		improvementStr = improvementStr .. convertedKey;
 		local info = GameInfo.Improvements[iImprovementType]
-		if plot.GetBridgeHitPoints and info and (info.RiverBridgeMilitary == true or info.RiverBridgeMilitary == 1) then
-			local hp, cap, defense = plot:GetBridgeHitPoints()
+		if plot.GetBridgeHitPoints and info and info.Type == "IMPROVEMENT_SPGR_GUARD" then
+			local hp, cap, defense, guarded = plot:GetBridgeHitPoints()
 			if hp then
-				local line = hp == 0 and Locale.ConvertTextKey("TXT_KEY_SPGR_FORT_BREACHED") or
+				local key = not guarded and "OPEN" or (hp == 0 and "BREACHED" or "HELD")
+				improvementStr = improvementStr .. "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_SPGR_GUARD_" .. key, hp, cap, defense)
+			end
+		elseif plot.GetBridgeHitPoints and info and (info.RiverBridgeMilitary == true or info.RiverBridgeMilitary == 1) then
+			local hp, cap, defense, _, neutralGuard = plot:GetBridgeHitPoints()
+			if hp then
+				local line = neutralGuard == false and Locale.ConvertTextKey("TXT_KEY_SPGR_FORT_UNOWNED") or
+					hp == 0 and Locale.ConvertTextKey("TXT_KEY_SPGR_FORT_BREACHED") or
 					Locale.ConvertTextKey("TXT_KEY_SPGR_FORT_STATUS", hp, cap, defense)
 				improvementStr = improvementStr .. "[NEWLINE]" .. line
 				local ship = UI.GetHeadSelectedUnit()
