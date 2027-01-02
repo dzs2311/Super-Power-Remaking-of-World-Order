@@ -10,6 +10,8 @@
 			<LuaContext FileName="Assets/UI/InGame/ResourceIconManager" ID="ResourceIconManager" Hidden="0" />
 
 			<LuaContext FileName="Assets/UI/InGame/GenericWorldAnchor" />
+			<!-- SP Mod: Great River fort markers load inside WorldViewControls; keep them behind flags and city banners. -->
+			<LuaContext FileName="Assets/UI/InGame/SPFortOverlayLoader" ID="SPFortOverlayLoader" />
 			<!-- SP Mod: PlotNamePopup loaded here so its WorldAnchors render behind UnitFlagManager -->
 			<LuaContext FileName="Assets/UI/InGame/PlotName/PlotNamePopup" ID="PlotNamePopup" />
 			<LuaContext FileName="Assets/UI/InGame/UnitFlagManager" ID="UnitFlagManager" />
