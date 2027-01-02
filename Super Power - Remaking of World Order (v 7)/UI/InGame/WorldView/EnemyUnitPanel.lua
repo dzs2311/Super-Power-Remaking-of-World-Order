@@ -1602,7 +1602,7 @@ function AddAttackStrengthBonusEntries(pAttacker, pDefender, pTargetPlot, pComba
 
 			-- UnitCombatModifier
 			if (pDefender:GetUnitCombatType() ~= -1) then
-				iModifier = pAttacker:UnitCombatModifier(pDefender:GetUnitCombatType());
+				iModifier = pAttacker:UnitCombatModifier(pDefender:GetUnitCombatType(), pDefender);
 
 				if (iModifier ~= 0) then
 					controlTable = pCombatDataIM:GetInstance();
@@ -2106,7 +2106,7 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 
 				if pMyUnit:IsHasPromotion(row.ID) then
 					local mod = pTheirUnit:OtherPromotionModifier(row.ID);
-					local defenseMod = pTheirUnit:OtherPromotionDefenseModifier(row.ID);
+					local defenseMod = pTheirUnit:OtherPromotionDefenseModifier(row.ID, pMyUnit);
 
 					if (mod ~= 0) then
 						controlTable = g_TheirCombatDataIM:GetInstance();
@@ -2719,7 +2719,7 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 
 				-- UnitCombatModifier
 				if (pMyUnit:GetUnitCombatType() ~= -1) then
-					iModifier = pTheirUnit:UnitCombatModifier(pMyUnit:GetUnitCombatType());
+					iModifier = pTheirUnit:UnitCombatModifier(pMyUnit:GetUnitCombatType(), pMyUnit);
 
 					if (iModifier ~= 0) then
 						controlTable = g_TheirCombatDataIM:GetInstance();
