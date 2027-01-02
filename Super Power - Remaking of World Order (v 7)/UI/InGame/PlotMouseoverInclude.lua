@@ -259,6 +259,14 @@ function GetImprovementString(plot)
 		local convertedKey = GetImprovementText(iImprovementType);	
 		improvementStr = improvementStr .. convertedKey;
 		local info = GameInfo.Improvements[iImprovementType]
+		if plot.GetBridgeHitPoints and info and info.Type == "IMPROVEMENT_SPGR_FORT" then
+			local hp, cap, defense = plot:GetBridgeHitPoints()
+			if hp then
+				local line = hp == 0 and Locale.ConvertTextKey("TXT_KEY_SPGR_FORT_BREACHED") or
+					Locale.ConvertTextKey("TXT_KEY_SPGR_FORT_STATUS", hp, cap, defense)
+				improvementStr = improvementStr .. "[NEWLINE]" .. line
+			end
+		end
 		if info and info.Civilopedia == "TXT_KEY_" .. info.Type .. "_PEDIA" and
 			(info.Type == "IMPROVEMENT_SP_FERRY" or info.GreatRiverBridge == true or info.GreatRiverBridge == 1) then
 			local tag = plot:IsImprovementPillaged() and "TXT_KEY_SPGR_DAMAGED" or ("TXT_KEY_" .. info.Type .. "_ROLL")
