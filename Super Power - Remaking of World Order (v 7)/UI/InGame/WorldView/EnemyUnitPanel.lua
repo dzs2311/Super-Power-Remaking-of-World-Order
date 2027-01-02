@@ -3601,7 +3601,59 @@ Events.WorldMouseOver.Add(OnWorldMouseOver);
 --------------------------------------------------------------------------------
 -- Hex has been moused over
 --------------------------------------------------------------------------------
+-- Fort strikes are resolved by the DLL. Keep the standard attacker, odds and target controls.
+local function ShowFortOdds(unit, plot)
+	if not unit.GetBridgeCombatPreview or not plot.GetBridgeHitPoints then return false end
+	local hp, cap, defense = plot:GetBridgeHitPoints()
+	if not hp then return false end
+	local damage, counter, ranged, strength = unit:GetBridgeCombatPreview(plot)
+	if not damage then return false end
+	local info = GameInfo.Improvements[plot:GetImprovementType()]
+	if not info then return false end
+
+	SetName(Locale.ConvertTextKey(info.Description))
+	UpdateUnitPromotions(nil)
+	IconHookup(info.PortraitIndex, g_iPortraitSize, info.IconAtlas, Controls.UnitPortrait)
+	Controls.UnitTypeFrame:SetHide(true)
+	Controls.UnitMovementBox:SetHide(false)
+	Controls.UnitStatMovement:SetText(hp .. "/" .. cap)
+	Controls.UnitStatNameMovement:SetText("[ICON_SPGR_DURABILITY]")
+	Controls.UnitStrengthBox:SetHide(false)
+	Controls.UnitStatStrength:SetText(defense .. " [ICON_STRENGTH]")
+	Controls.UnitRangedAttackBox:SetHide(true)
+
+	g_MyCombatDataIM:ResetInstances()
+	g_TheirCombatDataIM:ResetInstances()
+	local maxHP = unit:GetMaxHitPoints()
+	local risk = counter > 0 and (unit:GetDamage() > maxHP/2 or counter >= damage)
+	local indicator = ranged and "RangedAttack" or (risk and "RiskyAttack" or "SafeAttack")
+	for _, name in ipairs({"RangedAttack","SafeAttack","RiskyAttack","TotalVictory","MajorVictory",
+		"SmallVictory","SmallDefeat","MajorDefeat","TotalDefeat","Stalemate"}) do
+		Controls[name .. "Indicator"]:SetHide(name ~= indicator)
+	end
+	if ranged then
+		Controls.RangedAttackButtonLabel:SetText(Locale.ToUpper(Locale.ConvertTextKey("TXT_KEY_INTERFACEMODE_RANGE_ATTACK")))
+	end
+	Controls.MyDamageValue:SetText("[COLOR_GREEN]" .. damage .. "[ENDCOLOR]")
+	Controls.TheirDamageValue:SetText("[COLOR_RED]" .. counter .. "[ENDCOLOR]")
+	Controls.MyStrengthValue:SetText(strength and Locale.ToNumber(strength, "#.##") or "-")
+	Controls.TheirStrengthValue:SetText(tostring(defense))
+	DoUpdateHealthBars(maxHP, cap, unit:GetDamage(), cap - hp, damage, counter)
+	local remaining = g_TheirCombatDataIM:GetInstance()
+	remaining.Text:LocalizeAndSetText("TXT_KEY_SPGR_FORT_REMAINING")
+	remaining.Value:SetText(GetFormattedText("", hp - damage, false, false))
+	Controls.MyCombatResultsStack:SetHide(false)
+	Controls.TheirCombatResultsStack:SetHide(false)
+	Controls.MyCombatResultsStack:CalculateSize()
+	Controls.TheirCombatResultsStack:CalculateSize()
+	Controls.DetailsGrid:SetSizeY(160)
+	Controls.DetailsSeperator:SetSizeY(160)
+	Controls.DetailsGrid:ReprocessAnchoring()
+	return true
+end
+
 function OnMouseOverHex(hexX, hexY)
+	Controls.UnitTypeFrame:SetHide(false)
 
 	g_bShowPanel = false;
 
@@ -3616,11 +3668,9 @@ function OnMouseOverHex(hexX, hexY)
 
 		if (pHeadUnit ~= nil) then
 
-			-- A land strike against intact bridge defenses targets the plot.
-			-- Do not preview damage against the garrison underneath it.
-			if pHeadUnit.GetBridgeCombatPreview and pPlot.GetBridgeHitPoints and
-				pPlot:GetBridgeHitPoints() and pHeadUnit:GetBridgeCombatPreview(pPlot) then
-				ContextPtr:SetHide(true)
+			if ShowFortOdds(pHeadUnit, pPlot) then
+				g_bShowPanel = true
+				ContextPtr:SetHide(not g_bWorldMouseOver)
 				return
 			end
 
