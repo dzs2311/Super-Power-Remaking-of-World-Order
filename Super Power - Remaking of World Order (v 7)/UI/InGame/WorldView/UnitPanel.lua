@@ -1337,6 +1337,66 @@ local function RiverBlockedReason(unit, site, build)
 	return Locale.ConvertTextKey("TXT_KEY_SPGR_INVALID")
 end
 
+local function WaterworkPreview(site, build)
+	if not build or not build.ImprovementType then return end
+	local imp = GameInfo.Improvements[build.ImprovementType]
+	if not imp then return end
+	local role = tonumber(imp.RiverWaterwork) or 0
+	if role == 0 and imp.Type ~= "IMPROVEMENT_SPGR_DAM" then return end
+	local owner = Game.GetActivePlayer()
+	if site:GetOwner() ~= owner or not site:IsVisible(Game.GetActiveTeam(), false) then return end
+	local function label(key, ...)
+		return Locale.ConvertTextKey("TXT_KEY_SPGR_PREVIEW_" .. key, ...)
+	end
+	local oldID = site:GetImprovementType()
+	local old = oldID >= 0 and GameInfo.Improvements[oldID]
+	local before, after = {}, {}
+	for y = 0, YieldTypes.NUM_YIELD_TYPES - 1 do
+		local current = site:CalculateYield(y)
+		local projected = site:GetYieldWithBuild(build.ID, y, false, owner)
+		if current ~= projected then
+			local icon = GameInfo.Yields[y].IconString
+			before[#before+1] = current .. icon
+			after[#after+1] = projected .. icon
+		end
+	end
+	local lines = {}
+	if old then lines[#lines+1] = label("REPLACE") .. " " .. Locale.ConvertTextKey(old.Description) end
+	local delta = #before > 0 and (table.concat(before, " ") .. " > " .. table.concat(after, " ")) or label("SAME")
+	lines[#lines+1] = label(role == 4 and "CANAL" or "TILE") .. " " .. delta
+	lines[#lines+1] = label("COST") .. " " .. (old and old.GoldMaintenance or 0) .. " > " .. (imp.GoldMaintenance or 0) .. "[ICON_GOLD]"
+	if (role == 1 or role == 2) and site.GetWaterworkAdjacency then
+		local all, used = {0,0,0}, {0,0,0}
+		local count, worked = 0, 0
+		for dir = 0, 5 do
+			local p = Map.PlotDirection(site:GetX(), site:GetY(), dir)
+			if p then
+				local food, production, gold = p:GetWaterworkAdjacency(build.ID)
+				if food and food + production + gold > 0 then
+					local city = p:GetWorkingCity()
+					local active = p:IsCity() or (city and city:GetOwner() == owner and city:IsWorkingPlot(p))
+					count = count + 1
+					if active then worked = worked + 1 end
+					for i, value in ipairs({food, production, gold}) do
+						all[i] = all[i] + value
+						if active then used[i] = used[i] + value end
+					end
+				end
+			end
+		end
+		local function gains(values)
+			local parts = {}
+			for i, icon in ipairs({"[ICON_FOOD]", "[ICON_PRODUCTION]", "[ICON_GOLD]"}) do
+				if values[i] > 0 then parts[#parts+1] = "+" .. values[i] .. icon end
+			end
+			return table.concat(parts, " ")
+		end
+		lines[#lines+1] = label("ADJ", count) .. " " .. gains(all)
+		if count > 0 then lines[#lines+1] = label("USED", worked) .. " " .. gains(used) end
+	end
+	return "[NEWLINE]    " .. table.concat(lines, "[NEWLINE]    ")
+end
+
 local function RiverSiteLine(unit, site, build, blocked)
 	local line = "[NEWLINE][ICON_BULLET](" .. site:GetX() .. ", " .. site:GetY() .. ") "
 	if blocked then return line .. "[COLOR_WARNING_TEXT]" .. RiverBlockedReason(unit, site, build) .. "[ENDCOLOR]" end
@@ -1351,6 +1411,8 @@ local function RiverSiteLine(unit, site, build, blocked)
 	local now = site:GetBuildProgress(build.ID) == 0 and extra * 2 or extra
 	local turns = site:GetBuildTurnsLeft(build.ID, unit:GetOwner(), now, extra)
 	if turns < 4000 then line = line .. " · " .. Locale.ConvertTextKey("TXT_KEY_BUILD_NUM_TURNS", turns + 1) end
+	local estimate = WaterworkPreview(site, build)
+	if estimate then return line .. estimate end
 	if site.GetRiverBuildPreview then
 		local _, gross = site:GetRiverBuildPreview(build.ID, true)
 		if gross then
@@ -2170,32 +2232,40 @@ function TipHandler(control)
 		local iYieldChange;
 
 		local bFirstYield = true;
+		local estimate = not riverTargets and not bDisabled and WaterworkPreview(pPlot, pBuild)
+		-- Bank actions list each target below. Never use the first site as an
+		-- estimate for all waterworks in the picker.
+		local perSite = riverTargets and pImprovement and
+			((tonumber(pImprovement.RiverWaterwork) or 0) > 0 or pImprovement.Type == "IMPROVEMENT_SPGR_DAM")
+		if estimate then
+			strBuildYieldString = strBuildYieldString .. estimate
+		elseif not perSite then
+			for iYield = 0, YieldTypes.NUM_YIELD_TYPES - 1, 1 do
+				iYieldChange = pPlot:GetYieldWithBuild(iBuildID, iYield, false, iActivePlayer);
+				iYieldChange = iYieldChange - pPlot:CalculateYield(iYield);
 
-		for iYield = 0, YieldTypes.NUM_YIELD_TYPES - 1, 1 do
-			iYieldChange = pPlot:GetYieldWithBuild(iBuildID, iYield, false, iActivePlayer);
-			iYieldChange = iYieldChange - pPlot:CalculateYield(iYield);
+				if (iYieldChange ~= 0) then
 
-			if (iYieldChange ~= 0) then
+					-- Add spacing for all entries after the first
+					if (bFirstEntry) then
+						--strBuildYieldString = strBuildYieldString .. "[NEWLINE]";
+						bFirstEntry = false;
+					elseif (not bFirstEntry and bFirstYield) then
+						strBuildYieldString = strBuildYieldString .. "[NEWLINE]";
+					end
 
-				-- Add spacing for all entries after the first
-				if (bFirstEntry) then
-					--strBuildYieldString = strBuildYieldString .. "[NEWLINE]";
-					bFirstEntry = false;
-				elseif (not bFirstEntry and bFirstYield) then
 					strBuildYieldString = strBuildYieldString .. "[NEWLINE]";
+
+					-- Positive or negative change?
+					if (iYieldChange > -1) then
+						strBuildYieldString = strBuildYieldString .. "[COLOR_POSITIVE_TEXT]+";
+					else
+						strBuildYieldString = strBuildYieldString .. "[COLOR_NEGATIVE_TEXT]";
+					end
+
+					strBuildYieldString = strBuildYieldString .. iYieldChange .. "[ENDCOLOR]" .. GameInfo.Yields[iYield].IconString .. Locale.ConvertTextKey(GameInfo.Yields[iYield].Description);
+					bFirstYield = false;
 				end
-
-				strBuildYieldString = strBuildYieldString .. "[NEWLINE]";
-
-				-- Positive or negative change?
-				if (iYieldChange > -1) then
-					strBuildYieldString = strBuildYieldString .. "[COLOR_POSITIVE_TEXT]+";
-				else
-					strBuildYieldString = strBuildYieldString .. "[COLOR_NEGATIVE_TEXT]";
-				end
-
-				strBuildYieldString = strBuildYieldString .. iYieldChange .. "[ENDCOLOR]" .. GameInfo.Yields[iYield].IconString .. Locale.ConvertTextKey(GameInfo.Yields[iYield].Description);
-				bFirstYield = false;
 			end
 		end
 
