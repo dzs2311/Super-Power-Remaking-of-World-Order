@@ -259,7 +259,7 @@ function GetImprovementString(plot)
 		local convertedKey = GetImprovementText(iImprovementType);	
 		improvementStr = improvementStr .. convertedKey;
 		local info = GameInfo.Improvements[iImprovementType]
-		if plot.GetBridgeHitPoints and info and info.Type == "IMPROVEMENT_SPGR_FORT" then
+		if plot.GetBridgeHitPoints and info and (info.RiverBridgeMilitary == true or info.RiverBridgeMilitary == 1) then
 			local hp, cap, defense = plot:GetBridgeHitPoints()
 			if hp then
 				local line = hp == 0 and Locale.ConvertTextKey("TXT_KEY_SPGR_FORT_BREACHED") or
