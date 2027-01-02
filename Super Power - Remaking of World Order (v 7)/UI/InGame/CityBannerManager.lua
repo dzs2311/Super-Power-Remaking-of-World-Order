@@ -30,7 +30,8 @@ local g_SVStrikeIM = InstanceManager:new("SVRangeStrikeButton", "Anchor", Contro
 --   A provider is called on every banner refresh; keep it cheap (table lookup).
 --
 --   Icon-row variant (22px icons in the banner's IconsStack):
---     LuaEvents.SP_CityBanner_AddIconProvider("HAN_DUHU", fn)
+--     LuaEvents.SP_CityBanner_AddIconProvider("HAN_DUHU", fn [, priority])
+--     Lower priorities appear first. Default 500, ties use first registration.
 --     fn(cityID, playerID) -> tIcons
 --     each icon = { texture = "Xxx22.dds", tooltip = "...",
 --                   onClick = f, onEnter = f, onExit = f }
@@ -45,6 +46,7 @@ local g_ExtRefreshAll = nil -- assigned to OnCityUpdate (defined later in this f
 local g_ExtBad = {} -- providers that have thrown; logged once
 local g_ExtIconProviders = {}
 local g_ExtIconOrder = {}
+local g_ExtIconRank = {}
 local g_ExtIconBad = {} -- icon providers that have thrown; logged once
 
 -- One lazily-built pool per banner: controls are created once and hidden, not
@@ -261,14 +263,22 @@ local function ExtAddProvider(sKey, fn)
 end
 LuaEvents.SP_CityBanner_AddMarkProvider.Add(ExtAddProvider)
 
-local function ExtAddIconProvider(sKey, fn)
+local function ExtAddIconProvider(sKey, fn, priority)
 	if type(sKey) ~= "string" or type(fn) ~= "function" then
 		return
 	end
 	if g_ExtIconProviders[sKey] == nil then
 		g_ExtIconOrder[#g_ExtIconOrder + 1] = sKey
+		g_ExtIconRank[sKey] = { index = #g_ExtIconOrder }
 	end
 	g_ExtIconProviders[sKey] = fn
+	if type(priority) ~= "number" or priority ~= priority then priority = 500 end
+	g_ExtIconRank[sKey].priority = priority
+	table.sort(g_ExtIconOrder, function(a, b)
+		local x, y = g_ExtIconRank[a], g_ExtIconRank[b]
+		if x.priority == y.priority then return x.index < y.index end
+		return x.priority < y.priority
+	end)
 	g_ExtIconBad[sKey] = nil
 	if g_ExtRefreshAll ~= nil then
 		g_ExtRefreshAll()
