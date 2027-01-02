@@ -3616,6 +3616,14 @@ function OnMouseOverHex(hexX, hexY)
 
 		if (pHeadUnit ~= nil) then
 
+			-- A land strike against intact bridge defenses targets the plot.
+			-- Do not preview damage against the garrison underneath it.
+			if pHeadUnit.GetBridgeCombatPreview and pPlot.GetBridgeHitPoints and
+				pPlot:GetBridgeHitPoints() and pHeadUnit:GetBridgeCombatPreview(pPlot) then
+				ContextPtr:SetHide(true)
+				return
+			end
+
 			-- Air sweep: the sweep only aims at a plot, and the DLL then picks the best interceptor
 			-- in range, which is usually NOT the unit standing on the hovered plot. Preview the
 			-- exchange that would really happen.
@@ -3830,6 +3838,7 @@ function OnMouseOverHex(hexX, hexY)
 end
 
 Events.SerialEventMouseOverHex.Add(OnMouseOverHex);
+LuaEvents.SPGR_RefreshEnemyPanel.Add(OnMouseOverHex);
 
 
 --------------------------------------------------------------------------------
