@@ -34,6 +34,7 @@ local g_SVStrikeIM = InstanceManager:new("SVRangeStrikeButton", "Anchor", Contro
 --     Lower priorities appear first. Default 500, ties use first registration.
 --     fn(cityID, playerID) -> tIcons
 --     each icon = { texture = "Xxx22.dds", tooltip = "...",
+--                   buildTooltip = optionalFn, -- (cityID, playerID) on hover
 --                   onClick = f, onEnter = f, onExit = f }
 --       texture is a vertical state strip sized to the icon (normal, hover,
 --       pressed, disabled). Callbacks receive (cityID, playerID).
@@ -183,6 +184,11 @@ local function ExtIconEnsure(controls, i)
 	end)
 	btn:RegisterCallback(Mouse.eMouseEnter, function()
 		local ic = t.__icon
+		if ic ~= nil and type(ic.buildTooltip) == "function" then
+			local ok, text = pcall(ic.buildTooltip, t.__cityID, t.__playerID)
+			btn:SetToolTipString(ok and type(text) == "string" and text or ic.tooltip or "")
+			if not ok then print("[SP] City banner tooltip failed: " .. tostring(text)) end
+		end
 		if ic ~= nil and type(ic.onEnter) == "function" then
 			ic.onEnter(t.__cityID, t.__playerID)
 		end
