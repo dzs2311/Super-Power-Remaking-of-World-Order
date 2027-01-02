@@ -265,6 +265,11 @@ function GetImprovementString(plot)
 				local line = hp == 0 and Locale.ConvertTextKey("TXT_KEY_SPGR_FORT_BREACHED") or
 					Locale.ConvertTextKey("TXT_KEY_SPGR_FORT_STATUS", hp, cap, defense)
 				improvementStr = improvementStr .. "[NEWLINE]" .. line
+				local ship = UI.GetHeadSelectedUnit()
+				local passage = ship and ship.GetBridgePassage and ship:GetBridgePassage(plot)
+				if passage then
+					improvementStr = improvementStr .. "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_SPGR_FORT_PASS_" .. passage)
+				end
 			end
 		end
 		if info and info.Civilopedia == "TXT_KEY_" .. info.Type .. "_PEDIA" and
