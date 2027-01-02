@@ -28,6 +28,5 @@ include("NewBuildingRule");
 include("TerrainTransform");
 include("UnitSpecialButtons");
 include("UnitSpecialButtons_SP8");
-if GameInfo.GameOptions["GAMEOPTION_SP_GREAT_RIVER"] and Game.GetCustomOption("GAMEOPTION_SP_GREAT_RIVER") == 1 then include("GreatRiverLocator") end
 -- CSD
 include("NewCityStateDiplomaticRule");
